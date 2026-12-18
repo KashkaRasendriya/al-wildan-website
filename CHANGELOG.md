@@ -1,0 +1,31 @@
+# Changelog
+
+Seluruh perubahan penting pada proyek **Al-wildan website** dicatat di sini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [Semantic Versioning](https://semver.org/).
+
+## [1.1.0] - 2026-12-18
+
+### Changed
+- **Hero (`#top`)**: Mengubah background luar Hero menjadi putih/terang (`#ffffff`) pada Light Mode (logo notch teks gelap dan tombol panah notch putih dengan hover Biru AL-WILDAN), sementara card notched Hero (`.nubo-hero__stage`) tetap gelap (`#0c1222`) dengan pencahayaan serta aksen warna logo AL-WILDAN (Biru Royal, Hijau Emerald, Oranye Hangat).
+- **Komposisi 50% Putih/Basic + 50% Warna Logo AL-WILDAN**:
+  - `.qc` Cek Cepat: kartu putih dengan border atas & CTA Biru Royal.
+  - `#experience`: pita Sky Blue lembut (`#eef4ff`), 3 kartu Kurikulum TIC berkode warna (Biru/Oranye/Hijau), panel **Jurusan TIC** Deep Royal Navy (`#10244a`), dan panel **Pengakuan Internasional** Emerald lembut (`#ecfdf5`).
+  - `#commitment`: pita putih dengan 3 kartu beraksen Hijau/Biru/Oranye.
+  - `#journey`: pita theater Deep Emerald (`#0b2e26`) dengan tombol play Oranye.
+  - `#spmb`: pita Warm Orange lembut (`#fff7ed`), globe well Deep Navy, serta wire interaktif Biru/Oranye.
+  - `#faq`: pita putih dengan tab & pil aktif Biru Royal.
+  - `#kaldik`: pita Sky Blue dengan pil aktif Biru & tombol "Ke hari ini" Oranye.
+  - `#admissions`: banner bold Royal Blue dengan CTA Oranye.
+  - `#career`: pita Emerald lembut dengan CTA Hijau.
+  - `#social`: pita putih dengan kartu beraksen Oranye (IG) & Biru (TikTok).
+  - `footer.foot`: Deep Navy (`#0e1d3b`) dengan aksen Oranye/Biru.
+
+### Added
+- Version control dengan `CHANGELOG.md`, bump versi `package.json` ke `1.1.0`, serta annotated git tag `v1.1.0`.
+
+## [1.0.0] - 2026-12-18
+
+### Added
+- Rilis awal **Al-wildan website** berbasis Astro 5 hasil *unslop redesign* dari `https://web.alwildan.sch.id/`.
+- Self-hosted `SF Pro` (0 Google Fonts/JetBrains Mono) dengan *tactile surface* ala `kashka-cv`.
+- Hero full-viewport (`100svh`), auto-slideshow 5 jenjang, dan floating *frosted-glass pill navbar* saat scroll.
+- Default Light Mode ramah mata orang tua, 105 FAQ terfilter akurat (TK 26 / Boarding 29 / Fullday 50), Interactive Flow SPMB + 3D Globe + Simulasi Biaya 2027/2028, Kalender Akademik 12-bulan horizontal *scroll-snap*, sertifikat Cambridge ID438, 3 film pendek, 9 bahasa, floating WA bubble, serta Apple Color Emoji lokal (`public/emoji/`).
