@@ -1,0 +1,27 @@
+---
+export function getStaticPaths() {
+  return ['en', 'ar', 'zh', 'ko', 'ja', 'ru', 'fr', 'es'].map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const { lang } = Astro.params;
+const target = `/?lang=${lang}`;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <title>AL-WILDAN ISLAMIC SCHOOL</title>
+    <script is:inline define:vars={{ target }}>
+      try {
+        localStorage.removeItem('lang');
+      } catch {}
+      location.replace(target + location.hash);
+    </script>
+  </head>
+  <body>
+    <p><a href={target}>AL-WILDAN ISLAMIC SCHOOL</a></p>
+  </body>
+</html>

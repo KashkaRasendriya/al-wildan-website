@@ -247,19 +247,16 @@
   transform: none !important;
   background: var(--bg-well) !important;
   border: 1px solid var(--border-subtle) !important;
-  border-top: 2px solid var(--curr-border) !important;
   border-radius: 16px !important;
   padding: 24px !important;
   box-shadow: var(--tactile-well-shadow) !important;
   display: flex !important;
   flex-direction: column !important;
-  transition: border-color var(--t-calm), transform 180ms var(--ease-calm), box-shadow var(--t-calm) !important;
+  transition: border-color var(--t-calm) !important;
 }
 
 #experience .tic-card:hover {
   border-color: var(--curr-border) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: var(--tactile-card-shadow) !important;
 }
 
 /* Per-curriculum semantic colors: 01 Blue, 02 Orange, 03 Green */
@@ -1185,7 +1182,7 @@
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 24px !important;
-  margin: 0 auto !important;
+  margin: 0 auto clamp(48px, 5vw, 72px) !important;
   border: 0 !important;
 }
 

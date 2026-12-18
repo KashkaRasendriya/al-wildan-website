@@ -125,5 +125,16 @@ assert.ok(dist.includes('data-aw-ob-nav') && dist.includes('data-aw-nav-pill'), 
 assert.ok(dist.includes('class="aw-wa-float"'), 'Missing bottom-right floating WhatsApp');
 assert.ok(dist.includes('placeholder="Cari pertanyaan"'), 'FAQ placeholder still has ellipsis');
 assert.ok(dist.includes('Cambridge International School'), 'Missing Cambridge text');
+assert.ok(!dist.includes('location.replace(paths[want]'), 'Legacy head language redirect must be removed');
+assert.ok(!dist.includes('<span class="mono card-key">A</span>') && !dist.includes('<span class="mono card-key">B</span>') && !dist.includes('<span class="mono card-key">C</span>'), 'Commitment A/B/C card keys must be removed');
+const v6Css = await fs.readFile(path.join(PUBLIC_DIR, '_astro/v6-hero-light-emoji.css'), 'utf8');
+assert.ok(!v6Css.includes('--band-dark-blue') && !v6Css.includes('--band-dark-green') && !v6Css.includes('--band-dark-orange'), 'Classic dark mode must not include colorful section bands');
+assert.ok(dist.indexOf('<div class="cells">') < dist.indexOf('<div class="aw-tic-curriculum">'), 'Section #experience must place 8 pillars (.cells) before Kurikulum TIC to match web.alwildan.sch.id');
+const kaldikFixJs = await fs.readFile(path.join(PUBLIC_DIR, '_astro/fix-faq-kaldik.js'), 'utf8');
+assert.ok(kaldikFixJs.includes('getTodayX') && kaldikFixJs.includes('startScrollLeft'), 'Kaldik must default to today offset');
+for (const lang of ['en', 'ar', 'zh', 'ko', 'ja', 'ru', 'fr', 'es']) {
+  const st = await fs.stat(path.join(PROJECT_DIR, 'dist', lang, 'index.html'));
+  assert.ok(st.size > 0, `Missing language redirect page: /${lang}/`);
+}
 
 console.log('PASS: Redesign v4 verified (strict SF Pro self-hosted, kashka-cv tactile design system, untouched Navbar/Hero, SPMB interactive flow + balanced globe, smooth rounded FAQ, horizontal 12-month Kaldik with snap & Ke hari ini).');

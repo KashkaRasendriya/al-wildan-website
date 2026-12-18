@@ -35,18 +35,17 @@
   box-sizing: border-box !important;
   width: 100% !important;
   min-width: 1120px !important;
-  padding: 28px 26px !important;
+  padding: 28px 24px !important;
   border-radius: 20px !important;
   background-color: var(--bg-well) !important;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px) !important;
-  background-size: 20px 20px !important;
+  background-image: none !important;
   border: 1px solid var(--border-subtle) !important;
   box-shadow: var(--tactile-well-shadow) !important;
   overflow: visible !important;
 }
 
 [data-theme="light"] #spmb .sj-stream {
-  background-image: radial-gradient(rgba(15, 15, 22, 0.08) 1px, transparent 1px) !important;
+  background-image: none !important;
 }
 
 /* Connector Wires */
@@ -974,9 +973,25 @@
     contain: layout style !important;
   }
 
-  /* Kill heavy SMIL SVG sparks on mobile to prevent 60fps software rasterization lag */
+  /* Kill heavy SMIL SVG sparks, continuous dash repaints & backdrop blur on mobile */
   #spmb .sj-wires .spark {
     display: none !important;
+  }
+
+  #spmb .sj-wires .flow {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+
+  #spmb .sj-stream,
+  #spmb .sj-detail,
+  #spmb .sj-sim,
+  #spmb .sj-card,
+  #spmb .sj-radar,
+  #spmb .sj-place,
+  #spmb .sj-near {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
   #spmb .sj-cols {

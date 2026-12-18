@@ -89,6 +89,46 @@
   const nuboFrame = document.querySelector('[data-aw-nubo-frame]');
   const nuboStage = document.querySelector('[data-aw-nubo-stage]');
   if (nuboFrame && nuboStage) {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    let strokeSvg = nuboFrame.querySelector('.nubo-hero__stroke');
+    let strokePath = null;
+    if (!strokeSvg) {
+      strokeSvg = document.createElementNS(SVG_NS, 'svg');
+      strokeSvg.setAttribute('class', 'nubo-hero__stroke');
+      strokeSvg.setAttribute('aria-hidden', 'true');
+      const defs = document.createElementNS(SVG_NS, 'defs');
+      const grad = document.createElementNS(SVG_NS, 'linearGradient');
+      grad.setAttribute('id', 'aw-hero-logo-grad');
+      grad.setAttribute('x1', '0%');
+      grad.setAttribute('y1', '0%');
+      grad.setAttribute('x2', '100%');
+      grad.setAttribute('y2', '100%');
+      [
+        ['0%', 'var(--hero-stroke-1, #1d4ed8)'],
+        ['36%', 'var(--hero-stroke-2, #059669)'],
+        ['68%', 'var(--hero-stroke-3, #f59e0b)'],
+        ['100%', 'var(--hero-stroke-4, #2563eb)'],
+      ].forEach(([offset, color]) => {
+        const stop = document.createElementNS(SVG_NS, 'stop');
+        stop.setAttribute('offset', offset);
+        stop.style.stopColor = color;
+        grad.appendChild(stop);
+      });
+      defs.appendChild(grad);
+      strokeSvg.appendChild(defs);
+      strokePath = document.createElementNS(SVG_NS, 'path');
+      strokePath.setAttribute('class', 'nubo-hero__stroke-path');
+      strokePath.setAttribute('fill', 'none');
+      strokePath.setAttribute('stroke', 'url(#aw-hero-logo-grad)');
+      strokePath.setAttribute('stroke-width', '2.5');
+      strokePath.setAttribute('stroke-linejoin', 'round');
+      strokePath.setAttribute('stroke-linecap', 'round');
+      strokeSvg.appendChild(strokePath);
+      nuboFrame.appendChild(strokeSvg);
+    } else {
+      strokePath = strokeSvg.querySelector('.nubo-hero__stroke-path');
+    }
+
     const updateShape = () => {
       const { width, height } = nuboFrame.getBoundingClientRect();
       if (!width || !height) return;
@@ -96,6 +136,10 @@
       nuboStage.dataset.shaped = 'true';
       nuboStage.style.clipPath = `path('${shape.path}')`;
       nuboFrame.style.setProperty('--nubo-hero-side-y', `${shape.sideY}px`);
+      if (strokeSvg && strokePath) {
+        strokeSvg.setAttribute('viewBox', `0 0 ${round1(width)} ${round1(height)}`);
+        strokePath.setAttribute('d', shape.path);
+      }
     };
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(updateShape).observe(nuboFrame);
@@ -150,7 +194,7 @@
 
   if (nuboFrame) {
     let current = 0;
-    const SLIDE_INTERVAL_MS = 4000;
+    const SLIDE_INTERVAL_MS = 5800;
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const prevBtn = nuboFrame.querySelector('[data-aw-nubo-prev]');
     const nextBtn = nuboFrame.querySelector('[data-aw-nubo-next]');
@@ -481,11 +525,12 @@
         if (scrollTick) return;
         scrollTick = requestAnimationFrame(() => {
           scrollTick = 0;
-          const viewLeft = view.scrollLeft + 40;
+          const viewCenter = view.scrollLeft + view.clientWidth / 2;
           let nearest = 0;
           let minDist = Infinity;
           cols.forEach((col, i) => {
-            const dist = Math.abs(col.offsetLeft - viewLeft);
+            const colCenter = col.offsetLeft + col.offsetWidth / 2;
+            const dist = Math.abs(colCenter - viewCenter);
             if (dist < minDist) {
               minDist = dist;
               nearest = i;
@@ -495,11 +540,21 @@
         });
       }, { passive: true });
 
-      // Initialize marker & position on current month after Kaldik.js runs
-      requestAnimationFrame(() => {
+      // Initialize marker & center on today's month by default after Kaldik.js runs
+      // Scroll pillsWrap horizontally without calling scrollIntoView (which would jump the window away from header)
+      const initTodayPosition = () => {
+        jumpToToday(false);
         const nowIdx = ensureTodayMarker();
-        setActive(nowIdx, false);
+        const activeBtn = pillsWrap.querySelectorAll('button')[nowIdx];
+        if (activeBtn) {
+          pillsWrap.scrollLeft = Math.max(0, activeBtn.offsetLeft - (pillsWrap.clientWidth - activeBtn.offsetWidth) / 2);
+        }
+      };
+      requestAnimationFrame(() => {
+        initTodayPosition();
+        requestAnimationFrame(initTodayPosition);
       });
+      document.fonts?.ready.then(() => requestAnimationFrame(initTodayPosition));
     }
   }
 })();

@@ -14,11 +14,16 @@
 
     var selectors = [
       '.qc',
+      'section > .bar',
       '#experience .intro',
-      '#experience .aw-tic-curriculum',
-      '#experience .tic-lux',
-      '#experience .trust',
+      '#experience .aw-pillars-head',
       '#experience .cell',
+      '#experience .aw-tic-curriculum',
+      '#experience .tic-card',
+      '#experience .tic-lux',
+      '#experience .plan',
+      '#experience .stairs',
+      '#experience .trust',
       '#commitment .intro',
       '#commitment .card',
       '#journey .intro',
@@ -31,10 +36,13 @@
       '#faq .intro',
       '#faq .fq-app',
       '#kaldik .intro',
+      '#kaldik .aw-kaldik-bar',
+      '#admissions > *',
       '#career .intro',
       '#career .aperture',
       '#social .intro',
-      '#social .sc'
+      '#social .sc',
+      'footer.foot > *'
     ];
 
     var targets = Array.prototype.slice.call(document.querySelectorAll(selectors.join(',')));
@@ -157,7 +165,27 @@
     );
   }
 
+  function ensureStartAtHeader() {
+    if (window.location.hash) return;
+    try {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+    } catch (_) {}
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    window.addEventListener(
+      'load',
+      function () {
+        if (!window.location.hash) {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+      },
+      { once: true }
+    );
+  }
+
   function boot() {
+    ensureStartAtHeader();
     initReversibleScrollReveal();
     initSmoothWheelScroll();
   }

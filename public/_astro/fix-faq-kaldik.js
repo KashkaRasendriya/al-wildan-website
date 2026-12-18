@@ -95,16 +95,31 @@
 
   let isStickyMode = false;
   let maxScrollLeft = 0;
+  let startScrollLeft = 0;
   let pinTopPx = 84;
   let rafId = 0;
+  let manualScrollX = null;
+  let manualAnchorY = 0;
 
   const clamp = (val, min, max) => Math.min(max, Math.max(min, val));
+
+  const getTodayX = () => {
+    let nowIdx = cols.findIndex((c) => c.classList.contains('is-now'));
+    if (nowIdx < 0) {
+      const m = new Date().getMonth(); // Kaldik starts in July (6)
+      nowIdx = (m - 6 + 12) % 12;
+    }
+    const col = cols[nowIdx] || cols[0];
+    if (!col) return 0;
+    return clamp(col.offsetLeft - Math.max(8, (view.clientWidth - col.offsetWidth) / 2), 0, maxScrollLeft);
+  };
 
   const updateRunway = () => {
     const canStick = desktopMQ.matches && !reducedMotionMQ.matches && window.innerHeight >= 560;
 
     if (!canStick) {
       isStickyMode = false;
+      manualScrollX = null;
       kaldik.classList.remove('aw-kd-sticky-active');
       track.style.removeProperty('--kd-runway-h');
       track.style.height = '';
@@ -116,6 +131,7 @@
     maxScrollLeft = Math.max(0, view.scrollWidth - view.clientWidth);
     if (maxScrollLeft <= 4) {
       isStickyMode = false;
+      manualScrollX = null;
       kaldik.classList.remove('aw-kd-sticky-active');
       track.style.removeProperty('--kd-runway-h');
       return;
@@ -125,9 +141,14 @@
     kaldik.classList.add('aw-kd-sticky-active');
     pinTopPx = parseFloat(getComputedStyle(pin).top) || 84;
 
+    // Default Kaldik start offset = today's month so arriving at #kaldik shows today first
+    const todayX = getTodayX();
+    startScrollLeft = todayX < maxScrollLeft - 4 ? todayX : 0;
+    const forwardSpan = Math.max(1, maxScrollLeft - startScrollLeft);
+
     const pinHeight = pin.offsetHeight;
-    // Brisk, natural vertical-to-horizontal ratio (~0.58x) so normal scroll speed glides smoothly across 12 months
-    const runwayHeight = Math.ceil(pinHeight + maxScrollLeft * 0.58);
+    // Brisk, natural vertical-to-horizontal ratio (~0.58x) from today through end of academic year
+    const runwayHeight = Math.ceil(pinHeight + forwardSpan * 0.58);
     track.style.setProperty('--kd-runway-h', `${runwayHeight}px`);
 
     syncHorizontalFromScroll();
@@ -137,17 +158,24 @@
     rafId = 0;
     if (!isStickyMode || maxScrollLeft <= 0) return;
 
+    if (manualScrollX !== null) {
+      if (Math.abs(window.scrollY - manualAnchorY) < 40) {
+        return;
+      }
+      manualScrollX = null;
+    }
+
     const trackRect = track.getBoundingClientRect();
     const travel = track.offsetHeight - pin.offsetHeight;
     if (travel <= 0) return;
 
     const progress = clamp((pinTopPx - trackRect.top) / travel, 0, 1);
-    const targetLeft = progress * maxScrollLeft;
+    const targetLeft = startScrollLeft + progress * (maxScrollLeft - startScrollLeft);
 
     if (Math.abs(view.scrollLeft - targetLeft) > 0.5) {
       view.scrollLeft = targetLeft;
     }
-    pin.style.setProperty('--kd-progress', progress.toFixed(4));
+    pin.style.setProperty('--kd-progress', (targetLeft / maxScrollLeft).toFixed(4));
   };
 
   const scheduleSync = () => {
@@ -156,19 +184,36 @@
     }
   };
 
-  // Convert desired horizontal scrollLeft inside .kd-view to vertical window scrollY
+  // Convert desired horizontal scrollLeft inside .kd-view to vertical window scrollY (or smooth horizontal for past months)
   const scrollWindowToHorizontalX = (targetX) => {
     const clampedX = clamp(targetX, 0, maxScrollLeft);
     const travel = track.offsetHeight - pin.offsetHeight;
     if (travel <= 0 || maxScrollLeft <= 0) return;
 
-    const progress = clampedX / maxScrollLeft;
+    const behavior = reducedMotionMQ.matches ? 'auto' : 'smooth';
+
+    if (clampedX < startScrollLeft - 2) {
+      manualScrollX = clampedX;
+      manualAnchorY = window.scrollY;
+      view.scrollTo({ left: clampedX, behavior });
+      pin.style.setProperty('--kd-progress', (clampedX / maxScrollLeft).toFixed(4));
+      return;
+    }
+
+    manualScrollX = null;
+    const forwardSpan = Math.max(1, maxScrollLeft - startScrollLeft);
+    const progress = clamp((clampedX - startScrollLeft) / forwardSpan, 0, 1);
     const trackPageTop = window.scrollY + track.getBoundingClientRect().top;
-    const targetY = trackPageTop - pinTopPx + progress * travel;
+    const targetY = Math.max(0, Math.round(trackPageTop - pinTopPx + progress * travel));
+    if (Math.abs(window.scrollY - targetY) < 4) {
+      view.scrollTo({ left: clampedX, behavior });
+      pin.style.setProperty('--kd-progress', (clampedX / maxScrollLeft).toFixed(4));
+      return;
+    }
 
     window.scrollTo({
-      top: Math.max(0, Math.round(targetY)),
-      behavior: reducedMotionMQ.matches ? 'auto' : 'smooth',
+      top: targetY,
+      behavior,
     });
   };
 

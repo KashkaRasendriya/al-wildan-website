@@ -282,8 +282,7 @@ footer.foot {
 }
 
 #commitment .card:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: var(--tactile-card-hover-shadow) !important;
+  border-color: var(--border-strong) !important;
 }
 
 #commitment .card:nth-child(1):hover {
@@ -324,7 +323,7 @@ footer.foot {
 }
 
 #commitment .card:hover .aw-cm-icon {
-  transform: scale(1.08) translateY(-1px);
+  transform: none;
 }
 
 .aw-cm-icon--green,
@@ -473,9 +472,7 @@ footer.foot {
   height: 32px !important;
   padding: 0 12px !important;
   border-radius: 999px !important;
-  background: rgba(16, 16, 20, 0.78) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
-  backdrop-filter: blur(10px) saturate(150%) !important;
+  background: rgba(15, 23, 42, 0.88) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: #fafafa !important;
   font-family: var(--f-body) !important;
@@ -633,10 +630,7 @@ section > .bar > span:first-child::before {
   transform: scale(1.08) !important;
 }
 
-.stairs ol > li:nth-child(1) { border-top: 2px solid var(--aw-green) !important; }
-.stairs ol > li:nth-child(2) { border-top: 2px solid var(--aw-blue) !important; }
-.stairs ol > li:nth-child(3) { border-top: 2px solid var(--aw-orange) !important; }
-.stairs ol > li:nth-child(4) { border-top: 2px solid var(--aw-violet) !important; }
+.stairs ol > li { border-top: 1px solid var(--border-subtle) !important; }
 
 #experience .cell:hover {
   border-color: var(--aw-blue-border) !important;

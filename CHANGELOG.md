@@ -2,6 +2,15 @@
 
 Seluruh perubahan penting pada proyek **Al-wildan website** dicatat di sini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-19
+
+### Changed
+- **Hero Notched Stroke**: Bingkai Hero notched dengan stroke gradien warna logo AL-WILDAN (tanpa background dark), sinkron Light & Classic Dark Mode.
+- **Classic Dark Mode**: Dark mode kembali ke gaya classic graphite (`#121214` / `#18181b`) tanpa pita warna-warni per section.
+- **Full-Site Unslop Polish**: Border `1px` seragam, menghapus dot-grid, glassmorphism refleksif, animasi emoji idle, dan label A-B-C komitmen, serta menambahkan `:focus-visible`.
+- **i18n 9 Bahasa & Rute Statis**: Perluasan terjemahan 9 bahasa (`ID`, `EN`, `AR` RTL, `ZH`, `KO`, `JA`, `RU`, `FR`, `ES`) + rute statis `/[lang]/` bebas 404.
+- **Kaldik, Urutan Section & Scroll**: Default Kaldik otomatis di bulan hari ini; urutan section & sub-section `#experience` disamakan dengan `web.alwildan.sch.id` (8 Pilar sebelum Kurikulum TIC) dengan jarak rapi (`89px`); warna badge teks Jurusan TIC (`MQ`, `AE`, `ME`, `DI`) mengikuti warna ikon; efek smooth scroll & reveal di seluruh elemen (`61` elemen); halaman selalu mulai dari header (`scrollY: 0`).
+
 ## [1.3.0] - 2026-12-18
 
 ### Changed
