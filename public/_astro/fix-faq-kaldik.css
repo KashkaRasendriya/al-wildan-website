@@ -1,0 +1,893 @@
+/* ==========================================================================
+   AL-WILDAN — Modular Fixes for Section 05 / FAQ (#faq) &
+   Section 06 / Kalender Akademik (#kaldik)
+   Loaded AFTER redesign.css. Does not modify src/raw/index.html or redesign.css.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Section 05 / FAQ (#faq)
+      - Root cause fix: redesign.css `#faq .fq-cats { display: flex !important; }`
+        had higher specificity than `.fq-app [hidden] { display: none !important; }`,
+        causing all 3 category lists (TK, Boarding, Fullday) to stack visibly.
+      - Clean kashka-cv tactile left sidebar + zero dead padding on collapsed items.
+   ========================================================================== */
+
+/* Strictly enforce [hidden] across all FAQ panels, category lists, items & empty state */
+#faq [hidden],
+#faq .fq-cats[hidden],
+#faq .fq-panel[hidden],
+#faq .fq-item[hidden],
+#faq .fq-empty[hidden] {
+  display: none !important;
+}
+
+#faq .fq-app {
+  display: grid !important;
+  grid-template-columns: minmax(280px, 336px) minmax(0, 1fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+  border-bottom: 0 !important;
+}
+
+#faq .fq-side {
+  position: sticky !important;
+  top: 88px !important;
+  max-height: calc(100svh - 108px) !important;
+  padding: 18px !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 18px !important;
+  background: var(--tactile-card-bg) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(133, 133, 141, 0.35) transparent !important;
+  align-self: start !important;
+}
+
+/* Segmented Tabs: TK / Boarding / Fullday — compact 2-line layout so zero cramping */
+#faq .fq-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-well) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  flex-shrink: 0 !important;
+}
+
+#faq .fq-tab,
+#faq [role="tab"] {
+  height: auto !important;
+  min-height: 46px !important;
+  min-width: 0 !important;
+  padding: 7px 6px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: background-color var(--t-calm), color var(--t-calm), border-color var(--t-calm), box-shadow var(--t-calm) !important;
+}
+
+#faq .fq-tab + .fq-tab {
+  border-inline-start: 1px solid transparent !important;
+}
+
+#faq .fq-tab span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+#faq .fq-tab b {
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  line-height: 1 !important;
+}
+
+#faq .fq-tab:hover {
+  color: var(--text-primary) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+[data-theme="light"] #faq .fq-tab:hover {
+  background: rgba(15, 15, 22, 0.04) !important;
+}
+
+#faq .fq-tab[aria-selected="true"],
+#faq [role="tab"][aria-selected="true"] {
+  background: var(--tactile-seg-active-bg) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--tactile-seg-active-shadow) !important;
+}
+
+#faq .fq-tab[aria-selected="true"] b {
+  color: var(--text-secondary) !important;
+}
+
+/* Search Input — remove legacy bottom accent bar & align icon/input/kbd cleanly */
+#faq .fq-search {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--tactile-input-bg) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  color: var(--text-muted) !important;
+  flex-shrink: 0 !important;
+  transition: border-color var(--t-calm) !important;
+}
+
+#faq .fq-search::after {
+  display: none !important;
+  content: none !important;
+}
+
+#faq .fq-search:focus-within {
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+}
+
+#faq .fq-search svg {
+  flex-shrink: 0 !important;
+  color: var(--text-muted) !important;
+}
+
+#faq .fq-search input[type="search"] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  font-size: 13.5px !important;
+}
+
+#faq .fq-search input[type="search"]::placeholder {
+  color: var(--text-muted) !important;
+}
+
+#faq .fq-search kbd {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+
+/* Counter Meter */
+#faq .fq-meter {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  flex-shrink: 0 !important;
+}
+
+#faq .fq-meter b,
+#faq [data-meter] {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1 !important;
+  color: var(--text-primary) !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+#faq .fq-meter span {
+  font-size: 12.5px !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Category Navigation (only the active tab's nav is shown; others are [hidden]) */
+#faq .fq-cats:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+#faq .fq-cat {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding: 8px 11px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  white-space: normal !important;
+  cursor: pointer !important;
+  transition: background-color var(--t-calm), color var(--t-calm), border-color var(--t-calm), opacity var(--t-calm) !important;
+}
+
+#faq .fq-cat span {
+  min-width: 0 !important;
+}
+
+#faq .fq-cat b {
+  flex-shrink: 0 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+}
+
+#faq .fq-cat:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] #faq .fq-cat:hover {
+  background: rgba(15, 15, 22, 0.04) !important;
+}
+
+#faq .fq-cat[aria-pressed="true"] {
+  background: var(--tactile-seg-active-bg) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--tactile-seg-active-shadow) !important;
+}
+
+#faq .fq-cat[aria-pressed="true"] b {
+  color: var(--text-primary) !important;
+}
+
+#faq .fq-cat.is-zero {
+  opacity: 0.4 !important;
+}
+
+/* Right Column: Main FAQ List & Accordion Polish */
+#faq .fq-main {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+
+#faq .fq-panel:not([hidden]) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+#faq .fq-note {
+  margin: 0 0 2px !important;
+  padding: 12px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-well) !important;
+  color: var(--text-secondary) !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+}
+
+#faq .fq-note span {
+  color: var(--aw-blue) !important;
+  font-weight: 600 !important;
+  flex-shrink: 0 !important;
+}
+
+#faq .fq-item::before,
+#faq .fq-item::after {
+  display: none !important;
+  content: none !important;
+}
+
+#faq .fq-item:has([aria-expanded="true"]) {
+  background: var(--tactile-card-bg) !important;
+  border-color: var(--border-strong) !important;
+}
+
+#faq .fq-q {
+  display: grid !important;
+  grid-template-columns: 32px minmax(0, 1fr) auto 28px !important;
+  align-items: center !important;
+  gap: 0 12px !important;
+  width: 100% !important;
+  padding: 15px 18px !important;
+  background: transparent !important;
+  border: 0 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+
+#faq .fq-n {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+}
+
+#faq .fq-q[aria-expanded="true"] .fq-n {
+  color: var(--aw-blue) !important;
+}
+
+#faq .fq-qt {
+  font-family: var(--f-body) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.42 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--text-primary) !important;
+  translate: none !important;
+}
+
+#faq .fq-q:hover .fq-qt {
+  translate: none !important;
+}
+
+#faq .fq-tag {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  white-space: nowrap !important;
+}
+
+#faq .fq-plus {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border-strong) !important;
+  background: var(--bg-well) !important;
+  color: var(--text-secondary) !important;
+  flex-shrink: 0 !important;
+}
+
+#faq .fq-q[aria-expanded="true"] .fq-plus {
+  background: var(--cta-primary-bg) !important;
+  border-color: var(--cta-primary-bg) !important;
+  color: var(--cta-primary-ink) !important;
+}
+
+/* Fix dead bottom padding on collapsed FAQ answers */
+#faq .fq-a {
+  padding: 0 !important;
+  display: grid !important;
+}
+
+#faq .fq-a > div {
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+#faq .fq-a p {
+  margin: 0 !important;
+  padding: 0 20px 18px 62px !important;
+  max-width: none !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+  color: var(--text-secondary) !important;
+}
+
+#faq .fq-empty {
+  padding: 40px 20px !important;
+  border-radius: 14px !important;
+  border: 1px dashed var(--border-strong) !important;
+  background: var(--bg-well) !important;
+  color: var(--text-secondary) !important;
+  font-size: 14.5px !important;
+  text-align: center !important;
+}
+
+#faq .fq-ask {
+  margin: 8px 0 0 !important;
+  padding: 20px 24px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--tactile-card-bg) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+#faq .fq-ask-t {
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+#faq .fq-ask-b {
+  font-size: 14px !important;
+  color: var(--text-secondary) !important;
+}
+
+@media (max-width: 1099px) {
+  #faq .fq-app {
+    grid-template-columns: 1fr !important;
+  }
+
+  #faq .fq-side {
+    position: static !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  #faq .fq-cats:not([hidden]) {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding: 2px 0 4px !important;
+    scrollbar-width: none !important;
+  }
+
+  #faq .fq-cats:not([hidden])::-webkit-scrollbar {
+    display: none;
+  }
+
+  #faq .fq-cat {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 7px 12px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #faq .fq-q {
+    grid-template-columns: 26px minmax(0, 1fr) 26px !important;
+    gap: 0 10px !important;
+    padding: 14px 14px !important;
+  }
+
+  #faq .fq-tag {
+    display: none !important;
+  }
+
+  #faq .fq-a p {
+    padding: 0 14px 16px 50px !important;
+  }
+}
+
+/* ==========================================================================
+   2. Section 06 / Kalender Akademik (#kaldik)
+      - Visual Glitch Fixes (especially November 2026!):
+        1. Reset `.kd-card` `margin-left` (Home.LnxbxLID.css applied `--x`-based
+           margin-left, causing November `--x: 0.9167` to overflow right!).
+        2. Make `.kd-card` `position: relative` so `::before` accent bar stays
+           inside the card instead of jumping to the top of `.kd-col`.
+        3. Remove `.kd-view::before` & `.kd-view::after` edge-fade overlays
+           which sat at ~1152px and smeared across Oktober/November on scroll.
+        4. Reset `.kd-now` `height: auto; max-height: none; border: 0;` and hide
+           `.kd-now::after` (fixes 340px vertical dashed line shooting down).
+        5. Fix `.kd-line::after`, `.kd-tick`, `.kd-hol`, `.kd-node` margins &
+           clamped positions so dense/edge markers (November 91.67%) never clip.
+        6. Fix `.kd-down li::before` stray bullet dot & clean event accents.
+      - Vertical Scroll -> Automatic Horizontal Scroll on Desktop (>= 960px):
+        Uses sticky `.kd-pin` inside dynamically-sized `.kd-track` runway.
+        Mobile (< 960px) retains native touch swipe + scroll-snap-type: x mandatory.
+   ========================================================================== */
+
+#kaldik {
+  overflow-x: clip !important;
+}
+
+/* Keep scroll-snap-type: x mandatory in base CSS for mobile & checks */
+#kaldik .kd-view {
+  scroll-snap-type: x mandatory !important;
+}
+
+/* Remove broken pseudo-element fade bars that smeared across Oktober/November */
+#kaldik .kd-view::before,
+#kaldik .kd-view::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Desktop sticky horizontal scroll runway (activated by fix-faq-kaldik.js >= 960px) */
+@media (min-width: 960px) {
+  #kaldik.aw-kd-sticky-active .kd-app {
+    position: relative !important;
+    overflow: visible !important;
+  }
+
+  #kaldik.aw-kd-sticky-active .kd-track {
+    position: relative !important;
+    height: var(--kd-runway-h, auto) !important;
+    overflow: visible !important;
+  }
+
+  #kaldik.aw-kd-sticky-active .kd-pin {
+    position: sticky !important;
+    top: 84px !important;
+    width: 100% !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  #kaldik.aw-kd-sticky-active .kd-view {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+  }
+}
+
+/* Ensure .kd-rail is driven cleanly via .kd-view scrollLeft (never double-translated) */
+#kaldik .kd-rail {
+  transform: none !important;
+  background: none !important;
+}
+
+/* Subtle horizontal progress bar under .aw-kaldik-bar when sticky scroll is active */
+.aw-kaldik-bar {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.aw-kd-progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+  margin-top: -4px;
+  display: none;
+}
+
+#kaldik.aw-kd-sticky-active .aw-kd-progress {
+  display: block;
+}
+
+.aw-kd-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--aw-blue), var(--aw-green), var(--aw-orange));
+  transform-origin: left center;
+  transform: scaleX(var(--kd-progress, 0));
+  will-change: transform;
+}
+
+/* Ensure cards & children are never stuck at opacity: 0 */
+#kaldik .kd-app :is(.kd-up, .kd-node, .kd-col-h, .kd-down) {
+  opacity: 1 !important;
+}
+
+#kaldik .kd-col {
+  overflow: hidden !important;
+}
+
+#kaldik .kd-col.odd .kd-up {
+  padding: 0 !important;
+}
+
+/* Fix November & high-`--x` card horizontal overflow + misplaced ::before bar */
+#kaldik .kd-card {
+  position: relative !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  transform: none !important;
+  opacity: 1 !important;
+  padding: 13px 14px 12px !important;
+  border-radius: 12px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+}
+
+#kaldik .kd-col.focus .kd-card {
+  transform: none !important;
+  opacity: 1 !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+}
+
+#kaldik .kd-card::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 14px !important;
+  right: 14px !important;
+  height: 2px !important;
+  border-radius: 999px !important;
+  background: var(--aw-blue) !important;
+  opacity: 0.85 !important;
+}
+
+#kaldik .kd-card.k-ujian::before {
+  background: var(--aw-orange) !important;
+}
+
+#kaldik .kd-card.k-libur::before {
+  background: #f43f5e !important;
+}
+
+#kaldik .kd-card-t {
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: var(--text-primary) !important;
+}
+
+#kaldik .kd-card-k {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--aw-orange) !important;
+}
+
+#kaldik .kd-card-f {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 2px !important;
+}
+
+#kaldik .kd-date {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+}
+
+#kaldik .kd-rel {
+  font-size: 11.5px !important;
+  color: var(--text-muted) !important;
+}
+
+/* Fix Timeline Axis (.kd-line), Holiday Spans (.kd-hol), Ticks (.kd-tick), Node (.kd-node) & Today Marker (.kd-now) */
+#kaldik .kd-line {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 30px !important;
+  margin: 4px 0 2px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  overflow: visible !important;
+}
+
+#kaldik .kd-line::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 12px !important;
+  right: 12px !important;
+  top: 50% !important;
+  height: 2px !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  background: var(--border-subtle) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+#kaldik .kd-line::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Holiday spans: restore proper range bar instead of a 6px dot at 50% */
+#kaldik .kd-hol {
+  position: absolute !important;
+  top: 50% !important;
+  left: clamp(12px, var(--x0, 0%), calc(100% - 20px)) !important;
+  width: max(8px, calc(var(--x1, 10%) - var(--x0, 0%) - 10px)) !important;
+  max-width: calc(100% - 24px) !important;
+  height: 5px !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  border-radius: 999px !important;
+  background: rgba(244, 63, 94, 0.55) !important;
+  opacity: 0.9 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+/* Event ticks: clamped inside pill, reset legacy margins, color-coded */
+#kaldik .kd-tick {
+  position: absolute !important;
+  top: 50% !important;
+  left: clamp(14px, var(--x, 50%), calc(100% - 14px)) !important;
+  transform: translate(-50%, -50%) !important;
+  width: 5px !important;
+  height: 5px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--aw-blue) !important;
+  opacity: 0.78 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+#kaldik .kd-tick.k-ujian {
+  background: var(--aw-orange) !important;
+}
+
+#kaldik .kd-tick.k-libur {
+  background: #f43f5e !important;
+}
+
+#kaldik .kd-tick.r {
+  width: 4px !important;
+  height: 4px !important;
+  background: var(--text-muted) !important;
+  opacity: 0.45 !important;
+}
+
+/* Main agenda node: clean centered dot without legacy offset/rings */
+#kaldik .kd-node {
+  position: absolute !important;
+  top: 50% !important;
+  left: clamp(14px, var(--x, 50%), calc(100% - 14px)) !important;
+  transform: translate(-50%, -50%) !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 !important;
+  border: 2px solid var(--bg-card) !important;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.45) !important;
+  border-radius: 999px !important;
+  background: var(--aw-blue) !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+
+#kaldik .kd-node.k-ujian {
+  background: var(--aw-orange) !important;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.45) !important;
+}
+
+#kaldik .kd-node::before,
+#kaldik .kd-node::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Fix Today Marker (.kd-now): remove 340px legacy dashed height */
+#kaldik .kd-now {
+  position: absolute !important;
+  top: -3px !important;
+  bottom: -3px !important;
+  left: clamp(16%, var(--x, 50%), 84%) !important;
+  width: 2px !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #34d399 !important;
+  border-radius: 999px !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+#kaldik .kd-now::after {
+  display: none !important;
+  content: none !important;
+}
+
+#kaldik .kd-now span {
+  position: absolute !important;
+  top: -21px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: #059669 !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Fix .kd-down event list items (remove stray ::before dot overlapping border) */
+#kaldik .kd-down li {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 7px 10px 7px 12px !important;
+  border-radius: 9px !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left: 2.5px solid var(--aw-blue) !important;
+  font-size: 12.5px !important;
+  line-height: 1.38 !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] #kaldik .kd-down li {
+  background: rgba(15, 15, 22, 0.025) !important;
+}
+
+#kaldik .kd-down li::before {
+  display: none !important;
+  content: none !important;
+}
+
+#kaldik .kd-down li.k-ujian {
+  border-left-color: var(--aw-orange) !important;
+}
+
+#kaldik .kd-down li.k-libur {
+  border-left-color: #f43f5e !important;
+}
+
+#kaldik .kd-down li span {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+#kaldik .kd-down li.kd-more {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 2px 2px 0 !important;
+}
+
+#kaldik .kd-down li.kd-more button {
+  color: var(--aw-blue) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  padding: 2px 0 !important;
+}
+
+/* Tactile polish for Kaldik detail modal (.kd-sheet) */
+dialog.kd-sheet {
+  background: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.72) !important;
+}

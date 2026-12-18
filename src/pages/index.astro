@@ -1,0 +1,6 @@
+---
+// 1:1 SSR reproduction of https://web.alwildan.sch.id/
+// shortcut: serves verbatim captured HTML for exact 1:1 parity, split into Astro components during redesign phase
+import rawHtml from '../raw/index.html?raw';
+---
+<Fragment set:html={rawHtml} />

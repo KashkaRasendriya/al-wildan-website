@@ -1,0 +1,1403 @@
+/* ==========================================================================
+   AL-WILDAN ISLAMIC SCHOOL — Section 01 (#experience) Modular Fix
+   Design System: Kashka-cv Tactile Graphite Ramp (Dark & Light)
+   Typography: Strict SF Pro Display / SF Pro Text
+   Container: 1380px wide alignment
+   Fixes:
+     1. Tiga kurikulum, satu jalan terpadu — semantic tinted badges & highlights
+     2. Jurusan TIC (MQ, AE, ME, DI) — eliminate color/gradient/SVG glitches,
+        kashka-cv tactile pills for "Tersedia di TK SD SMP SMA" & CTA buttons
+     3. Clean 3-way structural & visual split:
+        (a) Kurikulum TIC, (b) Jurusan TIC, (c) Pengakuan Internasional
+     4. Naik tingkat TK–SMA (.stairs) — kill .step::before gradient bar,
+        eliminate double-card nesting, clean level accents
+     5. 8 Pilar Pengalaman Belajar — spacious 2x4 grid (2 cols desktop/tablet,
+        1 col <= 640px) with larger typography & tactile hover
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --exp-container: 1380px;
+
+  /* Extended semantic accents matching kashka-cv graphite ramp */
+  --exp-blue: var(--aw-blue, #60a5fa);
+  --exp-blue-bg: var(--aw-blue-bg, #2563eb);
+  --exp-blue-soft: rgba(96, 165, 250, 0.14);
+  --exp-blue-border: rgba(96, 165, 250, 0.30);
+
+  --exp-green: var(--aw-green, #34d399);
+  --exp-green-bg: var(--aw-green-bg, #059669);
+  --exp-green-soft: rgba(52, 211, 153, 0.14);
+  --exp-green-border: rgba(52, 211, 153, 0.30);
+
+  --exp-orange: var(--aw-orange, #fbbf24);
+  --exp-orange-bg: var(--aw-orange-bg, #d97706);
+  --exp-orange-soft: rgba(251, 191, 36, 0.14);
+  --exp-orange-border: rgba(251, 191, 36, 0.30);
+
+  --exp-purple: #a78bfa;
+  --exp-purple-bg: #7c3aed;
+  --exp-purple-soft: rgba(167, 139, 250, 0.14);
+  --exp-purple-border: rgba(167, 139, 250, 0.30);
+
+  --exp-cyan: #22d3ee;
+  --exp-cyan-bg: #0891b2;
+  --exp-cyan-soft: rgba(34, 211, 238, 0.14);
+  --exp-cyan-border: rgba(34, 211, 238, 0.30);
+}
+
+[data-theme="light"] {
+  --exp-blue: #2563eb;
+  --exp-blue-bg: #2563eb;
+  --exp-blue-soft: rgba(37, 99, 235, 0.10);
+  --exp-blue-border: rgba(37, 99, 235, 0.24);
+
+  --exp-green: #059669;
+  --exp-green-bg: #059669;
+  --exp-green-soft: rgba(5, 150, 105, 0.10);
+  --exp-green-border: rgba(5, 150, 105, 0.24);
+
+  --exp-orange: #d97706;
+  --exp-orange-bg: #d97706;
+  --exp-orange-soft: rgba(217, 119, 6, 0.10);
+  --exp-orange-border: rgba(217, 119, 6, 0.24);
+
+  --exp-purple: #7c3aed;
+  --exp-purple-bg: #7c3aed;
+  --exp-purple-soft: rgba(124, 58, 237, 0.10);
+  --exp-purple-border: rgba(124, 58, 237, 0.24);
+
+  --exp-cyan: #0891b2;
+  --exp-cyan-bg: #0891b2;
+  --exp-cyan-soft: rgba(8, 145, 178, 0.10);
+  --exp-cyan-border: rgba(8, 145, 178, 0.24);
+}
+
+/* ==========================================================================
+   0. 1380px Wide Container Alignment for Section 01 (#experience)
+   ========================================================================== */
+#experience > *,
+#experience .bar,
+#experience .intro,
+#experience .tic,
+#experience .aw-pillars-head,
+#experience .cells {
+  max-width: var(--exp-container) !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+}
+
+#experience .intro {
+  margin-bottom: 44px !important;
+}
+
+/* ==========================================================================
+   3. Clean 3-Way Structural & Visual Split of .tic:
+      (a) Kurikulum TIC  |  (b) Jurusan TIC (.tic-lux)  |  (c) Pengakuan (.trust)
+      Note: [data-tic] remains parent container so Tic JS keeps working 100%.
+   ========================================================================== */
+#experience .tic {
+  margin: 0 auto 64px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+/* Shared crisp kashka-cv eyebrow pill for all subsections in #experience */
+#experience .tic-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: fit-content !important;
+  margin: 0 0 14px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  line-height: 1.2 !important;
+}
+
+#experience .tic-eyebrow i {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 999px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Distinct semantic dot colors per subsection */
+#experience .tic-head .tic-eyebrow i {
+  background: var(--exp-blue) !important;
+}
+
+#experience .tic-lux-head .tic-eyebrow i {
+  background: var(--exp-green) !important;
+}
+
+#experience .trust-text .tic-eyebrow i {
+  background: var(--exp-orange) !important;
+}
+
+#experience .aw-pillars-head .tic-eyebrow i {
+  background: var(--exp-purple) !important;
+}
+
+/* ==========================================================================
+   1. BLOCK A — Kurikulum TIC ("Tiga kurikulum, satu jalan terpadu")
+      Works seamlessly both with optional .aw-tic-curriculum wrapper and raw DOM
+   ========================================================================== */
+#experience .aw-tic-curriculum {
+  padding: 36px !important;
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+/* Fallback framing if .tic-head + .tic-stage are direct children of .tic */
+#experience .tic > .tic-head {
+  padding: 36px 36px 0 !important;
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-bottom: 0 !important;
+  border-radius: 22px 22px 0 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  max-width: none !important;
+}
+
+[data-theme="light"] #experience .tic > .tic-head {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+}
+
+#experience .tic > .tic-stage {
+  padding: 28px 36px 36px !important;
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 22px 22px !important;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55) !important;
+}
+
+[data-theme="light"] #experience .tic > .tic-stage {
+  box-shadow: 0 8px 20px -10px rgba(15, 15, 22, 0.09) !important;
+}
+
+#experience .aw-tic-curriculum .tic-head {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  max-width: 780px !important;
+}
+
+#experience .aw-tic-curriculum .tic-stage {
+  padding: 28px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#experience .tic-head h3 {
+  font-family: var(--f-display) !important;
+  font-size: clamp(24px, 2.8vw, 34px) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-primary) !important;
+  margin: 0 0 10px !important;
+}
+
+#experience .tic-head .lede {
+  margin: 0 !important;
+  max-width: 680px !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* 3 Curriculum Cards — Clean kashka-cv graphite cards with semantic highlights */
+#experience .tic-stage {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+
+#experience .tic-card {
+  --curr-color: var(--exp-blue);
+  --curr-soft: var(--exp-blue-soft);
+  --curr-border: var(--exp-blue-border);
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid var(--curr-border) !important;
+  border-radius: 16px !important;
+  padding: 24px !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: border-color var(--t-calm), transform 180ms var(--ease-calm), box-shadow var(--t-calm) !important;
+}
+
+#experience .tic-card:hover {
+  border-color: var(--curr-border) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+/* Per-curriculum semantic colors: 01 Blue, 02 Orange, 03 Green */
+#experience .tic-card.c0 {
+  --curr-color: var(--exp-blue);
+  --curr-soft: var(--exp-blue-soft);
+  --curr-border: var(--exp-blue-border);
+}
+
+#experience .tic-card.c1 {
+  --curr-color: var(--exp-orange);
+  --curr-soft: var(--exp-orange-soft);
+  --curr-border: var(--exp-orange-border);
+}
+
+#experience .tic-card.c2 {
+  --curr-color: var(--exp-green);
+  --curr-soft: var(--exp-green-soft);
+  --curr-border: var(--exp-green-border);
+}
+
+/* Flatten inner .tic-card-in so there is zero double-card nesting */
+#experience .tic-card-in {
+  position: static !important;
+  transform: none !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  height: 100% !important;
+}
+
+/* Highlighted curriculum number pill (01 / 02 / 03) */
+#experience .tic-card .tic-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  min-width: 36px !important;
+  height: 28px !important;
+  margin: 0 0 2px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  background: var(--curr-soft) !important;
+  border: 1px solid var(--curr-border) !important;
+  box-shadow: none !important;
+  color: var(--curr-color) !important;
+  font-family: var(--f-body) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Highlighted curriculum title */
+#experience .tic-card h4 {
+  margin: 0 !important;
+  font-family: var(--f-display) !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#experience .tic-card h4::before {
+  content: "" !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 999px !important;
+  background: var(--curr-color) !important;
+  flex-shrink: 0 !important;
+}
+
+#experience .tic-card p {
+  margin: 0 !important;
+  font-family: var(--f-body) !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ==========================================================================
+   2. BLOCK B — Jurusan TIC (.tic-lux & .plans)
+      - Separated as its own standalone subsection block
+      - Fixes ALL color glitches (.tic-lux::before, .plan-code gradient box,
+        .plan-feat svg solid blob, neon glow box-shadows)
+      - Restyles "Tersedia di TK SD SMP SMA" & CTA into kashka-cv tactile pills
+   ========================================================================== */
+#experience .tic-lux {
+  position: relative !important;
+  isolation: auto !important;
+  margin: 56px 0 0 !important;
+  padding: 36px !important;
+  background: var(--bg-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  overflow: visible !important;
+}
+
+/* Kill legacy blurry blue+orange glow behind .tic-lux */
+#experience .tic-lux::before,
+#experience .tic-lux::after {
+  display: none !important;
+  content: none !important;
+}
+
+#experience .tic-lux-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 20px 32px !important;
+  margin-bottom: 28px !important;
+  padding-bottom: 24px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+#experience .tic-lux-head > div:first-child {
+  max-width: 680px !important;
+}
+
+#experience .tic-lux-head h3 {
+  font-family: var(--f-display) !important;
+  font-size: clamp(24px, 2.8vw, 34px) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-primary) !important;
+  margin: 0 0 10px !important;
+}
+
+#experience .tic-lux-head h3 em {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--exp-green) !important;
+}
+
+#experience .tic-lux-head .lede {
+  margin: 0 !important;
+  max-width: 620px !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Jenjang Segmented Switcher */
+#experience .lvswitch {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#experience .lvswitch-k {
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+#experience .tic .seg {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 4px !important;
+  border-radius: 13px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+}
+
+#experience .tic .seg-pill {
+  display: none !important;
+}
+
+#experience .tic [role="radio"] {
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--text-secondary) !important;
+  font-family: var(--f-body) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color var(--t-calm), color var(--t-calm), border-color var(--t-calm), box-shadow var(--t-calm) !important;
+}
+
+#experience .tic [role="radio"]:hover {
+  color: var(--text-primary) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="light"] #experience .tic [role="radio"]:hover {
+  background: rgba(15, 15, 22, 0.05) !important;
+}
+
+#experience .tic [role="radio"][aria-checked="true"] {
+  background: var(--tactile-seg-active-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--tactile-seg-active-shadow) !important;
+}
+
+/* 4-Column Jurusan Cards Grid */
+#experience .plans {
+  perspective: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+
+#experience .plan {
+  --plan-accent: var(--exp-blue);
+  --plan-accent-bg: var(--exp-blue-bg);
+  --plan-accent-soft: var(--exp-blue-soft);
+  --plan-accent-border: var(--exp-blue-border);
+  position: relative !important;
+  transform: none !important;
+  transform-style: flat !important;
+  background: var(--tactile-card-bg) !important;
+  background-image: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 18px !important;
+  padding: 22px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transition: border-color var(--t-calm), opacity var(--t-calm), transform 180ms var(--ease-calm), box-shadow var(--t-calm) !important;
+}
+
+/* Semantic accent mapping per Jurusan */
+#experience .plan-MQ {
+  --plan-accent: var(--exp-green);
+  --plan-accent-bg: var(--exp-green-bg);
+  --plan-accent-soft: var(--exp-green-soft);
+  --plan-accent-border: var(--exp-green-border);
+}
+
+#experience .plan-AE {
+  --plan-accent: var(--exp-blue);
+  --plan-accent-bg: var(--exp-blue-bg);
+  --plan-accent-soft: var(--exp-blue-soft);
+  --plan-accent-border: var(--exp-blue-border);
+}
+
+#experience .plan-ME {
+  --plan-accent: var(--exp-orange);
+  --plan-accent-bg: var(--exp-orange-bg);
+  --plan-accent-soft: var(--exp-orange-soft);
+  --plan-accent-border: var(--exp-orange-border);
+}
+
+#experience .plan-DI {
+  --plan-accent: var(--exp-purple);
+  --plan-accent-bg: var(--exp-purple-bg);
+  --plan-accent-soft: var(--exp-purple-soft);
+  --plan-accent-border: var(--exp-purple-border);
+}
+
+#experience .plan:hover,
+#experience .plan:focus-visible {
+  border-color: var(--plan-accent-border) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  transform: translateY(-2px) !important;
+}
+
+#experience .plan.is-on {
+  border-color: var(--plan-accent-border) !important;
+  box-shadow: 0 0 0 1px var(--plan-accent-border), var(--tactile-card-shadow) !important;
+  transform: translateY(-2px) !important;
+}
+
+#experience .plan.is-via {
+  border-style: dashed !important;
+  border-color: var(--plan-accent-border) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+#experience .plan.is-off {
+  opacity: 0.44 !important;
+  filter: saturate(0.45) !important;
+  transform: none !important;
+}
+
+#experience .plan.is-off:hover {
+  opacity: 0.78 !important;
+  filter: none !important;
+}
+
+#experience .plan-ring,
+#experience .plan-spot {
+  display: none !important;
+}
+
+#experience .plan-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-height: 38px !important;
+  margin-bottom: 2px !important;
+}
+
+#experience .plan-ic {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  background: var(--plan-accent-soft) !important;
+  border: 1px solid var(--plan-accent-border) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--plan-accent) !important;
+}
+
+#experience .plan-ic svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Status badge ("Tersedia", "lewat INT", "Mulai di SMP") */
+#experience .plan-state {
+  font-family: var(--f-body) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  box-shadow: none !important;
+}
+
+#experience .plan-state:empty {
+  display: none !important;
+}
+
+#experience .plan.is-on .plan-state {
+  background: var(--plan-accent-soft) !important;
+  border-color: var(--plan-accent-border) !important;
+  color: var(--plan-accent) !important;
+  box-shadow: none !important;
+}
+
+#experience .plan.is-via .plan-state {
+  background: var(--plan-accent-soft) !important;
+  border-color: var(--plan-accent-border) !important;
+  color: var(--plan-accent) !important;
+}
+
+#experience .plan.is-off .plan-state {
+  background: var(--bg-well) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-muted) !important;
+}
+
+/* FIX GLITCH #1: Remove solid gradient background & drop-shadow from .plan-code */
+#experience .plan-code {
+  display: inline-block !important;
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  filter: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-family: var(--f-display) !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--plan-accent) !important;
+}
+
+#experience .plan h4 {
+  margin: 2px 0 0 !important;
+  font-family: var(--f-display) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+
+#experience .plan-pitch {
+  margin: 0 !important;
+  font-family: var(--f-body) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* FIX GLITCH #2: Clean tinted checkmark icons instead of clashing green-on-solid blobs */
+#experience .plan-feat {
+  margin: 6px 0 auto !important;
+  padding: 14px 0 0 !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+}
+
+#experience .plan-feat li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 9px !important;
+  font-family: var(--f-body) !important;
+  font-size: 13.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.48 !important;
+  color: var(--text-secondary) !important;
+}
+
+#experience .plan-feat svg {
+  width: 18px !important;
+  height: 18px !important;
+  padding: 3px !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+  margin-top: 1px !important;
+  background: var(--plan-accent-soft) !important;
+  color: var(--plan-accent) !important;
+  box-shadow: none !important;
+}
+
+/* FIX "TERSEDIA DI TK SD SMP SMA": Clean label + kashka-cv tactile pills */
+#experience .plan-lv {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  margin-top: 6px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+#experience .plan-lv .plan-lv-k {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--f-body) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--text-muted) !important;
+}
+
+#experience .plan-lv > div {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+/* Base unavailable chip */
+#experience .plan-lv .lv {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 42px !important;
+  height: 28px !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px dashed var(--border-subtle) !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  opacity: 0.52 !important;
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  transition: background-color var(--t-calm), border-color var(--t-calm), color var(--t-calm), transform 150ms var(--ease-calm), box-shadow var(--t-calm) !important;
+}
+
+/* Available chip (.lv.on) */
+#experience .plan-lv .lv.on {
+  opacity: 1 !important;
+  background: var(--plan-accent-soft) !important;
+  border: 1px solid var(--plan-accent-border) !important;
+  color: var(--plan-accent) !important;
+  box-shadow: none !important;
+}
+
+/* Available via INT chip (.lv.via) */
+#experience .plan-lv .lv.via {
+  opacity: 0.9 !important;
+  background: transparent !important;
+  border: 1px dashed var(--plan-accent-border) !important;
+  color: var(--plan-accent) !important;
+  box-shadow: none !important;
+}
+
+/* Currently filtered jenjang (.lv.cur) */
+#experience .plan-lv .lv.cur {
+  opacity: 1 !important;
+  background: var(--plan-accent-bg) !important;
+  border: 1px solid var(--plan-accent-bg) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px var(--plan-accent-soft) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* FIX .plan-cta ("Cek kampus & biaya"): Smooth rounded kashka-cv tactile button */
+#experience .plan-cta {
+  width: 100% !important;
+  height: 42px !important;
+  margin-top: 12px !important;
+  padding: 0 16px !important;
+  border-radius: 12px !important;
+  background: var(--tactile-btn-bg) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--f-body) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: background-color var(--t-calm), border-color var(--t-calm), color var(--t-calm), box-shadow var(--t-calm), transform 120ms var(--ease-calm) !important;
+}
+
+#experience .plan-cta:hover,
+#experience .plan.is-on .plan-cta {
+  background: var(--tactile-btn-primary-bg) !important;
+  color: var(--tactile-btn-primary-ink) !important;
+  border-color: var(--tactile-btn-primary-border) !important;
+  box-shadow: var(--tactile-btn-primary-shadow) !important;
+}
+
+#experience .plan-cta:active {
+  transform: translateY(0.5px) scale(0.985) !important;
+}
+
+#experience .plan-cta svg {
+  width: 15px !important;
+  height: 15px !important;
+  transition: transform 180ms var(--ease-calm) !important;
+}
+
+#experience .plan-cta:hover svg {
+  transform: translateX(3px) !important;
+}
+
+/* ==========================================================================
+   4. Naik Tingkat dari TK sampai SMA (.stairs)
+      - KILL .step::before weird blue-to-orange gradient strip!
+      - Eliminate double-card nesting (.stairs ol > li vs button.step)
+      - Clean kashka-cv tactile cards with crisp level accent badges
+   ========================================================================== */
+#experience .stairs {
+  margin: 32px 0 0 !important;
+  padding: 28px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  border-radius: 0 !important;
+}
+
+#experience .stairs-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 8px 20px !important;
+  margin-bottom: 18px !important;
+}
+
+#experience .stairs-head p {
+  margin: 0 !important;
+  font-family: var(--f-display) !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+
+#experience .stairs-head span {
+  font-family: var(--f-body) !important;
+  font-size: 13.5px !important;
+  color: var(--text-secondary) !important;
+}
+
+#experience .stairs ol {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+/* Strip outer <li> card chrome so button.step is the single clean tactile card */
+#experience .stairs ol > li {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 0 !important;
+  transform: none !important;
+}
+
+#experience .stairs ol > li::before,
+#experience .stairs ol > li::after,
+#experience .stairs .step::before,
+#experience .stairs .step::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+#experience .stairs .step {
+  --step-accent: var(--exp-blue);
+  --step-soft: var(--exp-blue-soft);
+  --step-border: var(--exp-blue-border);
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 172px !important;
+  padding: 20px !important;
+  border-radius: 16px !important;
+  background: var(--tactile-card-bg) !important;
+  background-image: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  color: var(--text-primary) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  opacity: 1 !important;
+  scale: 1 !important;
+  transform: none !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: border-color var(--t-calm), box-shadow var(--t-calm), transform 180ms var(--ease-calm) !important;
+}
+
+/* Semantic level accents: TK Green, SD Blue, SMP Orange, SMA Purple */
+#experience .stairs .step[data-level="TK"] {
+  --step-accent: var(--exp-green);
+  --step-soft: var(--exp-green-soft);
+  --step-border: var(--exp-green-border);
+}
+
+#experience .stairs .step[data-level="SD"] {
+  --step-accent: var(--exp-blue);
+  --step-soft: var(--exp-blue-soft);
+  --step-border: var(--exp-blue-border);
+}
+
+#experience .stairs .step[data-level="SMP"] {
+  --step-accent: var(--exp-orange);
+  --step-soft: var(--exp-orange-soft);
+  --step-border: var(--exp-orange-border);
+}
+
+#experience .stairs .step[data-level="SMA"] {
+  --step-accent: var(--exp-purple);
+  --step-soft: var(--exp-purple-soft);
+  --step-border: var(--exp-purple-border);
+}
+
+#experience .stairs .step:hover {
+  border-color: var(--step-border) !important;
+  transform: translateY(-2px) !important;
+}
+
+#experience .stairs .step.is-on {
+  border-color: var(--step-accent) !important;
+  box-shadow: 0 0 0 2px var(--step-soft), var(--tactile-card-shadow) !important;
+  transform: translateY(-2px) !important;
+}
+
+#experience .stairs .step-ic {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  background: var(--step-soft) !important;
+  border: 1px solid var(--step-border) !important;
+  color: var(--step-accent) !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#experience .stairs .step.is-on .step-ic {
+  background: var(--step-accent) !important;
+  border-color: var(--step-accent) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] #experience .stairs .step.is-on .step-ic {
+  color: #121214 !important;
+}
+
+#experience .stairs .step-ic svg {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+#experience .stairs .step b {
+  font-family: var(--f-display) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+  line-height: 1.1 !important;
+}
+
+/* Jurusan pills inside each TK/SD/SMP/SMA card */
+#experience .stairs .step-m {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+#experience .stairs .pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: none !important;
+  transition: background-color var(--t-calm), border-color var(--t-calm), color var(--t-calm), opacity var(--t-calm) !important;
+}
+
+#experience .stairs .pill-MQ {
+  background: var(--exp-green-soft) !important;
+  border: 1px solid var(--exp-green-border) !important;
+  color: var(--exp-green) !important;
+}
+
+#experience .stairs .pill-AE {
+  background: var(--exp-blue-soft) !important;
+  border: 1px solid var(--exp-blue-border) !important;
+  color: var(--exp-blue) !important;
+}
+
+#experience .stairs .pill-ME {
+  background: var(--exp-orange-soft) !important;
+  border: 1px solid var(--exp-orange-border) !important;
+  color: var(--exp-orange) !important;
+}
+
+#experience .stairs .pill-DI {
+  background: var(--exp-purple-soft) !important;
+  border: 1px solid var(--exp-purple-border) !important;
+  color: var(--exp-purple) !important;
+}
+
+#experience .stairs .pill-INT {
+  background: var(--exp-cyan-soft) !important;
+  border: 1px solid var(--exp-cyan-border) !important;
+  color: var(--exp-cyan) !important;
+}
+
+#experience .tic-lux[data-lit="MQ"] .pill-MQ,
+#experience .tic-lux[data-lit="AE"] .pill-AE,
+#experience .tic-lux[data-lit="ME"] .pill-ME,
+#experience .tic-lux[data-lit="DI"] .pill-DI,
+#experience .tic-lux[data-lit="INT"] .pill-INT,
+#experience .stairs .pill:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   3c. BLOCK C — Pengakuan Internasional (.trust)
+       Standalone separated subsection block with 1380px alignment
+   ========================================================================== */
+#experience .trust {
+  margin: 56px 0 0 !important;
+  padding: 40px !important;
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) !important;
+  align-items: center !important;
+  gap: 44px !important;
+}
+
+#experience .trust-text h3 {
+  font-family: var(--f-display) !important;
+  font-size: clamp(24px, 2.8vw, 34px) !important;
+  font-weight: 600 !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-primary) !important;
+  margin: 0 0 6px !important;
+}
+
+#experience .trust-text h3 em {
+  color: var(--exp-orange) !important;
+}
+
+#experience .partner {
+  display: grid !important;
+  grid-template-columns: 150px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+  padding: 16px 18px !important;
+  border-radius: 14px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+}
+
+#experience .partner b {
+  font-family: var(--f-display) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+#experience .partner li {
+  font-family: var(--f-body) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Remove glowing purple square bullet from Home.css */
+#experience .partner li::before {
+  background: var(--exp-blue) !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  width: 6px !important;
+  height: 6px !important;
+  top: 0.55em !important;
+}
+
+#experience .cert-tag {
+  background: var(--bg-surface) !important;
+  color: var(--exp-orange) !important;
+  border: 1px solid var(--exp-orange-border) !important;
+  border-radius: 999px !important;
+  padding: 6px 12px !important;
+  font-family: var(--f-body) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+}
+
+/* ==========================================================================
+   5. 8 Pilar Pengalaman Belajar (.cells)
+      Spacious 2-column grid (2 x 4) on desktop & tablet, 1 column <= 640px
+   ========================================================================== */
+#experience .aw-pillars-head {
+  margin: 12px auto 28px !important;
+  padding-top: 48px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+#experience .aw-pillars-head h3 {
+  font-family: var(--f-display) !important;
+  font-size: clamp(24px, 2.8vw, 34px) !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--text-primary) !important;
+  margin: 0 !important;
+}
+
+#experience .cells {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+}
+
+#experience .cell {
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  height: 100% !important;
+  transition: border-color var(--t-calm), transform 200ms var(--ease-calm), box-shadow var(--t-calm) !important;
+}
+
+#experience .cell:nth-child(odd) {
+  border-inline-end: 1px solid var(--border-subtle) !important;
+}
+
+#experience .cell:hover {
+  border-color: var(--border-strong) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+#experience .cell .bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin: 0 !important;
+  padding: 0 0 12px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+}
+
+/* Tinted semantic number pill on each pillar's top-right counter (01..08) */
+#experience .cell .bar span:last-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 30px !important;
+  height: 24px !important;
+  padding: 0 9px !important;
+  border-radius: 999px !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+  font-size: 11.5px !important;
+  background: var(--exp-blue-soft) !important;
+  border: 1px solid var(--exp-blue-border) !important;
+  color: var(--exp-blue) !important;
+}
+
+#experience .cell:nth-child(4n + 1) .bar span:last-child {
+  background: var(--exp-green-soft) !important;
+  border-color: var(--exp-green-border) !important;
+  color: var(--exp-green) !important;
+}
+
+#experience .cell:nth-child(4n + 2) .bar span:last-child {
+  background: var(--exp-blue-soft) !important;
+  border-color: var(--exp-blue-border) !important;
+  color: var(--exp-blue) !important;
+}
+
+#experience .cell:nth-child(4n + 3) .bar span:last-child {
+  background: var(--exp-orange-soft) !important;
+  border-color: var(--exp-orange-border) !important;
+  color: var(--exp-orange) !important;
+}
+
+#experience .cell:nth-child(4n + 4) .bar span:last-child {
+  background: var(--exp-purple-soft) !important;
+  border-color: var(--exp-purple-border) !important;
+  color: var(--exp-purple) !important;
+}
+
+#experience .cell-media {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  aspect-ratio: 16 / 9 !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-well) !important;
+}
+
+#experience .cell-text {
+  padding: 4px 2px 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#experience .cell-text h3 {
+  margin: 0 !important;
+  font-family: var(--f-display) !important;
+  font-size: clamp(20px, 1.8vw, 23px) !important;
+  font-weight: 600 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+
+#experience .cell-text p {
+  margin: 0 !important;
+  max-width: 56ch !important;
+  font-family: var(--f-body) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Pillar 08 Closer Card ("Daftar Sekarang") */
+#experience .cell-media.closer {
+  background: var(--bg-well) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  text-decoration: none !important;
+  color: var(--text-secondary) !important;
+  transition: border-color var(--t-calm), background-color var(--t-calm) !important;
+}
+
+#experience .cell-media.closer:hover {
+  border-color: var(--border-strong) !important;
+}
+
+#experience .cell-media.closer .closer-icon {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 14px !important;
+  background: var(--tactile-btn-primary-bg) !important;
+  border: 1px solid var(--tactile-btn-primary-border) !important;
+  box-shadow: var(--tactile-btn-primary-shadow) !important;
+  color: var(--tactile-btn-primary-ink) !important;
+}
+
+#experience .cell-media.closer .mono {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Keep 2-col for 8 Pillars on Tablet, 1-col <= 640px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  #experience .plans,
+  #experience .stairs ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #experience .tic-stage {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #experience .trust {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+}
+
+@media (max-width: 860px) {
+  #experience .tic-stage {
+    grid-template-columns: 1fr !important;
+  }
+
+  #experience .tic > .tic-head {
+    padding: 24px 24px 0 !important;
+  }
+
+  #experience .tic > .tic-stage {
+    padding: 20px 24px 24px !important;
+  }
+
+  #experience .aw-tic-curriculum,
+  #experience .tic-lux,
+  #experience .trust {
+    padding: 24px !important;
+  }
+
+  #experience .partner {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #experience .plans,
+  #experience .stairs ol,
+  #experience .cells {
+    grid-template-columns: 1fr !important;
+  }
+
+  #experience .tic-lux,
+  #experience .trust {
+    margin-top: 36px !important;
+    padding: 20px !important;
+    border-radius: 18px !important;
+  }
+
+  #experience .tic > .tic-head {
+    padding: 20px 20px 0 !important;
+    border-radius: 18px 18px 0 0 !important;
+  }
+
+  #experience .tic > .tic-stage {
+    padding: 18px 20px 20px !important;
+    border-radius: 0 0 18px 18px !important;
+  }
+
+  #experience .cell {
+    padding: 18px !important;
+  }
+}

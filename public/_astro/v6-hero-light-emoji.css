@@ -1,0 +1,906 @@
+/* ==========================================================================
+   AL-WILDAN ISLAMIC SCHOOL — v6 Full-Viewport Black Hero, Parent-Friendly
+   Sweet-Spot Light Mode, Balanced Hero Navbar, Apple Emoji & Micro-Motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Parent-Friendly "Sweet Spot" Light Mode Palette
+      - Neither harsh pure-white glare (#fff) nor dull muddy gray
+      - Warm alabaster paper (#F4F3EF) with lifted ivory cards (#FBFAF7)
+        and high-contrast warm charcoal ink (#1C1B1A) for effortless reading
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  --palette-base: #fcfbf8;
+  --palette-50: #f4f3ef;
+  --palette-100: #eceae4;
+  --palette-200: #e3e0d8;
+  --palette-300: #d3cfc5;
+  --palette-400: #63615d;
+  --palette-500: #52504c;
+  --palette-600: #42403d;
+  --palette-700: #2c2b29;
+  --palette-800: #1c1b1a;
+  --palette-900: #141312;
+  --palette-950: #0c0c0b;
+
+  --bg-void: var(--palette-50);
+  --bg-surface: var(--palette-100);
+  --bg-card: #fbfaf7;
+  --bg-raised: var(--palette-200);
+  --bg-well: #eae8e1;
+
+  --border-subtle: rgba(28, 27, 26, 0.09);
+  --border-strong: rgba(28, 27, 26, 0.16);
+  --tactile-card-bg: linear-gradient(180deg, #fdfcfa 0%, #f6f5f0 100%);
+  --tactile-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(28, 27, 26, 0.03),
+    0 1px 2px rgba(28, 27, 26, 0.05),
+    0 10px 24px -12px rgba(28, 27, 26, 0.09);
+  --tactile-card-hover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -8px rgba(28, 27, 26, 0.12),
+    0 16px 34px -14px rgba(28, 27, 26, 0.10);
+  --tactile-well-shadow:
+    inset 0 1.5px 3px rgba(28, 27, 26, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.78);
+  --tactile-btn-bg: linear-gradient(180deg, #fdfcfa 0%, #edeae3 100%);
+  --tactile-btn-hover: linear-gradient(180deg, #ffffff 0%, #e6e3da 100%);
+  --tactile-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(28, 27, 26, 0.05),
+    0 1px 2px rgba(28, 27, 26, 0.07);
+  --tactile-btn-primary-bg: linear-gradient(180deg, #2b2a28 0%, #171615 100%);
+  --tactile-btn-primary-hover: linear-gradient(180deg, #373533 0%, #201f1d 100%);
+  --tactile-btn-primary-ink: #fbfaf7;
+  --tactile-btn-primary-border: rgba(20, 19, 18, 0.45);
+  --tactile-btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 6px rgba(20, 19, 18, 0.22);
+  --tactile-seg-active-bg: linear-gradient(180deg, #fdfcfa 0%, #f1efe9 100%);
+  --tactile-seg-active-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 3px rgba(28, 27, 26, 0.09);
+  --tactile-input-bg: #fcfbf8;
+
+  --text-primary: #1c1b1a;
+  --text-secondary: #474644;
+  --text-muted: #63615d;
+
+  /* WCAG AA+ semantic accents tuned for warm alabaster paper */
+  --aw-blue: #1d4ed8;
+  --aw-blue-bg: #1d4ed8;
+  --aw-blue-soft: rgba(29, 78, 216, 0.09);
+  --aw-blue-border: rgba(29, 78, 216, 0.26);
+
+  --aw-green: #047857;
+  --aw-green-bg: #047857;
+  --aw-green-soft: rgba(4, 120, 87, 0.09);
+  --aw-green-border: rgba(4, 120, 87, 0.26);
+
+  --aw-orange: #b45309;
+  --aw-orange-bg: #b45309;
+  --aw-orange-soft: rgba(180, 83, 9, 0.09);
+  --aw-orange-border: rgba(180, 83, 9, 0.26);
+
+  --aw-violet: #6d28d9;
+  --aw-violet-soft: rgba(109, 40, 217, 0.09);
+  --aw-violet-border: rgba(109, 40, 217, 0.26);
+
+  --cta-primary-bg: #1c1b1a;
+  --cta-primary-ink: #fbfaf7;
+  --paper: var(--bg-void);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --faint: var(--text-muted);
+  --line: var(--border-subtle);
+  --well: var(--bg-card);
+  --accent: var(--aw-blue);
+  --orange: var(--aw-orange);
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   2. FULL-VIEWPORT LOCKED-BLACK HERO (#top)
+      - Fills 100svh so ONLY the Hero is visible when opening the website
+      - ALWAYS BLACK/DARK regardless of Light Mode (nothing touches Hero dark)
+      - Enlarged typography + significantly enlarged slideshow imagery
+      - Symmetrically balanced Hero Navbar (3 left, logo center, 3 right)
+   -------------------------------------------------------------------------- */
+section.hero.nubo-hero#top,
+[data-theme="light"] section.hero.nubo-hero#top,
+[data-theme="dark"] section.hero.nubo-hero#top {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  margin: 0 0 44px !important;
+  padding: clamp(10px, 1.3vw, 18px) clamp(12px, 1.6vw, 24px) !important;
+  background: #09090b !important;
+  color: #f4f4f6 !important;
+  color-scheme: dark !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: clip !important;
+}
+
+section.hero.nubo-hero#top .nubo-hero__frame,
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__frame {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: calc(100svh - clamp(20px, 2.6vw, 36px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+section.hero.nubo-hero#top .nubo-hero__stage,
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__stage {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: calc(100svh - clamp(20px, 2.6vw, 36px)) !important;
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 62%, color-mix(in srgb, var(--nubo-hero-glow, #5B9BFF) 22%, transparent), transparent 74%),
+    radial-gradient(ellipse 84% 58% at 50% 100%, #1c1c22, #111115 54%, transparent 88%),
+    linear-gradient(180deg, #101014 0%, #141419 52%, #19191f 100%) !important;
+  padding-bottom: clamp(54px, 5.5vh, 72px) !important;
+}
+
+/* Top-center notch logo — locked crisp white on black outer canvas */
+section.hero.nubo-hero#top .sgm-logo,
+[data-theme="light"] section.hero.nubo-hero#top .sgm-logo {
+  top: clamp(3px, 0.5vh, 7px) !important;
+  color: #ffffff !important;
+  font-size: clamp(15px, 1.15vw, 17px) !important;
+  font-weight: 700 !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  transition: transform 200ms var(--ease-calm), opacity 200ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .sgm-logo:hover {
+  transform: translateX(-50%) scale(1.03) !important;
+}
+
+section.hero.nubo-hero#top .sgm-logo img {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+/* Symmetrically Balanced Hero Navbar:
+   Left (Komitmen · Kurikulum · Kehidupan) | Center Logo Notch | Right (Kaldik · FAQ · Daftar SPMB) */
+section.hero.nubo-hero#top .sgm-header--frame {
+  padding: clamp(16px, 2vh, 24px) clamp(20px, 2.6vw, 40px) 0 !important;
+}
+
+section.hero.nubo-hero#top .sgm-header-bar {
+  min-height: 48px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 1fr clamp(180px, 18vw, 280px) 1fr !important;
+  align-items: center !important;
+  pointer-events: auto !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-side {
+  display: flex !important;
+  align-items: center !important;
+  gap: clamp(6px, 0.8vw, 12px) !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-side--start {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  justify-content: flex-start !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-side--end {
+  grid-column: 3 !important;
+  justify-self: end !important;
+  justify-content: flex-end !important;
+  margin-left: 0 !important;
+}
+
+section.hero.nubo-hero#top .sgm-header-actions--mobile {
+  display: none !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-trigger {
+  height: 38px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.84) !important;
+  border: 1px solid transparent !important;
+  transition:
+    color 180ms var(--ease-calm),
+    background-color 180ms var(--ease-calm),
+    border-color 180ms var(--ease-calm),
+    transform 180ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-trigger:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-trigger[data-current="true"] {
+  background: #ffffff !important;
+  color: #111114 !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+section.hero.nubo-hero#top .sgm-cta {
+  height: 38px !important;
+  padding: 3px 3px 3px 16px !important;
+  font-size: 14px !important;
+  background: #ffffff !important;
+  color: #111114 !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.30) !important;
+  transition: transform 200ms var(--ease-calm), box-shadow 200ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .sgm-cta:hover {
+  transform: translateY(-1.5px) scale(1.02) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42) !important;
+}
+
+section.hero.nubo-hero#top .sgm-cta-icon {
+  width: 32px !important;
+  height: 32px !important;
+  background: #141418 !important;
+  color: #ffffff !important;
+}
+
+/* Enlarged Hero Body, Typography & Slideshow Images */
+section.hero.nubo-hero#top .aw-nubo-body {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: clamp(18px, 2.6vh, 36px) clamp(32px, 4.5vw, 72px) clamp(16px, 2vh, 28px) !important;
+  gap: clamp(12px, 1.8vh, 22px) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-head {
+  gap: clamp(6px, 0.9vh, 12px) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-eyebrow {
+  font-size: clamp(14px, 1.15vw, 17.5px) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-weight: 500 !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-title {
+  font-size: clamp(62px, 11.4vw, 172px) !important;
+  line-height: 0.88 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.045em !important;
+  color: #ffffff !important;
+}
+
+/* Much Larger Slideshow Stage & Images */
+section.hero.nubo-hero#top .aw-nubo-carousel {
+  width: min(1320px, 98%) !important;
+  grid-template-columns: 0.68fr 1.64fr 0.68fr !important;
+  gap: clamp(16px, 2vw, 32px) !important;
+  margin: clamp(-56px, -4vw, -22px) auto 0 !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card {
+  border-radius: clamp(18px, 1.8vw, 26px) !important;
+  background: #141418 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.78) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--center {
+  aspect-ratio: 16 / 9.8 !important;
+  min-height: clamp(230px, 39vh, 450px) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--side {
+  aspect-ratio: 4 / 3 !important;
+  min-height: clamp(150px, 24vh, 270px) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 480ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--center:hover img {
+  transform: scale(1.035) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--side:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card-tag {
+  font-size: clamp(11.5px, 0.9vw, 13.5px) !important;
+  padding: 6px 13px !important;
+  background: rgba(12, 12, 16, 0.76) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* Enlarged Hero Bottom Copy & Caption */
+section.hero.nubo-hero#top .aw-nubo-bottom {
+  gap: clamp(20px, 3vw, 48px) !important;
+  align-items: flex-end !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-copy p {
+  font-size: clamp(14.5px, 1.08vw, 16.5px) !important;
+  line-height: 1.62 !important;
+  color: rgba(255, 255, 255, 0.80) !important;
+  max-width: 540px !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-caption {
+  max-width: 440px !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-counter {
+  font-size: 13px !important;
+  color: rgba(255, 255, 255, 0.64) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-progress {
+  width: 96px !important;
+  height: 2.5px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-progress > i {
+  background: #ffffff !important;
+}
+
+section.hero.nubo-hero#top [data-aw-nubo-title] {
+  font-size: clamp(18px, 1.45vw, 22px) !important;
+  color: #ffffff !important;
+  line-height: 1.25 !important;
+}
+
+section.hero.nubo-hero#top [data-aw-nubo-desc] {
+  font-size: clamp(14px, 1.02vw, 15.5px) !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.76) !important;
+}
+
+/* Hero notched arrows, down button, and action icons — locked dark */
+section.hero.nubo-hero#top .aw-nubo-icon-btn,
+[data-theme="light"] section.hero.nubo-hero#top .aw-nubo-icon-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  transform: translateY(-2px) scale(1.06) !important;
+}
+
+section.hero.nubo-hero#top .nubo-hero__turn,
+section.hero.nubo-hero#top .nubo-hero__down,
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__turn,
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__down {
+  background: #18181d !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+section.hero.nubo-hero#top .nubo-hero__turn:hover,
+section.hero.nubo-hero#top .nubo-hero__down:hover {
+  background: #ffffff !important;
+  color: #09090b !important;
+  border-color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. LIGHT MODE COMPONENT & ICON OPTIMIZATION (All sections below Hero)
+   -------------------------------------------------------------------------- */
+[data-theme="light"] header.top.landing-header {
+  background: rgba(251, 250, 247, 0.88) !important;
+  box-shadow:
+    0 0 0 1px rgba(28, 27, 26, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 14px 36px -12px rgba(28, 27, 26, 0.14) !important;
+}
+
+[data-theme="light"] .site-nav-link {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .site-nav-link:hover,
+[data-theme="light"] .site-nav-link[aria-current="page"] {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .site-nav-pill {
+  background: rgba(28, 27, 26, 0.07) !important;
+}
+
+[data-theme="light"] .top-tool,
+[data-theme="light"] .lang-btn,
+[data-theme="light"] .theme-btn,
+[data-theme="light"] .aw-menu-btn {
+  background: var(--tactile-btn-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme="light"] .top-cta {
+  background: var(--tactile-btn-primary-bg) !important;
+  color: var(--tactile-btn-primary-ink) !important;
+}
+
+/* Section bars & headings */
+[data-theme="light"] .bar {
+  border-bottom-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .bar-aside {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="light"] .lede,
+[data-theme="light"] p {
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] strong,
+[data-theme="light"] b {
+  color: var(--text-primary);
+}
+
+/* Partner logos (Cambridge & British Council) — crisp on warm light paper */
+[data-theme="light"] .trust .partner img {
+  filter: none !important;
+}
+
+[data-theme="light"] .trust .partner img.bc {
+  filter: brightness(0) saturate(100%) opacity(0.88) !important;
+}
+
+[data-theme="light"] .cert {
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+/* Journey film cards & play badge in Light Mode */
+[data-theme="light"] #journey .film {
+  background: var(--tactile-card-bg) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme="light"] #journey .film-play {
+  background: rgba(251, 250, 247, 0.92) !important;
+  color: #1c1b1a !important;
+  border: 1px solid rgba(28, 27, 26, 0.14) !important;
+  box-shadow: 0 8px 20px rgba(28, 27, 26, 0.18) !important;
+}
+
+/* SPMB Interactive Flow Diagram wires & cards in Light Mode */
+[data-theme="light"] #spmb .sj-flow,
+[data-theme="light"] #spmb .sj-well,
+[data-theme="light"] #spmb .sj-radar {
+  background: var(--bg-well) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme="light"] #spmb .sj-wires path,
+[data-theme="light"] #spmb .sj-wires line {
+  stroke: rgba(28, 27, 26, 0.24) !important;
+}
+
+[data-theme="light"] #spmb .sj-wires path.is-on,
+[data-theme="light"] #spmb .sj-wires path[data-on="1"] {
+  stroke: var(--aw-blue) !important;
+}
+
+[data-theme="light"] #spmb .sj-card,
+[data-theme="light"] #spmb .sj-place,
+[data-theme="light"] #spmb .sj-sim {
+  background: var(--tactile-card-bg) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+/* FAQ sidebar, pills, search & accordions in Light Mode */
+[data-theme="light"] #faq .fq-side,
+[data-theme="light"] #faq .fq-item {
+  background: var(--tactile-card-bg) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme="light"] #faq .fq-tabs,
+[data-theme="light"] #faq .fq-search input {
+  background: var(--bg-well) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] #faq .fq-tab[aria-selected="true"],
+[data-theme="light"] #faq .fq-cat[aria-pressed="true"] {
+  background: var(--tactile-seg-active-bg) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--tactile-seg-active-shadow) !important;
+}
+
+/* Kaldik cards, pills, and event modal in Light Mode */
+[data-theme="light"] #kaldik .kd-col,
+[data-theme="light"] #kaldik .kd-card,
+[data-theme="light"] #kaldik .kd-sheet {
+  background: var(--tactile-card-bg) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] #kaldik .aw-kaldik-pill {
+  background: var(--bg-well) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+[data-theme="light"] #kaldik .aw-kaldik-pill[aria-pressed="true"] {
+  background: var(--tactile-btn-primary-bg) !important;
+  color: var(--tactile-btn-primary-ink) !important;
+}
+
+/* Social cards & icons in Light Mode */
+[data-theme="light"] #social .sc {
+  background: var(--tactile-card-bg) !important;
+  border-color: var(--border-subtle) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+[data-theme="light"] #social .sc-logo {
+  background: var(--bg-well) !important;
+  color: #1c1b1a !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme="light"] #social .sc-live {
+  background: var(--aw-green-soft) !important;
+  color: var(--aw-green) !important;
+  border: 1px solid var(--aw-green-border) !important;
+}
+
+[data-theme="light"] #social .sc-tt .sc-logo svg path[fill="#fff"],
+[data-theme="light"] #social .sc-tt .sc-logo svg path[fill="#ffffff"] {
+  fill: #1c1b1a !important;
+}
+
+[data-theme="light"] #social .flame {
+  background: var(--tactile-btn-primary-bg) !important;
+  color: var(--tactile-btn-primary-ink) !important;
+}
+
+/* Admissions, Career, Footer, Modals & Floating WA in Light Mode */
+[data-theme="light"] #admissions,
+[data-theme="light"] footer.foot {
+  border-top-color: var(--border-subtle) !important;
+}
+
+[data-theme="light"] .aw-wa-bubble {
+  background: #fbfaf7 !important;
+  color: #1c1b1a !important;
+  border: 1px solid rgba(28, 27, 26, 0.12) !important;
+  box-shadow: 0 12px 30px -10px rgba(28, 27, 26, 0.22) !important;
+}
+
+[data-theme="light"] .aw-wa-bubble span {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] #aw-mobile-drawer {
+  background: #fbfaf7 !important;
+  color: #1c1b1a !important;
+  border-left-color: var(--border-subtle) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Authentic iPhone (Apple Color Emoji) + Gentle Micro-Animations
+      Reference: AppleColorEmoji (samuelngs/apple-emoji-ttf artwork)
+   -------------------------------------------------------------------------- */
+.aw-emoji {
+  display: inline-block !important;
+  width: 1.22em !important;
+  height: 1.22em !important;
+  min-width: 16px;
+  min-height: 16px;
+  vertical-align: -0.22em !important;
+  margin-inline-end: 7px !important;
+  object-fit: contain !important;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center 65%;
+  transition: transform 260ms var(--ease-calm) !important;
+}
+
+@keyframes aw-emoji-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.03); }
+}
+
+@keyframes aw-emoji-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-7deg); }
+  75% { transform: rotate(6deg); }
+}
+
+@keyframes aw-emoji-sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.12) rotate(8deg); }
+}
+
+@keyframes aw-emoji-wave {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(16deg); }
+  36% { transform: rotate(-10deg); }
+  54% { transform: rotate(14deg); }
+  72% { transform: rotate(-4deg); }
+}
+
+.aw-emoji--float {
+  animation: aw-emoji-float 3.6s ease-in-out infinite;
+}
+
+.aw-emoji--tilt {
+  animation: aw-emoji-tilt 4.2s ease-in-out infinite;
+}
+
+.aw-emoji--sparkle {
+  animation: aw-emoji-sparkle 3.2s ease-in-out infinite;
+}
+
+.aw-emoji--wave {
+  transform-origin: 70% 75%;
+  animation: aw-emoji-wave 2.6s ease-in-out infinite;
+}
+
+.bar:hover .aw-emoji,
+.tic-eyebrow:hover .aw-emoji,
+.qc-label:hover .aw-emoji {
+  transform: scale(1.22) rotate(-6deg) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Site-Wide Tactile Hover & Micro-Animations
+   -------------------------------------------------------------------------- */
+.tic-card,
+.plan,
+.step,
+.cell,
+.cm-card,
+.film,
+.sj-card,
+.fq-item,
+.kd-col,
+.sc,
+.btn,
+.btn-cefr,
+.qc-go {
+  transition:
+    transform 220ms var(--ease-calm),
+    box-shadow 220ms var(--ease-calm),
+    border-color 200ms var(--ease-calm),
+    background-color 200ms var(--ease-calm) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tic-card:hover,
+  .plan:hover,
+  .step:hover,
+  .cell:hover,
+  .cm-card:hover,
+  .sc:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--tactile-card-hover-shadow);
+    border-color: var(--border-strong);
+  }
+
+  .btn:hover,
+  .btn-cefr:hover,
+  .qc-go:hover {
+    transform: translateY(-1.5px);
+  }
+
+  .btn:active,
+  .btn-cefr:active,
+  .qc-go:active,
+  .sgm-cta:active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Multi-Device Responsiveness (Laptop, Tablet, Mobile 390px & 360px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  section.hero.nubo-hero#top .sgm-nav {
+    grid-template-columns: 1fr 200px 1fr !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-nav-trigger {
+    padding: 0 11px !important;
+    font-size: 13px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-carousel {
+    grid-template-columns: 0.55fr 1.65fr 0.55fr !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 960px) {
+  section.hero.nubo-hero#top .sgm-nav {
+    display: none !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-menu-toggle {
+    display: inline-flex !important;
+    width: 38px !important;
+    height: 38px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-header-actions--mobile {
+    display: flex !important;
+    align-items: center !important;
+    margin-left: auto !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-body {
+    padding: 20px 24px 20px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-carousel {
+    grid-template-columns: 1fr !important;
+    max-width: 680px !important;
+    margin: -14px auto 0 !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-card--side {
+    display: none !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-card--center {
+    min-height: clamp(220px, 38vh, 360px) !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-caption {
+    max-width: 100% !important;
+  }
+
+  .qc {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .qc-label {
+    border-inline-end: 0 !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 4px 4px 10px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  section.hero.nubo-hero#top {
+    padding: 8px 8px !important;
+    margin-bottom: 28px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-logo {
+    font-size: 13.5px !important;
+    padding: 0 10px !important;
+    height: 36px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-logo img {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-header--frame {
+    padding: 12px 14px 0 !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-cta {
+    height: 34px !important;
+    padding: 3px 3px 3px 12px !important;
+    font-size: 12.5px !important;
+    gap: 8px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-cta-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-body {
+    padding: 16px 16px 14px !important;
+    gap: 12px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-eyebrow {
+    font-size: 12.5px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-title {
+    font-size: clamp(44px, 13.5vw, 68px) !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-carousel {
+    margin-top: -6px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-card--center {
+    aspect-ratio: 16 / 11 !important;
+    min-height: 210px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-copy p {
+    font-size: 13.5px !important;
+  }
+
+  #experience .cells {
+    grid-template-columns: 1fr !important;
+  }
+
+  .social-cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  .aw-wa-float {
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .aw-emoji--float,
+  .aw-emoji--tilt,
+  .aw-emoji--sparkle,
+  .aw-emoji--wave {
+    animation: none !important;
+  }
+}

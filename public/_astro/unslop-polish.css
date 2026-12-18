@@ -1,0 +1,467 @@
+/* ==========================================================================
+   AL-WILDAN ISLAMIC SCHOOL — Unslop Polish Pass (v5)
+   Credit: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+   - Mode Polish: 10-point audit fixes + Hero unique entrance/slideshow motion
+   - Preserves floating pill Navbar (header.top.landing-header) untouched
+   - Strict SF Pro typography, 4px spacing scale, calm chrome, reversible motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Type Polish: Zero negative tracking on <16px text, sentence case labels,
+      and refined Hero H1 weight (600 instead of 700)
+   -------------------------------------------------------------------------- */
+.frame small,
+.frame .mono,
+.frame .bar,
+.frame .bar span,
+.frame .bar-aside,
+.frame .qc-k,
+.frame .qc-v,
+.frame .qc-label span,
+.frame .qc-go,
+.frame .btn,
+.frame .btn-cefr small,
+.frame .btn-cefr b,
+.frame .sd-chip,
+.frame .kd-pill,
+.frame .tic-eyebrow,
+.frame .fq-cat,
+.frame .fq-tab,
+.frame .plan-lv-k,
+.frame .lv,
+.frame .pill,
+.frame .aw-kaldik-pill {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.frame .btn-cefr small,
+.frame .btn-cefr b,
+.frame .sd-chip,
+.frame .kd-pill {
+  font-variant-caps: normal !important;
+}
+
+.aw-nubo-title {
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Unique Choreographed Entrance, Auto-Slideshow Progress & Micro-Motion
+      (Navbar header.top.landing-header is NOT touched here)
+   -------------------------------------------------------------------------- */
+@keyframes aw-hero-letter-in {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes aw-hero-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aw-hero-slide-next {
+  0% {
+    opacity: 0.45;
+    transform: translateX(26px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes aw-hero-slide-prev {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-26px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes aw-hero-caption-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aw-hero-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.aw-nubo-title .aw-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  animation: aw-hero-letter-in 520ms var(--ease-calm) both;
+  animation-delay: calc(var(--ci, 0) * 38ms + 60ms);
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-card--center {
+  animation: aw-hero-card-enter 640ms var(--ease-calm) 180ms both;
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-card--side[data-aw-slot="left"] {
+  animation: aw-hero-card-enter 680ms var(--ease-calm) 260ms both;
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-card--side[data-aw-slot="right"] {
+  animation: aw-hero-card-enter 680ms var(--ease-calm) 320ms both;
+}
+
+/* Smooth directional slide transitions */
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center img {
+  animation: aw-hero-slide-next 420ms var(--ease-calm) both;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center img {
+  animation: aw-hero-slide-prev 420ms var(--ease-calm) both;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir] [data-aw-nubo-title],
+[data-aw-nubo-frame][data-aw-slide-dir] [data-aw-nubo-desc] {
+  animation: aw-hero-caption-in 360ms var(--ease-calm) both;
+}
+
+/* Subtle interactive pointer tilt & micro-hover on Hero cards and controls */
+.aw-nubo-card {
+  transition: transform 320ms var(--ease-calm), box-shadow 260ms var(--ease-calm), border-color 220ms var(--ease-calm) !important;
+}
+
+.aw-nubo-card--center {
+  transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) rotateX(var(--hrx, 0deg)) rotateY(var(--hry, 0deg));
+}
+
+.aw-nubo-card--side[data-aw-slot="left"] {
+  transform: translate3d(calc(var(--hx, 0px) * -0.55), calc(var(--hy, 0px) * -0.55), 0) rotate(-3.5deg);
+}
+
+.aw-nubo-card--side[data-aw-slot="right"] {
+  transform: translate3d(calc(var(--hx, 0px) * 0.55), calc(var(--hy, 0px) * -0.55), 0) rotate(3.5deg);
+}
+
+.aw-nubo-card--side:hover {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.aw-nubo-icon-btn,
+.nubo-hero__turn,
+.nubo-hero__down,
+.sgm-round,
+.sgm-cta {
+  transition: transform 180ms var(--ease-calm), background-color 180ms var(--ease-calm), border-color 180ms var(--ease-calm), color 180ms var(--ease-calm) !important;
+}
+
+.aw-nubo-icon-btn:hover,
+.sgm-round:hover {
+  transform: translateY(-2px);
+}
+
+.nubo-hero__down:hover {
+  transform: translateY(2px);
+}
+
+.sgm-cta:hover .sgm-cta-icon {
+  transform: translate(1.5px, -1.5px);
+  transition: transform 180ms var(--ease-calm);
+}
+
+/* Auto-slideshow sleek progress hairline under counter */
+.aw-nubo-caption {
+  position: relative;
+}
+
+.aw-nubo-progress {
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin: 6px 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.aw-nubo-progress > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--text-primary);
+  transform-origin: left center;
+  animation: aw-hero-progress var(--aw-slide-ms, 4800ms) linear forwards;
+}
+
+[data-aw-nubo-frame][data-aw-paused="true"] .aw-nubo-progress > i {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   3. Kill Looping Pulse Dots on Non-Live UI (Unslop Motion)
+   -------------------------------------------------------------------------- */
+.qc-label b i,
+.aw-today-dot {
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Calm Chrome Accents (Tiga Kurikulum & Instagram Social Tile)
+   -------------------------------------------------------------------------- */
+/* Tiga Kurikulum: keep crisp semantic number pill (01/02/03), remove duplicate dot & top colored line */
+#experience .tic-card.c0,
+#experience .tic-card.c1,
+#experience .tic-card.c2 {
+  border-top-color: var(--border-subtle) !important;
+}
+
+#experience .tic-card h4::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Quiet graphite Instagram tile instead of bright multi-hue radial gradient */
+#social .sc-logo {
+  background: var(--tactile-btn-bg) !important;
+  background-image: var(--tactile-btn-bg) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+}
+
+/* Close buttons SVG alignment */
+.cert-x,
+.kd-x,
+.lightbox-x {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Floating WhatsApp Bubble — Anchor ABOVE button so it NEVER overlaps .qc CTA
+   -------------------------------------------------------------------------- */
+.aw-wa-float {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 10px !important;
+}
+
+.aw-wa-bubble {
+  max-width: 248px !important;
+  margin-right: 0 !important;
+  transform-origin: bottom right !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Kaldik (#kaldik) — Improved 4px-Scale Spacing & Balanced Rhythm
+   -------------------------------------------------------------------------- */
+#kaldik {
+  padding: 88px var(--pad) 96px !important;
+}
+
+#kaldik .intro {
+  margin-bottom: 32px !important;
+}
+
+#kaldik .kd-pin {
+  padding-top: 12px !important;
+  padding-bottom: 16px !important;
+}
+
+#kaldik .aw-kaldik-bar {
+  margin-bottom: 16px !important;
+  padding: 12px 16px !important;
+  gap: 12px !important;
+  border-radius: 16px !important;
+}
+
+#kaldik .aw-kd-progress {
+  margin-bottom: 20px !important;
+}
+
+#kaldik .kd-view {
+  padding: 4px 4px 20px !important;
+}
+
+#kaldik .kd-rail {
+  gap: 20px !important;
+}
+
+#kaldik .kd-col {
+  padding: 20px !important;
+  border-radius: 16px !important;
+  gap: 16px !important;
+}
+
+#kaldik .kd-col-h {
+  padding-bottom: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+#kaldik .kd-card {
+  padding: 16px !important;
+  border-radius: 12px !important;
+}
+
+#kaldik .kd-down {
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+
+#kaldik .kd-down li {
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Career (#career) — Restore Crisp Full-Bleed Official Campus Photo
+   -------------------------------------------------------------------------- */
+#career .career-grid {
+  gap: 40px !important;
+  align-items: center !important;
+}
+
+#career .aperture {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  min-height: 340px !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-strong) !important;
+  background: var(--bg-card) !important;
+}
+
+#career .ap-content {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+#career .ap-content picture {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#career .ap-content img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  opacity: 1 !important;
+  transition: transform 420ms var(--ease-calm) !important;
+}
+
+#career .aperture:hover .ap-content img {
+  transform: scale(1.03) !important;
+}
+
+#career .ap-info {
+  position: absolute !important;
+  inset: auto 0 0 0 !important;
+  padding: 28px 24px 24px !important;
+  background: linear-gradient(180deg, rgba(18, 18, 20, 0) 0%, rgba(18, 18, 20, 0.72) 48%, rgba(18, 18, 20, 0.94) 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  z-index: 2 !important;
+}
+
+#career .ap-tag,
+#career .ap-title,
+#career .ap-cta {
+  color: #f4f4f6 !important;
+}
+
+#career .ap-tag {
+  font-size: 12px !important;
+  color: var(--aw-green) !important;
+  font-weight: 500 !important;
+}
+
+#career .ap-title {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+}
+
+#career .ap-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  color: #d4d4d8 !important;
+  margin-top: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Reversible Scroll-Reveal Directions (Up & Down Replay)
+   -------------------------------------------------------------------------- */
+html.aw-motion-ready .aw-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 460ms var(--ease-calm), transform 460ms var(--ease-calm);
+  transition-delay: var(--aw-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.aw-motion-ready .aw-reveal[data-aw-dir="up"] {
+  transform: translateY(-16px);
+}
+
+html.aw-motion-ready .aw-reveal.aw-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-nubo-title .aw-char,
+  .aw-nubo-card,
+  .aw-nubo-card img,
+  .aw-nubo-progress > i,
+  [data-aw-nubo-title],
+  [data-aw-nubo-desc] {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.aw-motion-ready .aw-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
