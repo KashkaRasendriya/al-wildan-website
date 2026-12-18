@@ -466,27 +466,27 @@ section.hero.nubo-hero#top .aw-nubo-card-tag {
 }
 
 [data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center {
-  animation: aw-morph-center-from-right 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: aw-morph-center-from-right 920ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 [data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--side[data-aw-slot="left"] {
-  animation: aw-morph-left-from-center 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: aw-morph-left-from-center 920ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 [data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--side[data-aw-slot="right"] {
-  animation: aw-morph-right-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: aw-morph-right-enter 860ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 [data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center {
-  animation: aw-morph-center-from-left 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: aw-morph-center-from-left 920ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 [data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--side[data-aw-slot="right"] {
-  animation: aw-morph-right-from-center 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: aw-morph-right-from-center 920ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 [data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--side[data-aw-slot="left"] {
-  animation: aw-morph-left-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: aw-morph-left-enter 860ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 /* Hero Bottom Copy & Caption */
@@ -1183,6 +1183,561 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
+/* Strictly center icon-only emojis inside buttons & badges (override margin-inline-end) */
+.aw-emoji:only-child,
+.aw-emoji.aw-emoji--step,
+.aw-emoji.aw-emoji--cefr,
+.step-ic .aw-emoji,
+.cefr-ico .aw-emoji {
+  display: block !important;
+  margin: 0 !important;
+  margin-inline: 0 !important;
+  vertical-align: middle !important;
+}
+
+.step-ic,
+.cefr-ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+.aw-emoji.aw-emoji--step {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.aw-emoji.aw-emoji--cefr {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4B. Sehari di AL-WILDAN 3D Stage (.sd-stage) — Clean Floating HUD
+       Removes the dark solid black bars (.sd-hud & .sd-bar) from redesign.css,
+       aligns all controls cleanly, and guarantees readable text & mobile UX.
+   -------------------------------------------------------------------------- */
+#journey .sd-stage {
+  position: relative !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+/* Kill black bars on HUD wrapper & timeline track container */
+#journey .sd-stage .sd-hud,
+#journey .sd-stage .sd-bar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#journey .sd-stage .sd-hud {
+  padding: 0 !important;
+  inset: 16px 16px auto 16px !important;
+  gap: 12px !important;
+  align-items: flex-start !important;
+}
+
+/* Floating Clock, Mode/Day Switcher, Activity Card & Scrubber (Light Mode) */
+[data-theme="light"] #journey .sd-stage .sd-clock,
+[data-theme="light"] #journey .sd-stage .sd-pick,
+[data-theme="light"] #journey .sd-stage .sd-card,
+[data-theme="light"] #journey .sd-stage .sd-scrub {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.22) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+[data-theme="dark"] #journey .sd-stage .sd-clock,
+[data-theme="dark"] #journey .sd-stage .sd-pick,
+[data-theme="dark"] #journey .sd-stage .sd-card,
+[data-theme="dark"] #journey .sd-stage .sd-scrub {
+  background: rgba(17, 22, 34, 0.88) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(148, 163, 184, 0.20) !important;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+#journey .sd-stage .sd-clock {
+  padding: 10px 16px !important;
+  border-radius: 16px !important;
+  gap: 12px !important;
+}
+
+#journey .sd-stage .sd-clock b {
+  font-size: clamp(26px, 2.6vw, 36px) !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+}
+
+#journey .sd-stage .sd-clock span i:first-child {
+  color: inherit !important;
+}
+
+#journey .sd-stage .sd-pick {
+  padding: 8px 10px !important;
+  border-radius: 16px !important;
+  gap: 8px !important;
+  align-items: flex-end !important;
+}
+
+#journey .sd-stage .sd-seg {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+#journey .sd-stage .sd-seg button {
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#journey .sd-stage .sd-seg button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28) !important;
+}
+
+#journey .sd-stage .sd-days {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+}
+
+#journey .sd-stage .sd-days button {
+  height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  background: var(--bg-well) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#journey .sd-stage .sd-days button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  font-weight: 600 !important;
+}
+
+/* Bottom Timeline Scrubber — Clean horizontal alignment & crisp contrast */
+#journey .sd-stage .sd-scrub {
+  height: auto !important;
+  min-height: 54px !important;
+  padding: 8px 16px 8px 10px !important;
+  border-radius: 16px !important;
+  gap: 14px !important;
+  align-items: center !important;
+  inset: auto 16px 14px 16px !important;
+}
+
+#journey .sd-stage .sd-ctl {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: none !important;
+}
+
+#journey .sd-stage .sd-play {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #1d4ed8 !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.30) !important;
+  flex: none !important;
+}
+
+#journey .sd-stage .sd-speed {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+#journey .sd-stage .sd-speed button {
+  height: 26px !important;
+  min-width: 30px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#journey .sd-stage .sd-speed button[aria-pressed="true"] {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.28) !important;
+}
+
+#journey .sd-stage .sd-bar {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 4px 0 !important;
+}
+
+#journey .sd-stage .sd-ends {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+}
+
+#journey .sd-stage .sd-hint {
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+}
+
+#journey .sd-stage .sd-card {
+  bottom: 80px !important;
+  border-radius: 18px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4C. Synchronized AL-WILDAN Dark Mode (50% Graphite + 50% Brand Colors)
+       Mirrors the exact visual richness & rhythm of Light Mode in Dark Mode.
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --band-dark-base: #111318;
+  --band-dark-blue: #0d182d;
+  --band-dark-blue-border: rgba(96, 165, 250, 0.20);
+  --band-dark-green: #0a201b;
+  --band-dark-green-border: rgba(52, 211, 153, 0.20);
+  --band-dark-orange: #1e1610;
+  --band-dark-orange-border: rgba(251, 146, 60, 0.22);
+
+  --tactile-btn-primary-bg: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  --tactile-btn-primary-hover: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  --tactile-btn-primary-ink: #ffffff;
+  --tactile-btn-primary-border: rgba(96, 165, 250, 0.45);
+  --tactile-btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 16px rgba(0, 0, 0, 0.42);
+  --tactile-seg-active-bg: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  --tactile-seg-active-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 10px rgba(0, 0, 0, 0.42);
+  --cta-primary-bg: #2563eb;
+  --cta-primary-ink: #ffffff;
+}
+
+[data-theme="dark"] header.top.landing-header {
+  background: rgba(17, 20, 28, 0.88) !important;
+  box-shadow:
+    0 0 0 1px rgba(148, 163, 184, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 38px -12px rgba(0, 0, 0, 0.65) !important;
+}
+
+[data-theme="dark"] .site-nav-link:hover,
+[data-theme="dark"] .site-nav-link[aria-current="page"] {
+  color: #93c5fd !important;
+}
+
+[data-theme="dark"] .site-nav-pill {
+  background: rgba(59, 130, 246, 0.18) !important;
+}
+
+[data-theme="dark"] .top-cta,
+[data-theme="dark"] .qc-go {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+[data-theme="dark"] .qc {
+  background: #161a24 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Dark Mode #experience — Deep Royal Navy Band */
+[data-theme="dark"] #experience {
+  background: var(--band-dark-blue) !important;
+  border-top: 1px solid var(--band-dark-blue-border) !important;
+  border-bottom: 1px solid var(--band-dark-blue-border) !important;
+}
+
+[data-theme="dark"] #experience .bar {
+  border-bottom-color: var(--band-dark-blue-border) !important;
+  color: #93c5fd !important;
+}
+
+[data-theme="dark"] #experience .tic-card.c0 {
+  background: linear-gradient(180deg, #16223a 0%, #111b2e 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.28) !important;
+}
+
+[data-theme="dark"] #experience .tic-card.c1 {
+  background: linear-gradient(180deg, #271c15 0%, #1d1510 100%) !important;
+  border: 1px solid rgba(251, 146, 60, 0.28) !important;
+}
+
+[data-theme="dark"] #experience .tic-card.c2 {
+  background: linear-gradient(180deg, #102620 0%, #0c1d18 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+}
+
+[data-theme="dark"] #experience .tic-lux {
+  background: #12213c !important;
+  border: 1px solid rgba(96, 165, 250, 0.24) !important;
+  border-radius: 26px !important;
+  padding: clamp(24px, 3.2vw, 40px) clamp(20px, 2.8vw, 34px) !important;
+}
+
+[data-theme="dark"] #experience .tic-lux .plan {
+  background: #172540 !important;
+  border: 1px solid rgba(148, 163, 184, 0.20) !important;
+  border-radius: 18px !important;
+}
+
+[data-theme="dark"] #experience .tic-lux .plan:hover {
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+[data-theme="dark"] #experience .tic-lux .plan-code {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96, 165, 250, 0.30) !important;
+}
+
+[data-theme="dark"] #experience .tic-lux [role="radio"][aria-checked="true"],
+[data-theme="dark"] #experience .tic-lux .lv.is-on {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #60a5fa !important;
+}
+
+[data-theme="dark"] #experience .trust {
+  background: var(--band-dark-green) !important;
+  border: 1px solid var(--band-dark-green-border) !important;
+  border-radius: 26px !important;
+  padding: clamp(24px, 3vw, 40px) !important;
+}
+
+[data-theme="dark"] .btn-cefr {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+
+[data-theme="dark"] .btn-cefr b,
+[data-theme="dark"] .btn-cefr small {
+  color: #ffffff !important;
+}
+
+/* Dark Mode #commitment — Clean Graphite + Tinted A/B/C Cards */
+[data-theme="dark"] #commitment {
+  background: var(--band-dark-base) !important;
+}
+
+[data-theme="dark"] #commitment .cm-card:nth-child(1),
+[data-theme="dark"] #commitment article:nth-child(1) {
+  background: linear-gradient(180deg, #12241f 0%, #0e1c18 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.24) !important;
+}
+
+[data-theme="dark"] #commitment .cm-card:nth-child(2),
+[data-theme="dark"] #commitment article:nth-child(2) {
+  background: linear-gradient(180deg, #132036 0%, #0f192b 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.24) !important;
+}
+
+[data-theme="dark"] #commitment .cm-card:nth-child(3),
+[data-theme="dark"] #commitment article:nth-child(3) {
+  background: linear-gradient(180deg, #251b14 0%, #1c140f 100%) !important;
+  border: 1px solid rgba(251, 146, 60, 0.24) !important;
+}
+
+/* Dark Mode #journey — Deep Emerald Band */
+[data-theme="dark"] #journey {
+  background: var(--band-dark-green) !important;
+  border-top: 1px solid var(--band-dark-green-border) !important;
+  border-bottom: 1px solid var(--band-dark-green-border) !important;
+}
+
+[data-theme="dark"] #journey .bar {
+  border-bottom-color: var(--band-dark-green-border) !important;
+  color: #6ee7b7 !important;
+}
+
+[data-theme="dark"] #journey h2 em {
+  color: #34d399 !important;
+}
+
+/* Dark Mode #spmb — Warm Amber-Slate Band */
+[data-theme="dark"] #spmb {
+  background: var(--band-dark-orange) !important;
+  border-top: 1px solid var(--band-dark-orange-border) !important;
+  border-bottom: 1px solid var(--band-dark-orange-border) !important;
+}
+
+[data-theme="dark"] #spmb .bar {
+  border-bottom-color: var(--band-dark-orange-border) !important;
+  color: #fdba74 !important;
+}
+
+[data-theme="dark"] #spmb .sj-stream,
+[data-theme="dark"] #spmb .sj-map {
+  background: #171411 !important;
+  border-color: rgba(251, 146, 60, 0.22) !important;
+}
+
+[data-theme="dark"] #spmb .sj-radar {
+  background: linear-gradient(160deg, #0b162c 0%, #112347 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.24) !important;
+}
+
+/* Dark Mode #faq — Clean Graphite + Royal Blue Active Pills */
+[data-theme="dark"] #faq {
+  background: var(--band-dark-base) !important;
+}
+
+[data-theme="dark"] #faq .fq-tab[aria-selected="true"],
+[data-theme="dark"] #faq .fq-cat[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #60a5fa !important;
+}
+
+[data-theme="dark"] #faq .fq-tab[aria-selected="true"] b,
+[data-theme="dark"] #faq .fq-cat[aria-pressed="true"] b {
+  color: #dbeafe !important;
+}
+
+/* Dark Mode #kaldik — Deep Royal Navy Band */
+[data-theme="dark"] #kaldik {
+  background: var(--band-dark-blue) !important;
+  border-top: 1px solid var(--band-dark-blue-border) !important;
+  border-bottom: 1px solid var(--band-dark-blue-border) !important;
+}
+
+[data-theme="dark"] #kaldik .aw-kaldik-pill[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #60a5fa !important;
+}
+
+[data-theme="dark"] #kaldik [data-aw-kaldik-today] {
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  border-color: #fb923c !important;
+}
+
+/* Dark Mode #admissions — Clean Graphite + Royal Blue Highlight (Synced with Light Mode) */
+[data-theme="dark"] #admissions {
+  background: var(--band-dark-base) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+[data-theme="dark"] #admissions h2 em {
+  color: #60a5fa !important;
+}
+
+[data-theme="dark"] #admissions .btn {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+/* Dark Mode #career — Deep Emerald Band */
+[data-theme="dark"] #career {
+  background: var(--band-dark-green) !important;
+  border-top: 1px solid var(--band-dark-green-border) !important;
+  border-bottom: 1px solid var(--band-dark-green-border) !important;
+}
+
+[data-theme="dark"] #career .bar {
+  border-bottom-color: var(--band-dark-green-border) !important;
+  color: #6ee7b7 !important;
+}
+
+[data-theme="dark"] #career .btn {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+}
+
+/* Dark Mode #social — Clean Graphite + Brand-Tinted IG/TikTok Cards */
+[data-theme="dark"] #social {
+  background: var(--band-dark-base) !important;
+}
+
+[data-theme="dark"] #social .sc-ig {
+  background: linear-gradient(180deg, #241914 0%, #19120e 100%) !important;
+  border: 1px solid rgba(251, 146, 60, 0.28) !important;
+}
+
+[data-theme="dark"] #social .sc-tt {
+  background: linear-gradient(180deg, #132038 0%, #0e1729 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.28) !important;
+}
+
+[data-theme="dark"] #social .sc-ig .flame {
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] #social .sc-tt .flame {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] footer.foot {
+  background: linear-gradient(180deg, #0b1528 0%, #070d1a 100%) !important;
+  border-top: 1px solid rgba(96, 165, 250, 0.18) !important;
+}
+
 @keyframes aw-emoji-float {
   0%, 100% { transform: translateY(0) scale(1); }
   50% { transform: translateY(-2.5px) scale(1.03); }
@@ -1352,27 +1907,45 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   section.hero.nubo-hero#top {
     padding: 8px 8px !important;
     margin-bottom: 24px !important;
+    min-height: auto !important;
+  }
+
+  section.hero.nubo-hero#top .nubo-hero__frame,
+  section.hero.nubo-hero#top .nubo-hero__stage {
+    min-height: min(92svh, 760px) !important;
+    padding-bottom: 48px !important;
+  }
+
+  /* Hide left/right side notch arrows on narrow phones so they never clip card/text */
+  section.hero.nubo-hero#top .nubo-hero__turn {
+    display: none !important;
   }
 
   section.hero.nubo-hero#top .sgm-logo {
-    font-size: 13.5px !important;
-    padding: 0 10px !important;
-    height: 36px !important;
+    top: 2px !important;
+    font-size: 12.5px !important;
+    padding: 0 8px !important;
+    height: 32px !important;
+    gap: 6px !important;
   }
 
   section.hero.nubo-hero#top .sgm-logo img {
-    width: 24px !important;
-    height: 24px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
 
   section.hero.nubo-hero#top .sgm-header--frame {
-    padding: 12px 14px 0 !important;
+    padding: 42px 14px 0 !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-header-bar {
+    min-height: 40px !important;
   }
 
   section.hero.nubo-hero#top .sgm-cta {
     height: 34px !important;
     padding: 3px 3px 3px 12px !important;
-    font-size: 12.5px !important;
+    font-size: 12px !important;
     gap: 8px !important;
   }
 
@@ -1382,30 +1955,122 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   }
 
   section.hero.nubo-hero#top .aw-nubo-body {
-    padding: 16px 16px 14px !important;
-    gap: 12px !important;
+    padding: 12px 14px 14px !important;
+    gap: 14px !important;
   }
 
   section.hero.nubo-hero#top .aw-nubo-eyebrow {
-    font-size: 12px !important;
+    font-size: 11.5px !important;
     padding: 4px 12px !important;
+    max-width: 100% !important;
+    text-align: center !important;
   }
 
   section.hero.nubo-hero#top .aw-nubo-title {
-    font-size: clamp(44px, 13.5vw, 68px) !important;
+    font-size: clamp(36px, 11.5vw, 58px) !important;
+    line-height: 0.94 !important;
   }
 
   section.hero.nubo-hero#top .aw-nubo-carousel {
-    margin-top: -6px !important;
+    width: 100% !important;
+    margin-top: 2px !important;
   }
 
   section.hero.nubo-hero#top .aw-nubo-card--center {
-    aspect-ratio: 16 / 11 !important;
-    min-height: 210px !important;
+    aspect-ratio: 16 / 10.5 !important;
+    min-height: 190px !important;
+    border-radius: 16px !important;
   }
 
   section.hero.nubo-hero#top .aw-nubo-copy p {
     font-size: 13.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-actions {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-cta {
+    height: 40px !important;
+    padding: 0 16px !important;
+    font-size: 13.5px !important;
+  }
+
+  /* Responsive Sehari 3D HUD on mobile */
+  #journey .sd-stage {
+    min-height: 520px !important;
+    border-radius: 18px !important;
+  }
+
+  #journey .sd-stage .sd-hud {
+    inset: 10px 10px auto 10px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  #journey .sd-stage .sd-clock {
+    padding: 8px 12px !important;
+    align-self: flex-start !important;
+  }
+
+  #journey .sd-stage .sd-clock b {
+    font-size: 24px !important;
+  }
+
+  #journey .sd-stage .sd-pick {
+    align-items: stretch !important;
+    padding: 6px 8px !important;
+  }
+
+  #journey .sd-stage .sd-seg {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  #journey .sd-stage .sd-seg button {
+    flex: 1 1 0 !important;
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 11.5px !important;
+  }
+
+  #journey .sd-stage .sd-days {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+  }
+
+  #journey .sd-stage .sd-days::-webkit-scrollbar {
+    display: none;
+  }
+
+  #journey .sd-stage .sd-card {
+    inset-inline: 10px !important;
+    width: auto !important;
+    bottom: 78px !important;
+    padding: 12px 14px !important;
+  }
+
+  #journey .sd-stage .sd-card h3 {
+    font-size: 16px !important;
+  }
+
+  #journey .sd-stage .sd-card p {
+    font-size: 12.5px !important;
+  }
+
+  #journey .sd-stage .sd-scrub {
+    inset: auto 10px 10px 10px !important;
+    padding: 6px 10px !important;
+    gap: 8px !important;
+  }
+
+  #journey .sd-stage .sd-hint {
+    display: none !important;
   }
 
   #experience .cells {

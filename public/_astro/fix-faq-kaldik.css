@@ -442,22 +442,31 @@
 
 @media (max-width: 1099px) {
   #faq .fq-app {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   #faq .fq-side {
     position: static !important;
     max-height: none !important;
     overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 14px !important;
   }
 
   #faq .fq-cats:not([hidden]) {
     flex-direction: row !important;
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
     gap: 6px !important;
     padding: 2px 0 4px !important;
     scrollbar-width: none !important;
+    max-width: 100% !important;
   }
 
   #faq .fq-cats:not([hidden])::-webkit-scrollbar {
@@ -473,18 +482,100 @@
 }
 
 @media (max-width: 640px) {
+  #faq {
+    padding-inline: 14px !important;
+  }
+
+  #faq .fq-side {
+    padding: 12px !important;
+    gap: 10px !important;
+    border-radius: 14px !important;
+  }
+
+  #faq .fq-tab,
+  #faq [role="tab"] {
+    min-height: 42px !important;
+    padding: 6px 4px !important;
+  }
+
+  #faq .fq-tab span {
+    font-size: 11.5px !important;
+  }
+
+  #faq .fq-tab b {
+    font-size: 10px !important;
+  }
+
+  #faq .fq-search {
+    height: 38px !important;
+    padding: 0 10px !important;
+  }
+
+  #faq .fq-search kbd {
+    display: none !important;
+  }
+
+  #faq .fq-meter {
+    padding: 8px 12px !important;
+  }
+
+  #faq .fq-meter b,
+  #faq [data-meter] {
+    font-size: 20px !important;
+  }
+
+  #faq .fq-note {
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  #faq .fq-item {
+    border-radius: 14px !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
   #faq .fq-q {
-    grid-template-columns: 26px minmax(0, 1fr) 26px !important;
+    grid-template-columns: 24px minmax(0, 1fr) 26px !important;
     gap: 0 10px !important;
-    padding: 14px 14px !important;
+    padding: 13px 12px !important;
+  }
+
+  #faq .fq-qt {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
   }
 
   #faq .fq-tag {
     display: none !important;
   }
 
+  #faq .fq-plus {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
   #faq .fq-a p {
-    padding: 0 14px 16px 50px !important;
+    padding: 0 14px 15px 14px !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #faq .fq-ask {
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  #faq .fq-ask .btn {
+    width: 100% !important;
+    justify-content: center !important;
   }
 }
 

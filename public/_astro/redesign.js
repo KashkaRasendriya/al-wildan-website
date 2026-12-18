@@ -35,22 +35,23 @@
   function buildHeroStageClipPath(width, height) {
     if (width <= 0 || height <= 0) return { path: '', sideY: 0 };
     const isPhone = width <= STAGE_SHAPE.phoneWidth;
+    const isNarrow = width <= 640;
     const scale = stageScale(width);
-    const corner = Math.min(STAGE_SHAPE.corner * scale, width / 6, height / 6);
+    const corner = Math.min(STAGE_SHAPE.corner * scale, width / 8, height / 8);
     const midX = width / 2;
     const tab = {
-      outer: Math.min(STAGE_SHAPE.tab.outer * scale, width * 0.34),
-      inner: Math.min(STAGE_SHAPE.tab.inner * scale, width * 0.22),
-      depth: STAGE_SHAPE.tab.depth * scale,
+      outer: Math.min(STAGE_SHAPE.tab.outer * scale, width * (isNarrow ? 0.30 : 0.34)),
+      inner: Math.min(STAGE_SHAPE.tab.inner * scale, width * (isNarrow ? 0.20 : 0.22)),
+      depth: STAGE_SHAPE.tab.depth * (isNarrow ? 0.68 : scale),
     };
     const tabCtrl = (tab.outer - tab.inner) * 0.52;
     const side = {
       half: STAGE_SHAPE.side.half * scale,
-      depth: isPhone ? 18 : STAGE_SHAPE.side.depth * scale,
+      depth: isNarrow ? 0 : isPhone ? 16 : STAGE_SHAPE.side.depth * scale,
     };
     const foot = {
-      half: STAGE_SHAPE.foot.half * scale,
-      depth: STAGE_SHAPE.foot.depth * scale,
+      half: STAGE_SHAPE.foot.half * (isNarrow ? 0.72 : scale),
+      depth: STAGE_SHAPE.foot.depth * (isNarrow ? 0.72 : scale),
     };
     const bottom = height - foot.depth;
     const sideY = isPhone ? bottom * 0.48 : bottom * STAGE_SHAPE.side.at;
@@ -272,6 +273,19 @@
         });
       }, { passive: true });
     }
+
+    // Listen for language changes from i18n.js to update Hero slide captions dynamically
+    window.addEventListener('aw:langchange', (ev) => {
+      const translated = ev?.detail?.slides;
+      if (Array.isArray(translated) && translated.length === SLIDES.length) {
+        translated.forEach((t, i) => {
+          if (t.title) SLIDES[i].title = t.title;
+          if (t.desc) SLIDES[i].desc = t.desc;
+          if (t.tag) SLIDES[i].tag = t.tag;
+        });
+        renderSlide(current, null);
+      }
+    });
 
     renderSlide(0);
     startAuto();

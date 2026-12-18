@@ -968,13 +968,20 @@
 
   #spmb .sj-stream {
     min-width: 0 !important;
-    padding: 18px 14px !important;
+    padding: 16px 14px !important;
     overflow: hidden !important;
+    background-image: none !important;
+    contain: layout style !important;
+  }
+
+  /* Kill heavy SMIL SVG sparks on mobile to prevent 60fps software rasterization lag */
+  #spmb .sj-wires .spark {
+    display: none !important;
   }
 
   #spmb .sj-cols {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 24px !important;
+    gap: 20px !important;
   }
 
   #spmb .sj-opts {
@@ -983,6 +990,7 @@
     gap: 8px !important;
     padding: 2px 2px 6px !important;
     overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
   }
 
@@ -1009,12 +1017,12 @@
   }
 
   #spmb .sj-radar {
-    min-height: 380px !important;
+    min-height: 330px !important;
   }
 
   #spmb .sj-radar .sj-globe {
-    min-height: 380px !important;
-    aspect-ratio: 1 / 1.12 !important;
+    min-height: 330px !important;
+    aspect-ratio: 1 / 1.04 !important;
   }
 
   #spmb .sj-unitlist > .sj-unit {

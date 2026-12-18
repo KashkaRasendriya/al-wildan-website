@@ -56,6 +56,7 @@ const requiredAssets = [
   '_astro/fix-motion.js',
   '_astro/fix-spmb.js',
   '_astro/fix-faq-kaldik.js',
+  '_astro/i18n.js',
   '_astro/Home.astro_astro_type_script_index_0_lang.C0MBnLVT.js',
   '_astro/Tic.astro_astro_type_script_index_0_lang.D7aPlfHu.js',
   '_astro/Sehari.astro_astro_type_script_index_0_lang.7PCcQM7D.js',
@@ -115,6 +116,7 @@ assert.ok(dist.includes('/_astro/redesign.js'), 'Missing redesign.js script');
 assert.ok(dist.includes('/_astro/fix-motion.js'), 'Missing fix-motion.js script');
 assert.ok(dist.includes('/_astro/fix-spmb.js'), 'Missing fix-spmb.js script');
 assert.ok(dist.includes('/_astro/fix-faq-kaldik.js'), 'Missing fix-faq-kaldik.js script');
+assert.ok(dist.includes('/_astro/i18n.js'), 'Missing i18n.js multi-language script');
 assert.ok(dist.includes('class="aw-cm-icon'), 'Missing SVG icons on 02 / KOMITMEN KAMI A B C');
 assert.ok(dist.includes('class="aw-tic-curriculum"'), 'Missing 3-way split wrapper for Kurikulum TIC');
 assert.ok(dist.includes('id="aw-mobile-drawer"'), 'Missing mobile navigation drawer');

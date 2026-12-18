@@ -2,6 +2,19 @@
 
 Seluruh perubahan penting pada proyek **Al-wildan website** dicatat di sini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-18
+
+### Changed
+- **Hero & FAQ Responsif**: Memperbaiki notch clip-path dan tata letak Hero mobile (`<=640px`), serta responsivitas penuh `#faq` di tablet dan mobile (`overflow: 0`).
+- **Animasi Hero & Entrance**: Memperlambat dan menghaluskan koreografi entrance Hero (`cubic-bezier(0.16, 1, 0.3, 1)`, stagger bertahap) dan transisi morph slideshow (`920ms`), serta menambahkan staggered HUD pop-in pada Sehari 3D.
+- **Performa Mobile SPMB & 3D Globe**: Menonaktifkan SMIL `<animateMotion>` sparks di mobile/touch, menambahkan RAF coalescing + scroll throttle `110ms` pada `.sj-wires`, dan menurunkan beban GPU 3D Globe di mobile (`antialias: false`, DPR cap `1.2`).
+- **UI Sehari di AL-WILDAN (`#journey .sd-stage`)**: Menghapus balok hitam solid pada `.sd-hud` & `.sd-bar` dan merapikan permukaan floating HUD.
+- **Sinkronisasi Dark Mode**: Menambahkan sistem pita warna 50% graphite + 50% warna logo AL-WILDAN di `[data-theme="dark"]` agar kaya visual seperti Light Mode.
+- **Emoji Tombol Presisi**: Mengatasi override `margin-inline-end` pada `.aw-emoji--step` & `.aw-emoji--cefr` agar tepat di tengah.
+
+### Added
+- **Dukungan Multi-Bahasa Penuh (9 Bahasa)**: Menambahkan `public/_astro/i18n.js` untuk ID, EN, AR (RTL otomatis), ZH, KO, JA, RU, FR, dan ES (tersimpan di `localStorage` & `?lang=`).
+
 ## [1.2.0] - 2026-12-18
 
 ### Changed
