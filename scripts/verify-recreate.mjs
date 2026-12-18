@@ -136,5 +136,11 @@ for (const lang of ['en', 'ar', 'zh', 'ko', 'ja', 'ru', 'fr', 'es']) {
   const st = await fs.stat(path.join(PROJECT_DIR, 'dist', lang, 'index.html'));
   assert.ok(st.size > 0, `Missing language redirect page: /${lang}/`);
 }
+assert.ok(dist.includes('Redesigned by <b>Kashka Rasendriya</b>, for the Better.'), 'Footer credit must be updated to Redesigned by Kashka Rasendriya');
+assert.ok(!dist.includes('Crafted by <b>KSP</b>'), 'Legacy KSP footer credit must be removed');
+for (const legal of ['privasi', 'ketentuan']) {
+  const st = await fs.stat(path.join(PROJECT_DIR, 'dist', legal, 'index.html'));
+  assert.ok(st.size > 0, `Missing legal page: /${legal}/`);
+}
 
 console.log('PASS: Redesign v4 verified (strict SF Pro self-hosted, kashka-cv tactile design system, untouched Navbar/Hero, SPMB interactive flow + balanced globe, smooth rounded FAQ, horizontal 12-month Kaldik with snap & Ke hari ini).');

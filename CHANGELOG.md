@@ -2,6 +2,14 @@
 
 Seluruh perubahan penting pada proyek **Al-wildan website** dicatat di sini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-19
+
+### Added
+- **Halaman Kebijakan Privasi & Ketentuan Layanan**: Menambahkan rute statis `/privasi/` (`src/pages/privasi/index.astro`) dan `/ketentuan/` (`src/pages/ketentuan/index.astro`) berbasis `src/layouts/LegalLayout.astro` sesuai isi resmi `web.alwildan.sch.id`, lengkap dengan tipografi SF Pro dan sinkronisasi Light/Dark Mode.
+
+### Changed
+- **Kredit Footer**: Mengubah kredit footer di `src/raw/index.html` dan `src/layouts/LegalLayout.astro` menjadi `Redesigned by Kashka Rasendriya, for the Better.`.
+
 ## [1.4.0] - 2026-12-19
 
 ### Changed
