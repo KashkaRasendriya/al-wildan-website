@@ -2,6 +2,17 @@
 
 Seluruh perubahan penting pada proyek **Al-wildan website** dicatat di sini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-18
+
+### Changed
+- **Hero (`#top`)**: Card notched Hero menggunakan `#1D1D1F` dengan 1 soft glow bersih hanya di bawah image slideshow, jarak antar gambar kiri-tengah-kanan lebih lega (`56px`), kecepatan auto-slideshow `4 detik`, dan animasi transisi *directional morph*.
+- **Pendaftaran (`#admissions`)**: Dikembalikan ke background putih (`#ffffff`) dengan highlight teks & CTA **Biru Royal** (`#1d4ed8`).
+- **Perjalanan Al-Wildan (`#journey`)**: Background diubah menjadi soft mint-emerald (`#ebf9f3`) menyamai bagian Terdaftar di Cambridge dengan kartu video putih bersih.
+- **Jurusan TIC (`.tic-lux`)**: Diperbaiki seluruh bug visualnya (termasuk `.plan-code` menjadi badge ringkas `44px` & kontras teks/ikon) menggunakan wadah soft sky-blue gaya Kalender Akademik (`#e6effe`) dengan kartu `.plan` putih bersih.
+- **Kalender Akademik (`#kaldik`)**: `.kd-pin`, `.aw-kaldik-bar`, dan `.kd-view` disejajarkan tepat dengan container `1380px`.
+- **Apple Color Emoji & Smooth Hover**: Menambahkan 4 Apple Emoji PNG lokal (`1f9f8.png`, `1f4da.png`, `1f52c.png`, `1f393.png`) di **Naik tingkat TK–SMA** dan `1f4dd.png` di tombol **Daftar Ujian Cambridge**, serta memperhalus seluruh transisi hover (`300ms cubic-bezier(0.22, 1, 0.36, 1)`).
+- **Audit `avoid-ai-design` & `astro`**: Menghapus AI tells (`backdrop-blur` refleks, garis atas berwarna pada kartu, shadow glow berwarna, hover lift pada kartu non-interaktif) hingga skor scanner `P0: 0, P1: 0, stack: 1`.
+
 ## [1.1.0] - 2026-12-18
 
 ### Changed

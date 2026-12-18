@@ -149,7 +149,7 @@
 
   if (nuboFrame) {
     let current = 0;
-    const SLIDE_INTERVAL_MS = 4800;
+    const SLIDE_INTERVAL_MS = 4000;
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const prevBtn = nuboFrame.querySelector('[data-aw-nubo-prev]');
     const nextBtn = nuboFrame.querySelector('[data-aw-nubo-next]');

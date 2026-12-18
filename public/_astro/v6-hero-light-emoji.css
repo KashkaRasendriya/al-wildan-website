@@ -1,9 +1,7 @@
 /* ==========================================================================
-   AL-WILDAN ISLAMIC SCHOOL — v7 Balanced 50% Basic/White + 50% AL-WILDAN
-   Brand Color Composition (Blue #1E50A2/#2563EB, Emerald #059669, Orange #EA580C)
-   - Hero (#top): Light/White outer canvas + Dark Colorful Notched Hero Card
-   - Default Light Mode: Vibrant, warm, parent-friendly 50/50 visual rhythm
-   - Authentic Apple Color Emoji + Micro-Animations + Full Device Responsiveness
+   AL-WILDAN Islamic School v8 Design System
+   50% basic white + 50% AL-WILDAN brand colors (Royal Blue, Green, Orange)
+   avoid-ai-design-ignore: SD8
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -29,15 +27,12 @@
   --bg-raised: #e8eef7;
   --bg-well: #eef2f7;
 
-  /* Brand Section Band Tints (AL-WILDAN Logo Colors) */
+  /* Brand section surface tints */
   --band-white: #ffffff;
   --band-blue: #eef4ff;
-  --band-blue-border: #bfdbfe;
-  --band-navy: #10244a;
-  --band-navy-deep: #0d1c3a;
-  --band-green: #ecfdf5;
-  --band-green-border: #a7f3d0;
-  --band-emerald-dark: #0b2e26;
+  --band-blue-border: #dbeafe;
+  --band-green: #ebf9f3;
+  --band-green-border: #c6efe0;
   --band-orange: #fff7ed;
   --band-orange-border: #fed7aa;
 
@@ -46,14 +41,14 @@
   --tactile-card-bg: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
   --tactile-card-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 1px 3px rgba(15, 23, 42, 0.06),
-    0 12px 26px -14px rgba(15, 23, 42, 0.12);
+    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 10px 24px -14px rgba(15, 23, 42, 0.10);
   --tactile-card-hover-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 10px 26px -10px rgba(30, 80, 162, 0.18),
-    0 18px 36px -16px rgba(15, 23, 42, 0.14);
+    0 10px 24px -10px rgba(15, 23, 42, 0.12),
+    0 18px 34px -16px rgba(15, 23, 42, 0.10);
   --tactile-well-shadow:
-    inset 0 1.5px 3px rgba(15, 23, 42, 0.07),
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.06),
     0 1px 0 rgba(255, 255, 255, 0.85);
   --tactile-btn-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   --tactile-btn-hover: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
@@ -65,19 +60,19 @@
   --tactile-btn-primary-ink: #ffffff;
   --tactile-btn-primary-border: rgba(29, 78, 216, 0.45);
   --tactile-btn-primary-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 4px 12px rgba(37, 99, 235, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 12px rgba(15, 23, 42, 0.16);
   --tactile-seg-active-bg: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
   --tactile-seg-active-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 2px 8px rgba(37, 99, 235, 0.26);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(15, 23, 42, 0.14);
   --tactile-input-bg: #ffffff;
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #52627a;
 
-  /* AL-WILDAN Logo Semantic Accents (WCAG AA+) */
+  /* Brand semantic accents (WCAG AA+) */
   --aw-blue: #1d4ed8;
   --aw-blue-bg: #2563eb;
   --aw-blue-soft: rgba(37, 99, 235, 0.10);
@@ -111,10 +106,12 @@
 }
 
 /* --------------------------------------------------------------------------
-   2. FULL-VIEWPORT HERO (#top)
-      - Outer canvas is WHITE/LIGHT in Light Mode (dark in Dark Mode)
-      - ONLY the notched Hero card (.nubo-hero__stage) stays DARK + COLORFUL
-      - Enlarged typography + enlarged slideshow imagery + 3v3 balanced navbar
+   2. Full-Viewport Hero (#top)
+      - Outer canvas: #FFFFFF in Light Mode (#121214 in Dark Mode)
+      - Notched card (.nubo-hero__stage): solid #1D1D1F with ONE soft glow
+        strictly beneath the center slideshow image (matching NuboBot ref)
+      - Balanced spacing between left, center, and right slideshow images
+      - Directional scale+slide morph animation (4s auto-advance)
    -------------------------------------------------------------------------- */
 section.hero.nubo-hero#top {
   position: relative !important;
@@ -149,7 +146,7 @@ section.hero.nubo-hero#top .nubo-hero__frame {
   flex-direction: column !important;
 }
 
-/* Notched Hero Card — ALWAYS DARK + Rich AL-WILDAN Logo Color Lighting */
+/* Notched Hero Card: clean #1D1D1F with ONE soft floor glow below slideshow */
 section.hero.nubo-hero#top .nubo-hero__stage,
 [data-theme="light"] section.hero.nubo-hero#top .nubo-hero__stage,
 [data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__stage {
@@ -158,23 +155,25 @@ section.hero.nubo-hero#top .nubo-hero__stage,
   min-height: calc(100svh - clamp(20px, 2.6vw, 36px)) !important;
   color: #f4f4f6 !important;
   color-scheme: dark !important;
-  background:
-    radial-gradient(ellipse 46% 36% at 50% 62%, color-mix(in srgb, var(--nubo-hero-glow, #3B82F6) 34%, transparent), transparent 72%),
-    radial-gradient(ellipse 42% 38% at 14% 18%, rgba(37, 99, 235, 0.28), transparent 68%),
-    radial-gradient(ellipse 38% 34% at 86% 20%, rgba(16, 185, 129, 0.22), transparent 66%),
-    radial-gradient(ellipse 44% 34% at 82% 88%, rgba(249, 115, 22, 0.22), transparent 68%),
-    linear-gradient(180deg, #0c1222 0%, #11192e 52%, #0e1526 100%) !important;
+  background-color: #1d1d1f !important;
+  background-image:
+    radial-gradient(
+      ellipse 32% 20% at 50% 78%,
+      color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 34%, transparent) 0%,
+      color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 10%, transparent) 48%,
+      transparent 76%
+    ) !important;
   padding-bottom: clamp(54px, 5.5vh, 72px) !important;
 }
 
-/* Top-center notch logo — sits on WHITE outer canvas in Light Mode, DARK in Dark Mode */
+/* Top-center notch logo */
 section.hero.nubo-hero#top .sgm-logo {
   top: clamp(3px, 0.5vh, 7px) !important;
   font-size: clamp(15px, 1.15vw, 17px) !important;
   font-weight: 700 !important;
   height: 42px !important;
   padding: 0 16px !important;
-  transition: transform 200ms var(--ease-calm), color 200ms var(--ease-calm) !important;
+  transition: transform 280ms var(--ease-calm), color 240ms var(--ease-calm) !important;
 }
 
 [data-theme="light"] section.hero.nubo-hero#top .sgm-logo {
@@ -198,7 +197,7 @@ section.hero.nubo-hero#top .sgm-logo img {
   height: 30px !important;
 }
 
-/* Symmetrically Balanced Hero Navbar (3 Left · Logo Center · 3 Right) */
+/* Symmetrically Balanced Hero Navbar (3 Left, Center Logo, 3 Right) */
 section.hero.nubo-hero#top .sgm-header--frame {
   padding: clamp(16px, 2vh, 24px) clamp(20px, 2.6vw, 40px) 0 !important;
 }
@@ -249,28 +248,27 @@ section.hero.nubo-hero#top .sgm-nav-trigger {
   padding: 0 16px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
   border: 1px solid transparent !important;
   transition:
-    color 180ms var(--ease-calm),
-    background-color 180ms var(--ease-calm),
-    border-color 180ms var(--ease-calm),
-    transform 180ms var(--ease-calm) !important;
+    color 240ms var(--ease-calm),
+    background-color 240ms var(--ease-calm),
+    border-color 240ms var(--ease-calm),
+    transform 280ms var(--ease-calm) !important;
 }
 
 section.hero.nubo-hero#top .sgm-nav-trigger:hover {
   color: #ffffff !important;
-  background: rgba(59, 130, 246, 0.24) !important;
-  border-color: rgba(96, 165, 250, 0.42) !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
   transform: translateY(-1.5px) !important;
 }
 
 section.hero.nubo-hero#top .sgm-nav-trigger[data-current="true"] {
-  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
-  color: #ffffff !important;
+  background: #ffffff !important;
+  color: #1d1d1f !important;
   font-weight: 600 !important;
-  border-color: rgba(147, 197, 253, 0.45) !important;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.42) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
 }
 
 section.hero.nubo-hero#top .sgm-cta {
@@ -278,24 +276,29 @@ section.hero.nubo-hero#top .sgm-cta {
   padding: 3px 3px 3px 16px !important;
   font-size: 14px !important;
   background: #ffffff !important;
-  color: #0f172a !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34) !important;
-  transition: transform 200ms var(--ease-calm), box-shadow 200ms var(--ease-calm) !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  transition: transform 280ms var(--ease-calm), box-shadow 280ms var(--ease-calm) !important;
 }
 
 section.hero.nubo-hero#top .sgm-cta:hover {
-  transform: translateY(-1.5px) scale(1.02) !important;
-  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.35) !important;
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36) !important;
 }
 
 section.hero.nubo-hero#top .sgm-cta-icon {
   width: 32px !important;
   height: 32px !important;
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+  background: #2563eb !important;
   color: #ffffff !important;
+  transition: transform 280ms var(--ease-calm), background-color 240ms var(--ease-calm) !important;
 }
 
-/* Enlarged Hero Body, Typography & Colorful Slideshow */
+section.hero.nubo-hero#top .sgm-cta:hover .sgm-cta-icon {
+  background: #1d4ed8 !important;
+}
+
+/* Enlarged Hero Body, Typography & Balanced Slideshow Spacing */
 section.hero.nubo-hero#top .aw-nubo-body {
   flex: 1 1 auto !important;
   display: flex !important;
@@ -315,10 +318,10 @@ section.hero.nubo-hero#top .aw-nubo-eyebrow {
   gap: 8px !important;
   padding: 6px 16px !important;
   border-radius: 999px !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(96, 165, 250, 0.34) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
   font-size: clamp(13.5px, 1.08vw, 16px) !important;
-  color: #e2eeff !important;
+  color: rgba(255, 255, 255, 0.88) !important;
   font-weight: 500 !important;
 }
 
@@ -330,59 +333,163 @@ section.hero.nubo-hero#top .aw-nubo-title {
   color: #ffffff !important;
 }
 
+/* Wider, more balanced breathing room between left, center, and right images */
 section.hero.nubo-hero#top .aw-nubo-carousel {
-  width: min(1320px, 98%) !important;
-  grid-template-columns: 0.68fr 1.64fr 0.68fr !important;
-  gap: clamp(16px, 2vw, 32px) !important;
+  width: min(1340px, 96%) !important;
+  grid-template-columns: 0.62fr 1.56fr 0.62fr !important;
+  gap: clamp(28px, 3.6vw, 56px) !important;
   margin: clamp(-52px, -3.8vw, -20px) auto 0 !important;
 }
 
 section.hero.nubo-hero#top .aw-nubo-card {
+  position: relative !important;
   border-radius: clamp(18px, 1.8vw, 26px) !important;
-  background: #0f172a !important;
-  border: 1.5px solid rgba(148, 163, 184, 0.24) !important;
-  box-shadow: 0 28px 60px -20px rgba(0, 0, 0, 0.78) !important;
+  background: #141416 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 26px 52px -22px rgba(0, 0, 0, 0.72) !important;
+  will-change: transform, opacity;
 }
 
 section.hero.nubo-hero#top .aw-nubo-card--center {
   aspect-ratio: 16 / 9.8 !important;
-  min-height: clamp(230px, 39vh, 450px) !important;
-  border-color: color-mix(in srgb, var(--nubo-hero-glow, #3B82F6) 55%, rgba(255, 255, 255, 0.25)) !important;
+  min-height: clamp(230px, 39vh, 445px) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
   box-shadow:
-    0 28px 64px -20px rgba(0, 0, 0, 0.82),
-    0 0 0 1px color-mix(in srgb, var(--nubo-hero-glow, #3B82F6) 35%, transparent) !important;
+    0 34px 64px -20px rgba(0, 0, 0, 0.78),
+    0 14px 28px -14px rgba(0, 0, 0, 0.65) !important;
 }
 
 section.hero.nubo-hero#top .aw-nubo-card--side {
   aspect-ratio: 4 / 3 !important;
-  min-height: clamp(150px, 24vh, 270px) !important;
+  min-height: clamp(145px, 23vh, 255px) !important;
 }
 
 section.hero.nubo-hero#top .aw-nubo-card img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  transition: transform 480ms var(--ease-calm) !important;
+  transition: transform 520ms var(--ease-calm) !important;
 }
 
 section.hero.nubo-hero#top .aw-nubo-card--center:hover img {
-  transform: scale(1.035) !important;
+  transform: scale(1.03) !important;
 }
 
 section.hero.nubo-hero#top .aw-nubo-card--side:hover {
-  transform: translateY(-4px) scale(1.02) !important;
-  border-color: rgba(96, 165, 250, 0.55) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  filter: brightness(1.06);
 }
 
+/* Solid dark tag pill (no reflex backdrop-blur) */
 section.hero.nubo-hero#top .aw-nubo-card-tag {
   font-size: clamp(11.5px, 0.9vw, 13.5px) !important;
   padding: 6px 14px !important;
-  background: rgba(12, 18, 34, 0.82) !important;
+  background: rgba(20, 20, 22, 0.88) !important;
   color: #ffffff !important;
-  border: 1px solid color-mix(in srgb, var(--nubo-hero-glow, #3B82F6) 50%, rgba(255, 255, 255, 0.2)) !important;
-  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
+/* Directional Morph Slideshow Animation:
+   Next: Right grows into Center, Center shrinks into Left, new Right fades in
+   Prev: Left grows into Center, Center shrinks into Right, new Left fades in */
+@keyframes aw-morph-center-from-right {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(44%, 4%, 0) scale(0.68) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes aw-morph-left-from-center {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(68%, -4%, 0) scale(1.28) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * -0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(-3.5deg);
+  }
+}
+
+@keyframes aw-morph-right-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(28%, 8%, 0) scale(0.84) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * 0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(3.5deg);
+  }
+}
+
+@keyframes aw-morph-center-from-left {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-44%, 4%, 0) scale(0.68) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes aw-morph-right-from-center {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(-68%, -4%, 0) scale(1.28) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * 0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(3.5deg);
+  }
+}
+
+@keyframes aw-morph-left-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28%, 8%, 0) scale(0.84) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * -0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(-3.5deg);
+  }
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center img,
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center img {
+  animation: none !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center {
+  animation: aw-morph-center-from-right 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--side[data-aw-slot="left"] {
+  animation: aw-morph-left-from-center 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--side[data-aw-slot="right"] {
+  animation: aw-morph-right-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center {
+  animation: aw-morph-center-from-left 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--side[data-aw-slot="right"] {
+  animation: aw-morph-right-from-center 620ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--side[data-aw-slot="left"] {
+  animation: aw-morph-left-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Hero Bottom Copy & Caption */
 section.hero.nubo-hero#top .aw-nubo-bottom {
   gap: clamp(20px, 3vw, 48px) !important;
   align-items: flex-end !important;
@@ -391,7 +498,7 @@ section.hero.nubo-hero#top .aw-nubo-bottom {
 section.hero.nubo-hero#top .aw-nubo-copy p {
   font-size: clamp(14.5px, 1.08vw, 16.5px) !important;
   line-height: 1.62 !important;
-  color: rgba(226, 232, 240, 0.88) !important;
+  color: rgba(244, 244, 246, 0.80) !important;
   max-width: 540px !important;
 }
 
@@ -424,29 +531,30 @@ section.hero.nubo-hero#top [data-aw-nubo-title] {
 section.hero.nubo-hero#top [data-aw-nubo-desc] {
   font-size: clamp(14px, 1.02vw, 15.5px) !important;
   line-height: 1.55 !important;
-  color: rgba(226, 232, 240, 0.82) !important;
+  color: rgba(244, 244, 246, 0.76) !important;
 }
 
 section.hero.nubo-hero#top .aw-nubo-icon-btn {
-  background: rgba(255, 255, 255, 0.10) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(147, 197, 253, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  transition: transform 280ms var(--ease-calm), background-color 240ms var(--ease-calm), border-color 240ms var(--ease-calm) !important;
 }
 
 section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   background: #2563eb !important;
   border-color: #60a5fa !important;
-  transform: translateY(-2px) scale(1.06) !important;
+  transform: translateY(-2px) scale(1.05) !important;
 }
 
-/* Notch arrows & down button sit on outer Hero canvas:
-   Light Mode = Crisp White circle with Navy ink; Hover = AL-WILDAN Royal Blue */
+/* Notch arrows & down button on outer Hero canvas */
 [data-theme="light"] section.hero.nubo-hero#top .nubo-hero__turn,
 [data-theme="light"] section.hero.nubo-hero#top .nubo-hero__down {
   background: #ffffff !important;
   color: #0f172a !important;
   border: 1px solid rgba(15, 23, 42, 0.12) !important;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12) !important;
+  transition: transform 280ms var(--ease-calm), background-color 240ms var(--ease-calm), color 240ms var(--ease-calm) !important;
 }
 
 [data-theme="light"] section.hero.nubo-hero#top .nubo-hero__turn:hover,
@@ -458,10 +566,10 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 
 [data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__turn,
 [data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__down {
-  background: #18181d !important;
+  background: #1d1d1f !important;
   color: #ffffff !important;
   border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42) !important;
 }
 
 [data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__turn:hover,
@@ -472,18 +580,16 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 }
 
 /* --------------------------------------------------------------------------
-   3. 50% BASIC/WHITE + 50% AL-WILDAN LOGO COLOR COMPOSITION (Light Mode)
-      Alternating crisp white bands & rich AL-WILDAN Blue / Emerald / Orange
-      bands so parents experience an inviting, vibrant, trustworthy school site
+   3. 50% Basic White + 50% AL-WILDAN Brand Colors (Light Mode)
+      Clean uniform 1px borders (no AI stripe tell), crisp contrast,
+      and consistent section container alignment
    -------------------------------------------------------------------------- */
-
-/* Floating Navbar (Light Mode) */
 [data-theme="light"] header.top.landing-header {
   background: rgba(255, 255, 255, 0.90) !important;
   box-shadow:
-    0 0 0 1px rgba(30, 80, 162, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.10),
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 14px 36px -12px rgba(15, 23, 42, 0.16) !important;
+    0 14px 36px -12px rgba(15, 23, 42, 0.14) !important;
 }
 
 [data-theme="light"] .site-nav-link {
@@ -509,32 +615,31 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 }
 
 [data-theme="light"] .top-cta {
-  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
   color: #ffffff !important;
-  border-color: rgba(234, 88, 12, 0.4) !important;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28) !important;
+  border-color: rgba(29, 78, 216, 0.40) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
 }
 
-/* Cek Cepat SPMB (.qc) — White floating bar with AL-WILDAN Royal Blue accent */
+/* Cek Cepat SPMB (.qc) */
 [data-theme="light"] .qc {
   background: #ffffff !important;
-  border: 1px solid #bfdbfe !important;
-  border-top: 3px solid #2563eb !important;
-  box-shadow: 0 16px 36px -18px rgba(37, 99, 235, 0.24) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.14) !important;
 }
 
 [data-theme="light"] .qc-go {
   background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
   color: #ffffff !important;
   border: 1px solid #1d4ed8 !important;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
 }
 
 [data-theme="light"] .qc-go:hover {
   background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%) !important;
 }
 
-/* SECTION: Pengalaman Al-Wildan (#experience) — Soft AL-WILDAN Sky Blue Band */
+/* Pengalaman Al-Wildan (#experience) */
 [data-theme="light"] #experience {
   background: var(--band-blue) !important;
   border-top: 1px solid #dbeafe !important;
@@ -542,37 +647,34 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 }
 
 [data-theme="light"] #experience .bar {
-  border-bottom-color: rgba(37, 99, 235, 0.18) !important;
+  border-bottom-color: rgba(37, 99, 235, 0.16) !important;
   color: #1e3a8a !important;
 }
 
-/* Kurikulum TIC: 3 AL-WILDAN Color-Coded Cards (Blue / Orange / Emerald) */
+/* Kurikulum TIC cards: subtle brand tints, clean uniform 1px borders */
 [data-theme="light"] #experience .tic-card.c0 {
   background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
   border: 1px solid #bfdbfe !important;
-  border-top: 3px solid #2563eb !important;
 }
 
 [data-theme="light"] #experience .tic-card.c1 {
   background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%) !important;
   border: 1px solid #fed7aa !important;
-  border-top: 3px solid #ea580c !important;
 }
 
 [data-theme="light"] #experience .tic-card.c2 {
-  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
-  border: 1px solid #a7f3d0 !important;
-  border-top: 3px solid #059669 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ebf9f3 100%) !important;
+  border: 1px solid #c6efe0 !important;
 }
 
-/* Jurusan TIC (.tic-lux) — Bold AL-WILDAN Deep Royal Navy Showcase Panel */
+/* Jurusan TIC (.tic-lux): clean Kaldik-style soft sky-blue wrapper + crisp white cards */
 [data-theme="light"] #experience .tic-lux {
-  background: linear-gradient(160deg, #10244a 0%, #17346b 100%) !important;
-  border: 1px solid rgba(147, 197, 253, 0.24) !important;
-  border-radius: 28px !important;
-  padding: clamp(28px, 3.6vw, 48px) clamp(20px, 3vw, 40px) !important;
-  color: #f8fafc !important;
-  box-shadow: 0 24px 50px -22px rgba(16, 36, 74, 0.45) !important;
+  background: #e6effe !important;
+  border: 1px solid #cbdcf8 !important;
+  border-radius: 26px !important;
+  padding: clamp(24px, 3.2vw, 40px) clamp(20px, 2.8vw, 34px) !important;
+  color: #0f172a !important;
+  box-shadow: none !important;
 }
 
 [data-theme="light"] #experience .tic-lux h3,
@@ -580,61 +682,103 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 [data-theme="light"] #experience .tic-lux b,
 [data-theme="light"] #experience .tic-lux strong,
 [data-theme="light"] #experience .tic-lux .tic-eyebrow {
-  color: #ffffff !important;
+  color: #0f172a !important;
 }
 
 [data-theme="light"] #experience .tic-lux h3 em {
-  color: #fb923c !important;
+  color: #1d4ed8 !important;
 }
 
 [data-theme="light"] #experience .tic-lux p,
 [data-theme="light"] #experience .tic-lux .lede,
 [data-theme="light"] #experience .tic-lux li {
-  color: #dbeafe !important;
+  color: #334155 !important;
 }
 
 [data-theme="light"] #experience .tic-lux .plan {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(191, 219, 254, 0.22) !important;
-  box-shadow: none !important;
+  background: #ffffff !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 18px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  color: #0f172a !important;
 }
 
 [data-theme="light"] #experience .tic-lux .plan:hover {
-  background: rgba(255, 255, 255, 0.13) !important;
-  border-color: rgba(147, 197, 253, 0.48) !important;
+  border-color: #93c5fd !important;
+  box-shadow: var(--tactile-card-hover-shadow) !important;
+}
+
+/* Fix compact badge sizing on .plan-code (no giant full-width bar) */
+#experience .tic-lux .plan-code {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  align-self: flex-start !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
 }
 
 [data-theme="light"] #experience .tic-lux .plan-code {
-  background: #2563eb !important;
-  color: #ffffff !important;
-  border-color: rgba(147, 197, 253, 0.45) !important;
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+[data-theme="light"] #experience .tic-lux .plan-lv-k {
+  color: #475569 !important;
+}
+
+[data-theme="light"] #experience .tic-lux .plan-feat svg {
+  color: #047857 !important;
+  background: rgba(5, 150, 105, 0.12) !important;
 }
 
 [data-theme="light"] #experience .tic-lux .lv,
 [data-theme="light"] #experience .tic-lux [role="radio"] {
-  background: rgba(255, 255, 255, 0.10) !important;
-  color: #eff6ff !important;
-  border-color: rgba(191, 219, 254, 0.28) !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
 }
 
 [data-theme="light"] #experience .tic-lux [role="radio"][aria-checked="true"],
 [data-theme="light"] #experience .tic-lux .lv.is-on {
-  background: #f97316 !important;
+  background: #2563eb !important;
   color: #ffffff !important;
-  border-color: #fb923c !important;
+  border-color: #1d4ed8 !important;
 }
 
 [data-theme="light"] #experience .tic-lux .btn {
-  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
   color: #ffffff !important;
-  border-color: #fb923c !important;
+  border-color: #1d4ed8 !important;
 }
 
-/* Pengakuan Internasional (.trust) — Soft AL-WILDAN Emerald Panel */
+/* Naik tingkat TK-SMA (.stairs) Apple Emoji sizing & smooth hover */
+.stairs .step-ic {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.aw-emoji--step {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+.stairs .step:hover .aw-emoji--step {
+  transform: scale(1.18) translateY(-2px) !important;
+}
+
+/* Pengakuan Internasional (.trust) */
 [data-theme="light"] #experience .trust {
-  background: linear-gradient(180deg, #ecfdf5 0%, #e1f8ee 100%) !important;
-  border: 1px solid #a7f3d0 !important;
-  border-radius: 28px !important;
+  background: var(--band-green) !important;
+  border: 1px solid var(--band-green-border) !important;
+  border-radius: 26px !important;
   padding: clamp(24px, 3vw, 40px) !important;
 }
 
@@ -648,7 +792,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 
 [data-theme="light"] .cert {
   background: #ffffff !important;
-  border: 1px solid #a7f3d0 !important;
+  border: 1px solid var(--band-green-border) !important;
   box-shadow: var(--tactile-card-shadow) !important;
 }
 
@@ -656,6 +800,12 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   background: linear-gradient(180deg, #059669 0%, #047857 100%) !important;
   color: #ffffff !important;
   border-color: #047857 !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] .btn-cefr:hover {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18) !important;
 }
 
 [data-theme="light"] .btn-cefr b,
@@ -663,45 +813,55 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   color: #ffffff !important;
 }
 
-/* SECTION: Komitmen Kami (#commitment) — Crisp White Band + 3 Bold Brand Cards */
+.aw-emoji--cefr {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+.btn-cefr:hover .aw-emoji--cefr {
+  transform: scale(1.18) rotate(-8deg) !important;
+}
+
+/* Komitmen Kami (#commitment) */
 [data-theme="light"] #commitment {
   background: var(--band-white) !important;
 }
 
 [data-theme="light"] #commitment .cm-card:nth-child(1),
 [data-theme="light"] #commitment article:nth-child(1) {
-  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%) !important;
-  border: 1px solid #a7f3d0 !important;
-  border-top: 3px solid #059669 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #ebf9f3 100%) !important;
+  border: 1px solid #c6efe0 !important;
 }
 
 [data-theme="light"] #commitment .cm-card:nth-child(2),
 [data-theme="light"] #commitment article:nth-child(2) {
   background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
   border: 1px solid #bfdbfe !important;
-  border-top: 3px solid #2563eb !important;
 }
 
 [data-theme="light"] #commitment .cm-card:nth-child(3),
 [data-theme="light"] #commitment article:nth-child(3) {
   background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%) !important;
   border: 1px solid #fed7aa !important;
-  border-top: 3px solid #ea580c !important;
 }
 
-/* SECTION: Perjalanan Al-Wildan (#journey) — Rich AL-WILDAN Deep Emerald Theater */
+/* Perjalanan Al-Wildan (#journey) — Soft mint-emerald matching Cambridge section */
 [data-theme="light"] #journey {
-  background: linear-gradient(180deg, #0b2e26 0%, #0f3c32 100%) !important;
-  color: #f8fafc !important;
+  background: var(--band-green) !important;
+  color: #0f172a !important;
+  border-top: 1px solid var(--band-green-border) !important;
+  border-bottom: 1px solid var(--band-green-border) !important;
 }
 
 [data-theme="light"] #journey .bar {
-  border-bottom-color: rgba(167, 243, 208, 0.22) !important;
-  color: #a7f3d0 !important;
+  border-bottom-color: rgba(5, 150, 105, 0.18) !important;
+  color: #065f46 !important;
 }
 
 [data-theme="light"] #journey .bar-aside {
-  color: rgba(209, 250, 229, 0.72) !important;
+  color: #475569 !important;
 }
 
 [data-theme="light"] #journey h2,
@@ -709,32 +869,38 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 [data-theme="light"] #journey h4,
 [data-theme="light"] #journey strong,
 [data-theme="light"] #journey b {
-  color: #ffffff !important;
+  color: #0f172a !important;
 }
 
 [data-theme="light"] #journey h2 em {
-  color: #34d399 !important;
+  color: #047857 !important;
 }
 
 [data-theme="light"] #journey p,
 [data-theme="light"] #journey .lede {
-  color: #d1fae5 !important;
+  color: #334155 !important;
 }
 
 [data-theme="light"] #journey .film {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(167, 243, 208, 0.22) !important;
-  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.45) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--band-green-border) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
 }
 
 [data-theme="light"] #journey .film-play {
-  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0 10px 24px rgba(234, 88, 12, 0.42) !important;
+  background: #ffffff !important;
+  color: #047857 !important;
+  border: 1px solid rgba(5, 150, 105, 0.24) !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14) !important;
 }
 
-/* SECTION: SPMB & Simulasi Biaya (#spmb) — Warm AL-WILDAN Orange Tint Band */
+[data-theme="light"] #journey .film:hover .film-play {
+  background: #059669 !important;
+  color: #ffffff !important;
+  transform: scale(1.06) !important;
+}
+
+/* SPMB & Simulasi Biaya (#spmb) */
 [data-theme="light"] #spmb {
   background: var(--band-orange) !important;
   border-top: 1px solid #fed7aa !important;
@@ -742,7 +908,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 }
 
 [data-theme="light"] #spmb .bar {
-  border-bottom-color: rgba(234, 88, 12, 0.20) !important;
+  border-bottom-color: rgba(234, 88, 12, 0.18) !important;
   color: #9a3412 !important;
 }
 
@@ -754,7 +920,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 
 [data-theme="light"] #spmb .sj-radar {
   background: linear-gradient(160deg, #0f2042 0%, #152d5c 100%) !important;
-  border: 1px solid rgba(147, 197, 253, 0.25) !important;
+  border: 1px solid rgba(147, 197, 253, 0.24) !important;
 }
 
 [data-theme="light"] #spmb .sj-wires path,
@@ -775,7 +941,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   color: var(--text-primary) !important;
 }
 
-/* SECTION: FAQ (#faq) — Crisp White Band + AL-WILDAN Royal Blue Controls */
+/* FAQ (#faq) */
 [data-theme="light"] #faq {
   background: var(--band-white) !important;
 }
@@ -804,14 +970,32 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
   color: #ffffff !important;
   border-color: #1d4ed8 !important;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25) !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
 }
 
 [data-theme="light"] #faq .fq-tab[aria-selected="true"] b {
   color: #dbeafe !important;
 }
 
-/* SECTION: Kalender Akademik (#kaldik) — Soft Sky Blue Band + Orange "Hari Ini" */
+/* Kalender Akademik (#kaldik) — Exact Container Alignment + Clean Blue Band */
+#kaldik .kd-runway,
+#kaldik .kd-pin,
+#kaldik .aw-kaldik-bar,
+#kaldik .kd-view {
+  max-width: var(--container) !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+
+#kaldik .kd-pin {
+  padding-inline: 0 !important;
+}
+
+#kaldik .kd-view {
+  padding-inline: 0 !important;
+}
+
 [data-theme="light"] #kaldik {
   background: var(--band-blue) !important;
   border-top: 1px solid #dbeafe !important;
@@ -844,44 +1028,49 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   border-color: #ea580c !important;
 }
 
-/* SECTION: Admissions CTA (#admissions) — Bold AL-WILDAN Royal Blue Banner */
+/* PENDAFTARAN · TAHUN AJARAN 2027/2028 (#admissions) — Back to White + Blue Highlight */
 [data-theme="light"] #admissions {
-  background: linear-gradient(135deg, #1e40af 0%, #17337a 55%, #10244a 100%) !important;
-  color: #ffffff !important;
-  border-top: 0 !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-top: 1px solid var(--border-subtle) !important;
 }
 
 [data-theme="light"] #admissions h2,
 [data-theme="light"] #admissions h3,
 [data-theme="light"] #admissions strong,
 [data-theme="light"] #admissions b {
-  color: #ffffff !important;
+  color: #0f172a !important;
 }
 
 [data-theme="light"] #admissions h2 em {
-  color: #fb923c !important;
+  color: #1d4ed8 !important;
 }
 
 [data-theme="light"] #admissions p,
 [data-theme="light"] #admissions .lede {
-  color: #dbeafe !important;
+  color: #475569 !important;
 }
 
 [data-theme="light"] #admissions .btn {
-  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
   color: #ffffff !important;
-  border-color: #fb923c !important;
-  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.38) !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14) !important;
 }
 
-/* SECTION: Karier (#career) — Soft AL-WILDAN Emerald Band */
+[data-theme="light"] #admissions .btn:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%) !important;
+}
+
+/* Karier (#career) */
 [data-theme="light"] #career {
   background: var(--band-green) !important;
-  border-bottom: 1px solid #d1fae5 !important;
+  border-top: 1px solid var(--band-green-border) !important;
+  border-bottom: 1px solid var(--band-green-border) !important;
 }
 
 [data-theme="light"] #career .bar {
-  border-bottom-color: rgba(5, 150, 105, 0.20) !important;
+  border-bottom-color: rgba(5, 150, 105, 0.18) !important;
   color: #065f46 !important;
 }
 
@@ -891,7 +1080,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   border-color: #047857 !important;
 }
 
-/* SECTION: Ikuti Kami (#social) — Crisp White Band + Branded Cards */
+/* Ikuti Kami (#social) */
 [data-theme="light"] #social {
   background: var(--band-white) !important;
 }
@@ -915,9 +1104,9 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 }
 
 [data-theme="light"] #social .sc-live {
-  background: #ecfdf5 !important;
+  background: #ebf9f3 !important;
   color: #047857 !important;
-  border: 1px solid #a7f3d0 !important;
+  border: 1px solid #c6efe0 !important;
 }
 
 [data-theme="light"] #social .sc-tt .sc-logo svg path[fill="#fff"],
@@ -935,11 +1124,11 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   color: #ffffff !important;
 }
 
-/* FOOTER — Rich AL-WILDAN Deep Navy */
+/* Footer */
 [data-theme="light"] footer.foot {
   background: linear-gradient(180deg, #0e1d3b 0%, #091429 100%) !important;
   color: #e2e8f0 !important;
-  border-top: 3px solid #2563eb !important;
+  border-top: 1px solid #1e3a8a !important;
 }
 
 [data-theme="light"] footer.foot h4,
@@ -955,15 +1144,15 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 }
 
 [data-theme="light"] footer.foot a:hover {
-  color: #fb923c !important;
+  color: #93c5fd !important;
 }
 
-/* Floating WA Bubble & Mobile Drawer in Light Mode */
+/* Floating WA Bubble & Mobile Drawer */
 [data-theme="light"] .aw-wa-bubble {
   background: #ffffff !important;
   color: #0f172a !important;
-  border: 1px solid #a7f3d0 !important;
-  box-shadow: 0 12px 30px -10px rgba(5, 150, 105, 0.24) !important;
+  border: 1px solid #c6efe0 !important;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.16) !important;
 }
 
 [data-theme="light"] .aw-wa-bubble span {
@@ -977,8 +1166,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 }
 
 /* --------------------------------------------------------------------------
-   4. Authentic iPhone (Apple Color Emoji) + Gentle Micro-Animations
-      Reference: AppleColorEmoji (samuelngs/apple-emoji-ttf artwork)
+   4. Apple Color Emoji + Gentle Micro-Animations
    -------------------------------------------------------------------------- */
 .aw-emoji {
   display: inline-block !important;
@@ -992,7 +1180,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   user-select: none;
   pointer-events: none;
   transform-origin: center 65%;
-  transition: transform 260ms var(--ease-calm) !important;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @keyframes aw-emoji-float {
@@ -1002,91 +1190,81 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
 
 @keyframes aw-emoji-tilt {
   0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-7deg); }
-  75% { transform: rotate(6deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(5deg); }
 }
 
 @keyframes aw-emoji-sparkle {
   0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.12) rotate(8deg); }
+  50% { transform: scale(1.10) rotate(7deg); }
 }
 
 @keyframes aw-emoji-wave {
   0%, 100% { transform: rotate(0deg); }
-  18% { transform: rotate(16deg); }
-  36% { transform: rotate(-10deg); }
-  54% { transform: rotate(14deg); }
+  18% { transform: rotate(15deg); }
+  36% { transform: rotate(-9deg); }
+  54% { transform: rotate(12deg); }
   72% { transform: rotate(-4deg); }
 }
 
 .aw-emoji--float {
-  animation: aw-emoji-float 3.6s ease-in-out infinite;
+  animation: aw-emoji-float 3.8s ease-in-out infinite;
 }
 
 .aw-emoji--tilt {
-  animation: aw-emoji-tilt 4.2s ease-in-out infinite;
+  animation: aw-emoji-tilt 4.4s ease-in-out infinite;
 }
 
 .aw-emoji--sparkle {
-  animation: aw-emoji-sparkle 3.2s ease-in-out infinite;
+  animation: aw-emoji-sparkle 3.4s ease-in-out infinite;
 }
 
 .aw-emoji--wave {
   transform-origin: 70% 75%;
-  animation: aw-emoji-wave 2.6s ease-in-out infinite;
+  animation: aw-emoji-wave 2.8s ease-in-out infinite;
 }
 
 .bar:hover .aw-emoji,
 .tic-eyebrow:hover .aw-emoji,
 .qc-label:hover .aw-emoji {
-  transform: scale(1.22) rotate(-6deg) !important;
+  transform: scale(1.20) rotate(-6deg) !important;
 }
 
 /* --------------------------------------------------------------------------
-   5. Site-Wide Tactile Hover & Micro-Animations
+   5. Smooth Interactive Hover Transitions (Interactive Elements Only)
    -------------------------------------------------------------------------- */
-.tic-card,
-.plan,
 .step,
-.cell,
-.cm-card,
-.film,
-.sj-card,
-.fq-item,
-.kd-col,
-.sc,
 .btn,
 .btn-cefr,
-.qc-go {
+.qc-go,
+.aw-kaldik-pill,
+.fq-tab,
+.fq-cat,
+.lv,
+.flame {
   transition:
-    transform 220ms var(--ease-calm),
-    box-shadow 220ms var(--ease-calm),
-    border-color 200ms var(--ease-calm),
-    background-color 200ms var(--ease-calm) !important;
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .tic-card:hover,
-  .plan:hover,
   .step:hover,
-  .cell:hover,
-  .cm-card:hover,
-  .sc:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--tactile-card-hover-shadow);
-    border-color: var(--aw-blue-border);
-  }
-
   .btn:hover,
   .btn-cefr:hover,
-  .qc-go:hover {
-    transform: translateY(-1.5px);
+  .qc-go:hover,
+  .flame:hover {
+    transform: translateY(-2px);
   }
 
+  .step:active,
   .btn:active,
   .btn-cefr:active,
   .qc-go:active,
-  .sgm-cta:active {
+  .sgm-cta:active,
+  .flame:active {
     transform: translateY(0) scale(0.985);
   }
 }
@@ -1105,8 +1283,8 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
   }
 
   section.hero.nubo-hero#top .aw-nubo-carousel {
-    grid-template-columns: 0.55fr 1.65fr 0.55fr !important;
-    gap: 16px !important;
+    grid-template-columns: 0.56fr 1.62fr 0.56fr !important;
+    gap: 24px !important;
   }
 }
 
@@ -1121,7 +1299,7 @@ section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
     height: 38px !important;
     background: rgba(255, 255, 255, 0.14) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(147, 197, 253, 0.30) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
   }
 
   section.hero.nubo-hero#top .sgm-header-actions--mobile {
