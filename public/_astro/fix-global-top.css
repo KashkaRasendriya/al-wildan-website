@@ -1,0 +1,765 @@
+/* ==========================================================================
+   AL-WILDAN ISLAMIC SCHOOL — Global Layout, Top Sections & Motion Polish
+   - Scope: Global container width, semantic color liveliness, micro-animations,
+     .qc (Cek cepat), #commitment (02), #journey (03)
+   - Untouched: Navbar (header.top.landing-header) & Hero (#top / [data-aw-nubo-frame])
+   - Typography: Strict SF Pro only
+   - Themes: Full dark & light mode parity (kashka-cv graphite system)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --container: 1380px;
+  --pad: 28px;
+  --aw-violet: #a78bfa;
+  --aw-violet-soft: rgba(167, 139, 250, 0.12);
+  --aw-blue-border: rgba(96, 165, 250, 0.34);
+  --aw-green-border: rgba(52, 211, 153, 0.34);
+  --aw-orange-border: rgba(251, 191, 36, 0.34);
+  --aw-violet-border: rgba(167, 139, 250, 0.34);
+  --tactile-card-hover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 8px 24px -10px rgba(0, 0, 0, 0.72),
+    0 18px 38px -18px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="light"] {
+  --container: 1380px;
+  --pad: 28px;
+  --aw-violet: #7c3aed;
+  --aw-violet-soft: rgba(124, 58, 237, 0.10);
+  --aw-blue-border: rgba(37, 99, 235, 0.30);
+  --aw-green-border: rgba(5, 150, 105, 0.30);
+  --aw-orange-border: rgba(217, 119, 6, 0.30);
+  --aw-violet-border: rgba(124, 58, 237, 0.30);
+  --tactile-card-hover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 8px 20px -8px rgba(15, 15, 22, 0.14),
+    0 16px 32px -14px rgba(15, 15, 22, 0.12);
+}
+
+/* ==========================================================================
+   1. Wider Global Layout (1380px Container — Excludes Navbar & Hero)
+   ========================================================================== */
+#commitment > *,
+#experience > *,
+#journey > *,
+#spmb > *,
+#kaldik > *,
+#faq > *,
+#admissions > *,
+#career > *,
+#social > *,
+.bar,
+.intro {
+  max-width: var(--container) !important;
+}
+
+footer.foot {
+  padding-inline: max(var(--pad), calc((100% - var(--container)) / 2)) !important;
+}
+
+/* ==========================================================================
+   2. Cek Cepat SPMB 2027/2028 (.qc)
+      - Kills Home.LnxbxLID.css .qc:before gradient line & .qc-go:after sheen
+      - Clean balanced spacing, tactile surface, rounded inputs & CTA
+   ========================================================================== */
+.qc::before,
+.qc::after,
+.qc-go::after {
+  display: none !important;
+  content: none !important;
+}
+
+.qc {
+  max-width: min(var(--container), calc(100% - (var(--pad) * 2))) !important;
+  margin: 0 auto 60px !important;
+  padding: 14px 16px !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1.35fr) minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  overflow: hidden !important;
+}
+
+.qc-label {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  padding: 6px 18px 6px 8px !important;
+  margin: 0 !important;
+  border-inline-end: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  letter-spacing: -0.01em !important;
+}
+
+.qc-label b {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  line-height: 1.25 !important;
+}
+
+.qc-label i {
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: var(--aw-green) !important;
+  flex-shrink: 0 !important;
+  vertical-align: middle !important;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45) !important;
+  animation: aw-pulse-dot 2.4s var(--ease-calm) infinite !important;
+}
+
+.qc-label span {
+  color: var(--text-muted) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  padding-inline-start: 16px !important;
+}
+
+.qc-field {
+  min-height: 58px !important;
+  padding: 9px 40px 9px 12px !important;
+  column-gap: 12px !important;
+  row-gap: 1px !important;
+  background: var(--tactile-input-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  transition:
+    border-color var(--t-calm),
+    background-color var(--t-calm),
+    box-shadow var(--t-calm) !important;
+}
+
+.qc-field:hover {
+  background: var(--bg-well) !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme="light"] .qc-field:hover {
+  background: #ffffff !important;
+}
+
+.qc-field:focus-within {
+  border-color: var(--aw-blue) !important;
+  box-shadow:
+    var(--tactile-well-shadow),
+    0 0 0 3px var(--aw-blue-soft) !important;
+}
+
+.qc-field:nth-of-type(2):focus-within {
+  border-color: var(--aw-orange) !important;
+  box-shadow:
+    var(--tactile-well-shadow),
+    0 0 0 3px var(--aw-orange-soft) !important;
+}
+
+.qc-field::after {
+  inset-inline-end: 16px !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-right: 1.8px solid var(--text-muted) !important;
+  border-bottom: 1.8px solid var(--text-muted) !important;
+  transform: translateY(-65%) rotate(45deg) !important;
+  transition: border-color var(--t-calm), transform var(--t-calm) !important;
+}
+
+.qc-field:hover::after {
+  border-color: var(--text-primary) !important;
+}
+
+.qc-ic {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 8px !important;
+  border-radius: 10px !important;
+  background: var(--aw-blue-soft) !important;
+  color: var(--aw-blue) !important;
+  border: 1px solid var(--aw-blue-border) !important;
+  box-shadow: none !important;
+  transition: transform 200ms var(--ease-calm) !important;
+}
+
+.qc-field:nth-of-type(2) .qc-ic {
+  background: var(--aw-orange-soft) !important;
+  color: var(--aw-orange) !important;
+  border-color: var(--aw-orange-border) !important;
+  box-shadow: none !important;
+}
+
+.qc-field:hover .qc-ic {
+  transform: scale(1.06) !important;
+}
+
+.qc-k {
+  font-family: var(--f-body) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--text-muted) !important;
+}
+
+.qc-v {
+  font-family: var(--f-body) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--text-primary) !important;
+  padding-top: 1px !important;
+}
+
+.qc-go {
+  min-height: 58px !important;
+  padding: 0 22px !important;
+  border-radius: 12px !important;
+  font-family: var(--f-body) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  gap: 8px !important;
+}
+
+.qc-go svg {
+  transition: transform 220ms var(--ease-calm) !important;
+}
+
+.qc-go:hover svg {
+  transform: translateX(4px) !important;
+}
+
+.qc.is-ready .qc-go {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 6px 18px -6px rgba(37, 99, 235, 0.65) !important;
+}
+
+.qc.is-ready .qc-go:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%) !important;
+}
+
+/* ==========================================================================
+   3. Section 02 / KOMITMEN KAMI (#commitment)
+      - Balanced 3-col grid with gap
+      - Semantic SVG icon badges (A: green, B: blue, C: orange)
+   ========================================================================== */
+#commitment .cards {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+#commitment .card {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 28px !important;
+  border-inline-end: 1px solid var(--border-subtle) !important;
+  transition:
+    transform 240ms var(--ease-calm),
+    border-color 220ms var(--ease-calm),
+    box-shadow 240ms var(--ease-calm) !important;
+}
+
+#commitment .card:hover {
+  border-color: var(--border-strong) !important;
+}
+
+#commitment .card:nth-child(1):hover {
+  border-color: var(--aw-green-border) !important;
+}
+
+#commitment .card:nth-child(2):hover {
+  border-color: var(--aw-blue-border) !important;
+}
+
+#commitment .card:nth-child(3):hover {
+  border-color: var(--aw-orange-border) !important;
+}
+
+.aw-cm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.aw-cm-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease-calm);
+}
+
+.aw-cm-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+#commitment .card:hover .aw-cm-icon {
+  transform: none;
+}
+
+.aw-cm-icon--green,
+#commitment .card:nth-child(1) .aw-cm-icon {
+  background: var(--aw-green-soft);
+  color: var(--aw-green);
+  border: 1px solid var(--aw-green-border);
+}
+
+.aw-cm-icon--blue,
+#commitment .card:nth-child(2) .aw-cm-icon {
+  background: var(--aw-blue-soft);
+  color: var(--aw-blue);
+  border: 1px solid var(--aw-blue-border);
+}
+
+.aw-cm-icon--orange,
+#commitment .card:nth-child(3) .aw-cm-icon {
+  background: var(--aw-orange-soft);
+  color: var(--aw-orange);
+  border: 1px solid var(--aw-orange-border);
+}
+
+#commitment .card-key {
+  margin-bottom: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  padding: 0 9px !important;
+  border-radius: 8px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+}
+
+#commitment .card:nth-child(1) .card-key { color: var(--aw-green) !important; }
+#commitment .card:nth-child(2) .card-key { color: var(--aw-blue) !important; }
+#commitment .card:nth-child(3) .card-key { color: var(--aw-orange) !important; }
+
+#commitment .card h3 {
+  margin: 0 !important;
+  font-size: 20px !important;
+  line-height: 1.25 !important;
+  color: var(--text-primary) !important;
+}
+
+#commitment .card p {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+}
+
+/* ==========================================================================
+   4. Section 03 / PERJALANAN AL-WILDAN (#journey)
+      - Rounded video cards, video elements, posters, overlays & pills
+   ========================================================================== */
+#journey .films {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+#journey .film {
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 18px !important;
+  padding: 14px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+  transition:
+    transform 240ms var(--ease-calm),
+    border-color 220ms var(--ease-calm),
+    box-shadow 240ms var(--ease-calm) !important;
+}
+
+#journey .film:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--aw-green-border) !important;
+  box-shadow: var(--tactile-card-hover-shadow) !important;
+}
+
+#journey .film .bar {
+  margin: 0 !important;
+  padding: 2px 4px 10px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 13px !important;
+  color: var(--text-primary) !important;
+}
+
+#journey .film .bar > span:last-child {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background: var(--aw-green-soft) !important;
+  color: var(--aw-green) !important;
+  border: 1px solid var(--aw-green-border) !important;
+}
+
+#journey .film-media {
+  position: relative !important;
+  aspect-ratio: 16 / 9 !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-well) !important;
+  isolation: isolate !important;
+  transform: translateZ(0);
+}
+
+#journey .film-media video,
+#journey .film-media img,
+#journey .film-media picture {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 14px !important;
+  display: block !important;
+  transition: transform 520ms var(--ease-calm) !important;
+}
+
+#journey .film:hover .film-media video,
+#journey .film:hover .film-media img {
+  transform: scale(1.03) !important;
+}
+
+#journey .film-ctl {
+  inset-inline-start: 10px !important;
+  bottom: 10px !important;
+  gap: 6px !important;
+  z-index: 2 !important;
+}
+
+#journey .film-ctl .play {
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  background: rgba(15, 23, 42, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #fafafa !important;
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  transition:
+    background-color var(--t-calm),
+    border-color var(--t-calm),
+    transform 150ms var(--ease-calm) !important;
+}
+
+#journey .film-ctl .play:hover {
+  background: rgba(37, 99, 235, 0.90) !important;
+  border-color: rgba(147, 197, 253, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+#journey .film-ctl .play[aria-pressed="true"] {
+  background: var(--aw-green-bg) !important;
+  border-color: rgba(110, 231, 183, 0.45) !important;
+}
+
+#journey video,
+.lightbox video {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+#journey .sd {
+  margin-top: 44px !important;
+}
+
+#journey .sd-full {
+  color: var(--aw-blue) !important;
+  font-weight: 500 !important;
+  transition: transform 180ms var(--ease-calm), opacity var(--t-calm) !important;
+}
+
+#journey .sd-full:hover {
+  transform: translateX(3px) !important;
+}
+
+/* ==========================================================================
+   5. Tasteful Semantic Color Liveliness Across Sections
+   ========================================================================== */
+section > .bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+section > .bar > span:first-child {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+section > .bar > span:first-child::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--aw-blue);
+  flex-shrink: 0;
+}
+
+#commitment > .bar > span:first-child::before,
+#journey > .bar > span:first-child::before,
+#career > .bar > span:first-child::before {
+  background: var(--aw-green);
+}
+
+#spmb > .bar > span:first-child::before,
+#kaldik > .bar > span:first-child::before,
+#admissions > .bar > span:first-child::before {
+  background: var(--aw-orange);
+}
+
+#social > .bar > span:first-child::before {
+  background: var(--aw-violet);
+}
+
+/* Section 01: TIC chips, Plans, Stairs, Pillars subtle semantic life */
+.tic-card:nth-child(1) .tic-chip {
+  background: var(--aw-blue-soft) !important;
+  color: var(--aw-blue) !important;
+  border-color: var(--aw-blue-border) !important;
+  box-shadow: none !important;
+}
+
+.tic-card:nth-child(2) .tic-chip {
+  background: var(--aw-green-soft) !important;
+  color: var(--aw-green) !important;
+  border-color: var(--aw-green-border) !important;
+  box-shadow: none !important;
+}
+
+.tic-card:nth-child(3) .tic-chip {
+  background: var(--aw-orange-soft) !important;
+  color: var(--aw-orange) !important;
+  border-color: var(--aw-orange-border) !important;
+  box-shadow: none !important;
+}
+
+.plan-MQ .plan-ic {
+  background: var(--aw-green-soft) !important;
+  border-color: var(--aw-green-border) !important;
+}
+.plan-AE .plan-ic {
+  background: var(--aw-blue-soft) !important;
+  border-color: var(--aw-blue-border) !important;
+}
+.plan-ME .plan-ic {
+  background: var(--aw-orange-soft) !important;
+  border-color: var(--aw-orange-border) !important;
+}
+.plan-DI .plan-ic {
+  background: var(--aw-violet-soft) !important;
+  border-color: var(--aw-violet-border) !important;
+  color: var(--aw-violet) !important;
+}
+
+.plan,
+#experience .cell,
+.stairs ol > li,
+#social .sc {
+  transition:
+    transform 240ms var(--ease-calm),
+    border-color 220ms var(--ease-calm),
+    box-shadow 240ms var(--ease-calm) !important;
+}
+
+.plan:hover,
+#experience .cell:hover,
+.stairs ol > li:hover,
+#social .sc:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--tactile-card-hover-shadow) !important;
+}
+
+.plan-MQ:hover { border-color: var(--aw-green-border) !important; }
+.plan-AE:hover { border-color: var(--aw-blue-border) !important; }
+.plan-ME:hover { border-color: var(--aw-orange-border) !important; }
+.plan-DI:hover { border-color: var(--aw-violet-border) !important; }
+
+.plan-ic {
+  transition: transform 220ms var(--ease-calm) !important;
+}
+.plan:hover .plan-ic {
+  transform: scale(1.08) !important;
+}
+
+.stairs ol > li { border-top: 1px solid var(--border-subtle) !important; }
+
+#experience .cell:hover {
+  border-color: var(--aw-blue-border) !important;
+}
+
+/* FAQ & Kaldik subtle semantic highlights */
+#faq .fq-meter b {
+  color: var(--aw-blue) !important;
+  -webkit-text-fill-color: var(--aw-blue) !important;
+}
+
+#faq details[open] {
+  border-color: var(--aw-blue-border) !important;
+}
+
+.aw-today-dot {
+  animation: aw-pulse-dot 2.4s var(--ease-calm) infinite !important;
+}
+
+/* ==========================================================================
+   6. Purposeful Animations & Scroll Reveal (Progressive Enhancement)
+      - Elements are ONLY hidden when html.aw-motion-ready is set by JS
+      - Anything already in/above viewport immediately receives .aw-in
+   ========================================================================== */
+@keyframes aw-pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.50);
+  }
+  55% {
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+  }
+}
+
+html.aw-motion-ready .aw-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 520ms var(--ease-calm) var(--aw-delay, 0ms),
+    transform 560ms var(--ease-calm) var(--aw-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.aw-motion-ready .aw-reveal.aw-in {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* Subtle button arrow micro-nudge */
+.frame .btn svg,
+.frame .btn-cefr .cefr-arrow {
+  transition: transform 200ms var(--ease-calm) !important;
+}
+
+.frame .btn:hover svg,
+.frame .btn-cefr:hover .cefr-arrow {
+  transform: translateX(3px) !important;
+}
+
+/* ==========================================================================
+   7. Responsive Overrides
+   ========================================================================== */
+@media (max-width: 1099px) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --pad: 18px;
+  }
+
+  .qc {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding: 14px !important;
+  }
+
+  .qc-label {
+    border-inline-end: 0 !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 2px 4px 12px !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .qc-label span {
+    padding-inline-start: 0 !important;
+  }
+
+  .qc-go {
+    min-height: 50px !important;
+    width: 100% !important;
+  }
+
+  #commitment .cards,
+  #journey .films {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --pad: 16px;
+  }
+
+  #commitment .card {
+    padding: 22px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qc-label i,
+  .aw-today-dot {
+    animation: none !important;
+  }
+
+  html.aw-motion-ready .aw-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #commitment .card:hover,
+  #journey .film:hover,
+  .plan:hover,
+  #experience .cell:hover,
+  .stairs ol > li:hover,
+  #social .sc:hover {
+    transform: none !important;
+  }
+}

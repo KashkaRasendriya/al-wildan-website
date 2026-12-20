@@ -1,0 +1,612 @@
+/* ==========================================================================
+   AL-WILDAN ISLAMIC SCHOOL — Unslop Polish Pass (v5)
+   Credit: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+   - Mode Polish: 10-point audit fixes + Hero unique entrance/slideshow motion
+   - Preserves floating pill Navbar (header.top.landing-header) untouched
+   - Strict SF Pro typography, 4px spacing scale, calm chrome, reversible motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Type Polish: Zero negative tracking on <16px text, sentence case labels,
+      and refined Hero H1 weight (600 instead of 700)
+   -------------------------------------------------------------------------- */
+.frame small,
+.frame .mono,
+.frame .bar,
+.frame .bar span,
+.frame .bar-aside,
+.frame .qc-k,
+.frame .qc-v,
+.frame .qc-label span,
+.frame .qc-go,
+.frame .btn,
+.frame .btn-cefr small,
+.frame .btn-cefr b,
+.frame .sd-chip,
+.frame .kd-pill,
+.frame .tic-eyebrow,
+.frame .fq-cat,
+.frame .fq-tab,
+.frame .plan-lv-k,
+.frame .lv,
+.frame .pill,
+.frame .aw-kaldik-pill {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.frame .btn-cefr small,
+.frame .btn-cefr b,
+.frame .sd-chip,
+.frame .kd-pill {
+  font-variant-caps: normal !important;
+}
+
+.aw-nubo-title {
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Unique Choreographed Entrance, Auto-Slideshow Progress & Micro-Motion
+      (Navbar header.top.landing-header is NOT touched here)
+   -------------------------------------------------------------------------- */
+@keyframes aw-hero-letter-in {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes aw-hero-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aw-hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aw-hero-slide-next {
+  0% {
+    opacity: 0.45;
+    transform: translateX(26px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes aw-hero-slide-prev {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-26px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes aw-hero-caption-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aw-hero-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.aw-nubo-title .aw-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  animation: aw-hero-letter-in 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--ci, 0) * 65ms + 320ms);
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .sgm-header--frame {
+  animation: aw-hero-fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-eyebrow {
+  animation: aw-hero-fade-up 950ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-card--center {
+  animation: aw-hero-card-enter 1250ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both;
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-card--side[data-aw-slot="left"] {
+  animation: aw-hero-card-enter 1200ms cubic-bezier(0.16, 1, 0.3, 1) 820ms both;
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-card--side[data-aw-slot="right"] {
+  animation: aw-hero-card-enter 1200ms cubic-bezier(0.16, 1, 0.3, 1) 920ms both;
+}
+
+[data-aw-nubo-frame][data-aw-hero-ready="true"] .aw-nubo-bottom {
+  animation: aw-hero-fade-up 1050ms cubic-bezier(0.16, 1, 0.3, 1) 1020ms both;
+}
+
+/* Smooth directional slide transitions */
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center img {
+  animation: aw-hero-slide-next 420ms var(--ease-calm) both;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center img {
+  animation: aw-hero-slide-prev 420ms var(--ease-calm) both;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir] [data-aw-nubo-title],
+[data-aw-nubo-frame][data-aw-slide-dir] [data-aw-nubo-desc] {
+  animation: aw-hero-caption-in 360ms var(--ease-calm) both;
+}
+
+/* Subtle interactive pointer tilt & micro-hover on Hero cards and controls */
+.aw-nubo-card {
+  transition: transform 320ms var(--ease-calm), box-shadow 260ms var(--ease-calm), border-color 220ms var(--ease-calm) !important;
+}
+
+.aw-nubo-card--center {
+  transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) rotateX(var(--hrx, 0deg)) rotateY(var(--hry, 0deg));
+}
+
+.aw-nubo-card--side[data-aw-slot="left"] {
+  transform: translate3d(calc(var(--hx, 0px) * -0.55), calc(var(--hy, 0px) * -0.55), 0) rotate(-3.5deg);
+}
+
+.aw-nubo-card--side[data-aw-slot="right"] {
+  transform: translate3d(calc(var(--hx, 0px) * 0.55), calc(var(--hy, 0px) * -0.55), 0) rotate(3.5deg);
+}
+
+.aw-nubo-card--side:hover {
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+.aw-nubo-icon-btn,
+.nubo-hero__turn,
+.nubo-hero__down,
+.sgm-round,
+.sgm-cta {
+  transition: transform 180ms var(--ease-calm), background-color 180ms var(--ease-calm), border-color 180ms var(--ease-calm), color 180ms var(--ease-calm) !important;
+}
+
+.aw-nubo-icon-btn:hover,
+.sgm-round:hover {
+  transform: translateY(-2px);
+}
+
+.nubo-hero__down:hover {
+  transform: translateY(2px);
+}
+
+.sgm-cta:hover .sgm-cta-icon {
+  transform: translate(1.5px, -1.5px);
+  transition: transform 180ms var(--ease-calm);
+}
+
+/* Auto-slideshow sleek progress hairline under counter */
+.aw-nubo-caption {
+  position: relative;
+}
+
+.aw-nubo-progress {
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin: 6px 0 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.aw-nubo-progress > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--text-primary);
+  transform-origin: left center;
+  animation: aw-hero-progress var(--aw-slide-ms, 4800ms) linear forwards;
+}
+
+[data-aw-nubo-frame][data-aw-paused="true"] .aw-nubo-progress > i {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   3. Kill Looping Pulse Dots on Non-Live UI (Unslop Motion)
+   -------------------------------------------------------------------------- */
+.qc-label b i,
+.aw-today-dot {
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Calm Chrome Accents (Tiga Kurikulum & Instagram Social Tile)
+   -------------------------------------------------------------------------- */
+/* Tiga Kurikulum: keep crisp semantic number pill (01/02/03), remove duplicate dot & top colored line */
+#experience .tic-card.c0,
+#experience .tic-card.c1,
+#experience .tic-card.c2 {
+  border-top-color: var(--border-subtle) !important;
+}
+
+#experience .tic-card h4::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Quiet graphite Instagram tile instead of bright multi-hue radial gradient */
+#social .sc-logo {
+  background: var(--tactile-btn-bg) !important;
+  background-image: var(--tactile-btn-bg) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+}
+
+/* Close buttons SVG alignment */
+.cert-x,
+.kd-x,
+.lightbox-x {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Floating WhatsApp Bubble — Anchor ABOVE button so it NEVER overlaps .qc CTA
+   -------------------------------------------------------------------------- */
+.aw-wa-float {
+  position: fixed !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 10px !important;
+}
+
+.aw-wa-bubble {
+  max-width: 248px !important;
+  margin-right: 0 !important;
+  transform-origin: bottom right !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Kaldik (#kaldik) — Improved 4px-Scale Spacing & Balanced Rhythm
+   -------------------------------------------------------------------------- */
+#kaldik {
+  padding: 88px var(--pad) 96px !important;
+}
+
+#kaldik .intro {
+  margin-bottom: 32px !important;
+}
+
+#kaldik .kd-pin {
+  padding-top: 12px !important;
+  padding-bottom: 16px !important;
+}
+
+#kaldik .aw-kaldik-bar {
+  margin-bottom: 16px !important;
+  padding: 12px 16px !important;
+  gap: 12px !important;
+  border-radius: 16px !important;
+}
+
+#kaldik .aw-kd-progress {
+  margin-bottom: 20px !important;
+}
+
+#kaldik .kd-view {
+  padding: 4px 4px 20px !important;
+}
+
+#kaldik .kd-rail {
+  gap: 20px !important;
+}
+
+#kaldik .kd-col {
+  padding: 20px !important;
+  border-radius: 16px !important;
+  gap: 16px !important;
+}
+
+#kaldik .kd-col-h {
+  padding-bottom: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+#kaldik .kd-card {
+  padding: 16px !important;
+  border-radius: 12px !important;
+}
+
+#kaldik .kd-down {
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+
+#kaldik .kd-down li {
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Career (#career) — Click-to-Open Camera Lens Aperture over Campus Photo
+   -------------------------------------------------------------------------- */
+#career .career-grid {
+  gap: 40px !important;
+  align-items: center !important;
+}
+
+#career .aperture {
+  --ap-p: 0;
+  --ap-raised: #16161a;
+  --ap-ink: #000000;
+  --ap-tone: dark;
+  --ap-text: #ffffff;
+  --ap-hint: rgba(255, 255, 255, 0.65);
+  --ap-glow: rgba(0, 0, 0, 0.6);
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 10 !important;
+  min-height: 340px !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-strong) !important;
+  background: #141418 !important;
+  cursor: pointer !important;
+  transition: border-color 220ms var(--ease-calm), box-shadow 260ms var(--ease-calm) !important;
+}
+
+:root[data-theme="dark"] #career .aperture {
+  --ap-raised: #ececef;
+  --ap-ink: #09090b;
+  --ap-tone: light;
+  --ap-text: #09090b;
+  --ap-hint: #09090b8c;
+  --ap-glow: #ffffffb3;
+}
+
+#career .aperture canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+  display: block !important;
+}
+
+#career .ap-cover {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  pointer-events: none !important;
+  color: var(--ap-text) !important;
+  opacity: max(0, calc(1 - var(--ap-p, 0) * 3)) !important;
+  transform: scale(calc(1 - var(--ap-p, 0) * 0.08)) !important;
+}
+
+#career .ap-cover img {
+  width: 40px !important;
+  height: 40px !important;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25)) !important;
+}
+
+#career .ap-cover-title {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(30px, 3.4vw, 40px) !important;
+  font-weight: 750 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--ap-text) !important;
+  text-shadow: 0 2px 18px var(--ap-glow) !important;
+}
+
+#career .ap-hint {
+  display: inline-block !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--ap-hint) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+#career .ap-content {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#career .ap-content picture {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: scale(calc(1.12 - var(--ap-p, 0) * 0.12)) !important;
+  transition: transform 120ms linear !important;
+}
+
+#career .ap-content img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  opacity: 1 !important;
+}
+
+#career .ap-info {
+  position: absolute !important;
+  inset: auto 0 0 0 !important;
+  padding: 28px !important;
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0) 0%, rgba(9, 9, 11, 0.52) 45%, rgba(9, 9, 11, 0.86) 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  z-index: 2 !important;
+  opacity: clamp(0, calc(var(--ap-p, 0) * 2 - 0.8), 1) !important;
+  transform: translateY(calc((1 - var(--ap-p, 0)) * 14px)) !important;
+}
+
+#career .ap-tag {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+#career .ap-title {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(26px, 3vw, 34px) !important;
+  font-weight: 750 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+}
+
+#career .ap-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 20px !important;
+  border-radius: 999px !important;
+  background: #f2762e !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin-top: 6px !important;
+  transition: background-color 180ms ease, color 180ms ease !important;
+}
+
+#career .aperture.is-open:hover .ap-cta {
+  background: #e0651e !important;
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Reversible Catchy Scroll-Reveal Directions (Up & Down Replay)
+   -------------------------------------------------------------------------- */
+html.aw-motion-ready .aw-reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.975);
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--aw-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.aw-motion-ready .aw-reveal[data-aw-dir="up"] {
+  transform: translateY(-22px) scale(0.98);
+}
+
+html.aw-motion-ready .aw-reveal.aw-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Catchy staggered HUD pop-in inside Sehari 3D stage */
+html.aw-motion-ready #journey .sd.aw-reveal .sd-clock,
+html.aw-motion-ready #journey .sd.aw-reveal .sd-pick,
+html.aw-motion-ready #journey .sd.aw-reveal .sd-card,
+html.aw-motion-ready #journey .sd.aw-reveal .sd-scrub {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.aw-motion-ready #journey .sd.aw-in .sd-clock {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 140ms;
+}
+
+html.aw-motion-ready #journey .sd.aw-in .sd-pick {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 240ms;
+}
+
+html.aw-motion-ready #journey .sd.aw-in .sd-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 340ms;
+}
+
+html.aw-motion-ready #journey .sd.aw-in .sd-scrub {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-nubo-title .aw-char,
+  .aw-nubo-card,
+  .aw-nubo-card img,
+  .aw-nubo-progress > i,
+  [data-aw-nubo-title],
+  [data-aw-nubo-desc] {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.aw-motion-ready .aw-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

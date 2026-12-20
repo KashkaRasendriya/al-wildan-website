@@ -1,0 +1,1056 @@
+/* ==========================================================================
+   FIX-SPMB.CSS — Section 04 / SPMB & Simulasi Biaya (#spmb)
+   Modular override loaded AFTER Home.LnxbxLID.css & redesign.css
+   Fixes:
+     1. Interactive Flow Diagram: Card 1 ("Pilih kampus") & all step cards
+        redesigned in crisp kashka-cv tactile style, wide-container friendly.
+     2. "Temukan kampus ananda": Restores 3D Three.js Globe (fixes 0x0 flex
+        collapse, fallback SVG override, canvas sizing, and pin button reset).
+     3. Right panel (.sj-place): Eliminates all overlap by fixing flex/height
+        squishing, unit list 2-col crowding, tag overflow, and .sj-near layout.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Container & App Rhythm
+   -------------------------------------------------------------------------- */
+#spmb .sj-app {
+  padding: 24px 0 0 !important;
+  gap: 24px !important;
+  min-width: 0 !important;
+}
+
+#spmb .sj-scroll {
+  margin-inline: 0 !important;
+  padding: 2px 0 12px !important;
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  scrollbar-width: thin !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. Interactive Flow Diagram (.sj-stream, .sj-cols, .sj-h, .sj-card, .sj-main)
+   -------------------------------------------------------------------------- */
+#spmb .sj-stream {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 1120px !important;
+  padding: 28px 24px !important;
+  border-radius: 20px !important;
+  background-color: var(--bg-well) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  overflow: visible !important;
+}
+
+[data-theme="light"] #spmb .sj-stream {
+  background-image: none !important;
+}
+
+/* Connector Wires */
+#spmb .sj-wires {
+  display: block !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  overflow: visible !important;
+}
+
+#spmb .sj-wires .w {
+  fill: none !important;
+  stroke: rgba(255, 255, 255, 0.13) !important;
+  stroke-width: 1.4 !important;
+  filter: none !important;
+}
+
+[data-theme="light"] #spmb .sj-wires .w {
+  stroke: rgba(15, 15, 22, 0.15) !important;
+}
+
+#spmb .sj-wires .w.on {
+  stroke: var(--aw-blue) !important;
+  stroke-width: 2 !important;
+  stroke-opacity: 0.85 !important;
+  filter: none !important;
+}
+
+#spmb .sj-wires .flow {
+  fill: none !important;
+  stroke: var(--aw-orange) !important;
+  stroke-width: 2 !important;
+  stroke-opacity: 0.65 !important;
+  filter: none !important;
+}
+
+#spmb .sj-wires .p {
+  fill: var(--bg-well) !important;
+  stroke: var(--border-strong) !important;
+  stroke-width: 1.5 !important;
+}
+
+#spmb .sj-wires .p.on {
+  fill: var(--bg-card) !important;
+  stroke: var(--aw-blue) !important;
+  stroke-width: 2 !important;
+}
+
+/* Columns Grid — spacious for 1380px container */
+#spmb .sj-cols {
+  display: grid !important;
+  grid-template-columns: minmax(228px, 1.38fr) repeat(4, minmax(150px, 1fr)) minmax(168px, 1.08fr) !important;
+  gap: 32px !important;
+  align-items: center !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+#spmb .sj-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+#spmb .sj-opts {
+  display: grid !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+}
+
+/* Step Headers (.sj-h) with Semantic Colored Step Badges */
+#spmb .sj-h {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 0 2px !important;
+  padding: 4px 8px 4px 4px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  cursor: pointer !important;
+  align-self: flex-start !important;
+  transition: color var(--t-calm), background-color var(--t-calm), border-color var(--t-calm) !important;
+}
+
+#spmb .sj-h:hover,
+#spmb .sj-h.on {
+  color: var(--text-primary) !important;
+  background: var(--bg-card) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+#spmb .sj-h b {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 24px !important;
+  height: 22px !important;
+  padding: 0 7px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
+  background: var(--aw-blue-soft) !important;
+  color: var(--aw-blue) !important;
+}
+
+#spmb .sj-col[data-col="1"] .sj-h b,
+#spmb .sj-col[data-col="4"] .sj-h b {
+  background: var(--aw-green-soft) !important;
+  color: var(--aw-green) !important;
+}
+
+#spmb .sj-col[data-col="2"] .sj-h b,
+#spmb .sj-col[data-col="5"] .sj-h b {
+  background: var(--aw-orange-soft) !important;
+  color: var(--aw-orange) !important;
+}
+
+#spmb .sj-h.on b {
+  box-shadow: inset 0 0 0 1px currentColor !important;
+}
+
+/* --------------------------------------------------------------------------
+   Card 1 — "Pilih kampus" (.sj-card.sj-main) — Complete Kashka-cv Redesign
+   -------------------------------------------------------------------------- */
+#spmb .sj-card.sj-main {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  padding: 18px 16px 16px !important;
+  border-radius: 16px !important;
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid rgba(96, 165, 250, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 1px rgba(96, 165, 250, 0.08),
+    0 12px 26px -16px rgba(0, 0, 0, 0.68) !important;
+  color: var(--text-primary) !important;
+  opacity: 1 !important;
+  cursor: default !important;
+  transform: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+[data-theme="light"] #spmb .sj-card.sj-main {
+  border-color: rgba(37, 99, 235, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(37, 99, 235, 0.06),
+    0 10px 24px -14px rgba(15, 15, 22, 0.14) !important;
+}
+
+#spmb .sj-card.sj-main:hover {
+  transform: none !important;
+  border-color: rgba(96, 165, 250, 0.48) !important;
+}
+
+#spmb .sj-card.sj-main img {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 5px !important;
+  margin: 0 0 8px !important;
+  border-radius: 10px !important;
+  background: var(--bg-raised) !important;
+  border: 1px solid var(--border-subtle) !important;
+  object-fit: contain !important;
+  box-sizing: border-box !important;
+}
+
+#spmb .sj-card.sj-main > b {
+  font-family: var(--f-display) !important;
+  font-size: 16.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  color: var(--text-primary) !important;
+}
+
+#spmb .sj-card.sj-main > span {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: var(--text-secondary) !important;
+}
+
+#spmb .sj-card.sj-main > small {
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: var(--text-muted) !important;
+  margin: 1px 0 10px !important;
+  letter-spacing: 0 !important;
+}
+
+/* "Ganti kampus" Tactile Select Button (.sj-pick) — Kill conic-gradient ring */
+#spmb .sj-card.sj-main .sj-pick {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 4px 0 0 !important;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  background: var(--tactile-btn-primary-bg) !important;
+  border: 1px solid var(--tactile-btn-primary-border) !important;
+  color: var(--tactile-btn-primary-ink) !important;
+  box-shadow: var(--tactile-btn-primary-shadow) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  transform: none !important;
+  transition: background var(--t-calm), box-shadow var(--t-calm), transform 120ms var(--ease-calm) !important;
+}
+
+#spmb .sj-card.sj-main .sj-pick::before,
+#spmb .sj-card.sj-main .sj-pick::after {
+  display: none !important;
+  content: none !important;
+}
+
+#spmb .sj-card.sj-main .sj-pick:hover,
+#spmb .sj-card.sj-main .sj-pick:focus-within {
+  background: var(--tactile-btn-primary-hover) !important;
+  box-shadow: var(--tactile-btn-primary-shadow), 0 6px 14px -8px rgba(0, 0, 0, 0.45) !important;
+  transform: translateY(-1px) !important;
+  outline: none !important;
+}
+
+#spmb .sj-card.sj-main .sj-pick .sj-pick-ic {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 16px !important;
+  height: 16px !important;
+  background: transparent !important;
+  color: var(--tactile-btn-primary-ink) !important;
+  border-radius: 0 !important;
+  flex: none !important;
+}
+
+#spmb .sj-card.sj-main .sj-pick span {
+  color: var(--tactile-btn-primary-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+
+#spmb .sj-card.sj-main .sj-pick span::after {
+  content: " ▾" !important;
+  color: var(--tactile-btn-primary-ink) !important;
+  opacity: 0.72 !important;
+}
+
+#spmb .sj-card.sj-main .sj-select {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  cursor: pointer !important;
+  z-index: 2 !important;
+}
+
+/* "Lihat di peta →" Secondary Button */
+#spmb .sj-card.sj-main .sj-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 8px 0 0 !important;
+  padding: 8px 10px !important;
+  border-radius: 10px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--aw-blue) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  cursor: pointer !important;
+  transition: background-color var(--t-calm), border-color var(--t-calm), color var(--t-calm) !important;
+}
+
+#spmb .sj-card.sj-main .sj-link:hover {
+  background: var(--bg-raised) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   All Other Flow Cards (.sj-card in cols 02–06)
+   -------------------------------------------------------------------------- */
+#spmb .sj-card:not(.sj-main) {
+  display: grid !important;
+  gap: 3px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 11px 13px !important;
+  border-radius: 12px !important;
+  background: var(--tactile-btn-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+  color: var(--text-primary) !important;
+  text-align: start !important;
+  opacity: 0.9 !important;
+  transition: background var(--t-calm), border-color var(--t-calm), box-shadow var(--t-calm), transform 120ms var(--ease-calm), opacity var(--t-calm) !important;
+}
+
+#spmb .sj-card:not(.sj-main) b {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.25 !important;
+  color: var(--text-primary) !important;
+}
+
+#spmb .sj-card:not(.sj-main) span {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+  color: var(--text-secondary) !important;
+}
+
+#spmb .sj-card:not(.sj-main) small {
+  font-family: var(--f-body) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.3 !important;
+  color: var(--text-muted) !important;
+  margin-top: 2px !important;
+}
+
+#spmb .sj-card:not(.sj-main) i {
+  font-family: var(--f-body) !important;
+  font-style: normal !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--aw-orange) !important;
+}
+
+#spmb .sj-card:not(.sj-main):not(.sj-ghost):hover {
+  opacity: 1 !important;
+  background: var(--tactile-btn-hover) !important;
+  border-color: var(--border-strong) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Active Flow Card */
+#spmb .sj-card:not(.sj-main).on,
+#spmb .sj-card:not(.sj-main)[aria-pressed="true"] {
+  opacity: 1 !important;
+  background: var(--tactile-btn-primary-bg) !important;
+  border-color: var(--tactile-btn-primary-border) !important;
+  color: var(--tactile-btn-primary-ink) !important;
+  box-shadow: var(--tactile-btn-primary-shadow), 0 8px 20px -12px rgba(0, 0, 0, 0.45) !important;
+}
+
+#spmb .sj-card:not(.sj-main).on b,
+#spmb .sj-card:not(.sj-main)[aria-pressed="true"] b {
+  color: var(--tactile-btn-primary-ink) !important;
+}
+
+#spmb .sj-card:not(.sj-main).on span,
+#spmb .sj-card:not(.sj-main).on small,
+#spmb .sj-card:not(.sj-main)[aria-pressed="true"] span,
+#spmb .sj-card:not(.sj-main)[aria-pressed="true"] small {
+  color: var(--tactile-btn-primary-ink) !important;
+  opacity: 0.78 !important;
+}
+
+#spmb .sj-card.sj-ghost {
+  opacity: 0.72 !important;
+  background: var(--bg-surface) !important;
+  border: 1px dashed var(--border-strong) !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+  cursor: default !important;
+}
+
+#spmb .sj-card.sj-ghost span {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. "Temukan kampus ananda" — 3D Globe Restoration (.sj-map, .sj-radar, .sj-globe)
+   -------------------------------------------------------------------------- */
+#spmb .sj-map {
+  margin-top: 8px !important;
+  padding: 24px !important;
+  background: var(--tactile-card-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  overflow: visible !important;
+}
+
+#spmb .sj-map-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 20px !important;
+  padding-bottom: 18px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  margin-bottom: 22px !important;
+}
+
+#spmb .sj-map-body {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) !important;
+  align-items: start !important;
+  gap: 24px !important;
+  margin-top: 0 !important;
+}
+
+/* CRITICAL GLOBE FIX:
+   Undo redesign.css's display:flex + padding:20px + svg/canvas width/height overrides */
+#spmb .sj-radar {
+  display: block !important;
+  position: sticky !important;
+  top: calc(var(--top, 72px) + 20px) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 520px !important;
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--tactile-well-shadow) !important;
+  overflow: hidden !important;
+  filter: none !important;
+}
+
+/* Hide 2D fallback SVG once 3D globe mounts (redesign.css forced display:block !important) */
+#spmb .sj-radar.has-globe > svg {
+  display: none !important;
+}
+
+#spmb .sj-radar:not(.has-globe) > svg {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 540px !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* Explicit full-box dimensions for Three.js WebGL Globe container & layers */
+#spmb .sj-radar .sj-globe {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: 520px !important;
+  aspect-ratio: 600 / 540 !important;
+  height: auto !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+#spmb .sj-radar .sj-globe > canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block !important;
+}
+
+#spmb .sj-radar .sj-globe > svg.g-ov {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+/* Protect Globe pins & controls from redesign.css's blanket #spmb button[aria-pressed="true"] */
+#spmb .sj-globe .gp[aria-pressed="true"] {
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--rc) 55%, #fff), var(--rc) 70%) !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 2.4px #fff, 0 0 0 3px var(--rc), 0 0 26px 6px color-mix(in srgb, var(--rc) 85%, transparent) !important;
+}
+
+#spmb .sj-globe .gp[aria-pressed="true"] * {
+  color: #ffffff !important;
+}
+
+#spmb .sj-globe .g-ctl button[aria-pressed="true"] {
+  background: var(--aw-blue-bg) !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+#spmb .sj-globe .g-ctl button[aria-pressed="true"] * {
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Right Panel (.sj-place) — Zero Overlap, Balanced Tactile Layout
+   -------------------------------------------------------------------------- */
+#spmb .sj-place {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 22px !important;
+  box-sizing: border-box !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  overflow: visible !important;
+}
+
+#spmb .sj-place-in {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+
+#spmb .sj-ph {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+
+#spmb .sj-ph .sj-k {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+}
+
+#spmb .sj-ph h4 {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+  overflow-wrap: anywhere !important;
+}
+
+#spmb .sj-ph .sj-meta {
+  margin: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+#spmb .sj-ph .sj-addr {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: var(--text-secondary) !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* Google Map Embed — non-shrinking fixed box */
+#spmb .sj-gmap {
+  position: relative !important;
+  flex: none !important;
+  width: 100% !important;
+  height: 192px !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-well) !important;
+}
+
+#spmb .sj-gmap iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
+/* Body below map (.sj-pb) */
+#spmb .sj-pb {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+#spmb .sj-pb .sj-k2 {
+  margin: 4px 0 0 !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  flex-wrap: wrap !important;
+}
+
+#spmb .sj-route {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+#spmb .sj-rt {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 8px 13px !important;
+  border-radius: 10px !important;
+  background: var(--tactile-btn-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+  color: var(--text-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  transition: background var(--t-calm), border-color var(--t-calm) !important;
+}
+
+#spmb .sj-rt:hover {
+  background: var(--tactile-btn-hover) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+}
+
+/* CRITICAL OVERLAP FIX:
+   Single-column unit rows so tags & fees NEVER collide or overflow */
+#spmb .sj-unitlist {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+#spmb .sj-unitlist > .sj-unit {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 8px 14px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 11px 13px !important;
+  border-radius: 12px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  text-align: start !important;
+  transform: none !important;
+  transition: border-color var(--t-calm), background-color var(--t-calm), box-shadow var(--t-calm) !important;
+}
+
+#spmb .sj-unitlist > .sj-unit:hover {
+  background: var(--bg-card) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Protect active .sj-unit from redesign.css's blanket #spmb button[aria-pressed="true"] */
+#spmb .sj-unitlist > .sj-unit.fit,
+#spmb .sj-unitlist > .sj-unit[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--aw-blue) 10%, var(--bg-card)) !important;
+  border-color: color-mix(in srgb, var(--aw-blue) 52%, transparent) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--aw-blue) 22%, transparent) !important;
+}
+
+#spmb .sj-unitlist > .sj-unit[aria-pressed="true"] * {
+  color: inherit !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .sj-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .tg {
+  padding: 4px 9px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  box-shadow: none !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .tg.lv {
+  background: var(--text-primary) !important;
+  color: var(--bg-void) !important;
+  border-color: transparent !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .tg:not(.lv) {
+  color: var(--c) !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .sj-fees {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: flex-end !important;
+  gap: 14px !important;
+  flex-shrink: 0 !important;
+  text-align: end !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .sj-fees span {
+  display: grid !important;
+  gap: 2px !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .sj-fees b {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: var(--text-primary) !important;
+  white-space: nowrap !important;
+}
+
+#spmb .sj-unitlist > .sj-unit.fit .sj-fees b {
+  color: var(--aw-blue) !important;
+}
+
+#spmb .sj-unitlist > .sj-unit .sj-fees small {
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: var(--text-muted) !important;
+  white-space: nowrap !important;
+}
+
+/* Majors Chips inside Right Panel */
+#spmb .sj-place .sj-chips.sj-mj {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+  margin: 0 !important;
+}
+
+#spmb .sj-place .sj-chips.sj-mj .tg.mj {
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+}
+
+#spmb .sj-place .sj-promo,
+#spmb .sj-place .sj-note {
+  margin: 0 !important;
+}
+
+/* Action Buttons inside Right Panel */
+#spmb .sj-acts {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 6px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+#spmb .sj-acts .btn {
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  font-size: 13.5px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Nearest Campuses Strip (.sj-near & .sj-near-list)
+   -------------------------------------------------------------------------- */
+#spmb .sj-near {
+  display: block !important;
+  margin-top: 22px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+#spmb .sj-near .sj-k {
+  margin: 0 0 10px !important;
+  font-size: 12px !important;
+}
+
+#spmb .sj-near-list {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+#spmb .sj-near-item {
+  display: grid !important;
+  gap: 2px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  background: var(--tactile-btn-bg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--tactile-btn-shadow) !important;
+  color: var(--text-primary) !important;
+  text-align: start !important;
+  min-width: 0 !important;
+  transition: background var(--t-calm), border-color var(--t-calm) !important;
+}
+
+#spmb .sj-near-item b {
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+  color: var(--text-primary) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#spmb .sj-near-item span {
+  font-size: 11.5px !important;
+  color: var(--text-secondary) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#spmb .sj-near-item small {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-muted) !important;
+  margin-top: 2px !important;
+}
+
+#spmb .sj-near-item.fit small {
+  color: var(--aw-blue) !important;
+}
+
+#spmb .sj-near-item:hover {
+  background: var(--tactile-btn-hover) !important;
+  border-color: var(--border-strong) !important;
+}
+
+#spmb .sj-near-item.on {
+  border-color: var(--aw-orange) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--aw-orange) 40%, transparent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Breakpoints (1280px, 1024px, 900px, 640px, 390px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  #spmb .sj-map-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 18px !important;
+  }
+
+  #spmb .sj-near-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 960px) {
+  #spmb .sj-map-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  #spmb .sj-radar {
+    position: relative !important;
+    top: auto !important;
+    min-height: 440px !important;
+  }
+
+  #spmb .sj-radar .sj-globe {
+    min-height: 440px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  #spmb .sj-scroll {
+    overflow-x: visible !important;
+    padding-bottom: 0 !important;
+  }
+
+  #spmb .sj-stream {
+    min-width: 0 !important;
+    padding: 16px 14px !important;
+    overflow: hidden !important;
+    background-image: none !important;
+    contain: layout style !important;
+  }
+
+  /* Kill heavy SMIL SVG sparks, continuous dash repaints & backdrop blur on mobile */
+  #spmb .sj-wires .spark {
+    display: none !important;
+  }
+
+  #spmb .sj-wires .flow {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+
+  #spmb .sj-stream,
+  #spmb .sj-detail,
+  #spmb .sj-sim,
+  #spmb .sj-card,
+  #spmb .sj-radar,
+  #spmb .sj-place,
+  #spmb .sj-near {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  #spmb .sj-cols {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 20px !important;
+  }
+
+  #spmb .sj-opts {
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(136px, max-content) !important;
+    gap: 8px !important;
+    padding: 2px 2px 6px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  #spmb .sj-opts::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  #spmb .sj-col[data-col="0"] .sj-opts,
+  #spmb .sj-col.sj-next .sj-opts {
+    grid-auto-flow: row !important;
+    grid-auto-columns: auto !important;
+    overflow-x: visible !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #spmb .sj-map {
+    padding: 16px !important;
+    border-radius: 16px !important;
+  }
+
+  #spmb .sj-place {
+    padding: 16px !important;
+  }
+
+  #spmb .sj-radar {
+    min-height: 330px !important;
+  }
+
+  #spmb .sj-radar .sj-globe {
+    min-height: 330px !important;
+    aspect-ratio: 1 / 1.04 !important;
+  }
+
+  #spmb .sj-unitlist > .sj-unit {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  #spmb .sj-unitlist > .sj-unit .sj-fees {
+    justify-content: flex-start !important;
+    text-align: start !important;
+  }
+
+  #spmb .sj-near-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}

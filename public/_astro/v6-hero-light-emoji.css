@@ -1,0 +1,2049 @@
+/* ==========================================================================
+   AL-WILDAN Islamic School v8 Design System
+   50% basic white + 50% AL-WILDAN brand colors (Royal Blue, Green, Orange)
+   avoid-ai-design-ignore: SD8
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. AL-WILDAN 50/50 Light Mode Design Tokens
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  --palette-base: #ffffff;
+  --palette-50: #f7f8fa;
+  --palette-100: #eef2f7;
+  --palette-200: #e2e8f0;
+  --palette-300: #cbd5e1;
+  --palette-400: #64748b;
+  --palette-500: #475569;
+  --palette-600: #334155;
+  --palette-700: #1e293b;
+  --palette-800: #0f172a;
+  --palette-900: #0b1220;
+  --palette-950: #070b14;
+
+  --bg-void: #f7f8fa;
+  --bg-surface: #eef4ff;
+  --bg-card: #ffffff;
+  --bg-raised: #e8eef7;
+  --bg-well: #eef2f7;
+
+  /* Brand section surface tints */
+  --band-white: #ffffff;
+  --band-blue: #eef4ff;
+  --band-blue-border: #dbeafe;
+  --band-green: #ebf9f3;
+  --band-green-border: #c6efe0;
+  --band-orange: #fff7ed;
+  --band-orange-border: #fed7aa;
+
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --tactile-card-bg: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
+  --tactile-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 10px 24px -14px rgba(15, 23, 42, 0.10);
+  --tactile-card-hover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 10px 24px -10px rgba(15, 23, 42, 0.12),
+    0 18px 34px -16px rgba(15, 23, 42, 0.10);
+  --tactile-well-shadow:
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  --tactile-btn-bg: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  --tactile-btn-hover: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  --tactile-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 3px rgba(15, 23, 42, 0.08);
+  --tactile-btn-primary-bg: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  --tactile-btn-primary-hover: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%);
+  --tactile-btn-primary-ink: #ffffff;
+  --tactile-btn-primary-border: rgba(29, 78, 216, 0.45);
+  --tactile-btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 12px rgba(15, 23, 42, 0.16);
+  --tactile-seg-active-bg: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  --tactile-seg-active-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 8px rgba(15, 23, 42, 0.14);
+  --tactile-input-bg: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52627a;
+
+  /* Brand semantic accents (WCAG AA+) */
+  --aw-blue: #1d4ed8;
+  --aw-blue-bg: #2563eb;
+  --aw-blue-soft: rgba(37, 99, 235, 0.10);
+  --aw-blue-border: rgba(37, 99, 235, 0.28);
+
+  --aw-green: #047857;
+  --aw-green-bg: #059669;
+  --aw-green-soft: rgba(5, 150, 105, 0.11);
+  --aw-green-border: rgba(5, 150, 105, 0.28);
+
+  --aw-orange: #c2410c;
+  --aw-orange-bg: #ea580c;
+  --aw-orange-soft: rgba(234, 88, 12, 0.11);
+  --aw-orange-border: rgba(234, 88, 12, 0.30);
+
+  --aw-violet: #6d28d9;
+  --aw-violet-soft: rgba(109, 40, 217, 0.10);
+  --aw-violet-border: rgba(109, 40, 217, 0.26);
+
+  --cta-primary-bg: #2563eb;
+  --cta-primary-ink: #ffffff;
+  --paper: var(--bg-void);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --faint: var(--text-muted);
+  --line: var(--border-subtle);
+  --well: var(--bg-card);
+  --accent: var(--aw-blue);
+  --orange: var(--aw-orange);
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   2. Full-Viewport Hero (#top)
+      - Outer canvas: #FFFFFF in Light Mode (#121214 in Dark Mode)
+      - Notched card (.nubo-hero__stage): solid #1D1D1F with ONE soft glow
+        strictly beneath the center slideshow image (matching NuboBot ref)
+      - Balanced spacing between left, center, and right slideshow images
+      - Directional scale+slide morph animation (4s auto-advance)
+   -------------------------------------------------------------------------- */
+section.hero.nubo-hero#top {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  margin: 0 0 36px !important;
+  padding: clamp(10px, 1.3vw, 18px) clamp(12px, 1.6vw, 24px) !important;
+  background: var(--bg-void) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: clip !important;
+}
+
+[data-theme="light"] section.hero.nubo-hero#top {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  --hero-stroke-1: #1d4ed8;
+  --hero-stroke-2: #059669;
+  --hero-stroke-3: #f59e0b;
+  --hero-stroke-4: #2563eb;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top {
+  background: #121214 !important;
+  color: #ededef !important;
+  --hero-stroke-1: #60a5fa;
+  --hero-stroke-2: #34d399;
+  --hero-stroke-3: #fbbf24;
+  --hero-stroke-4: #3b82f6;
+}
+
+section.hero.nubo-hero#top .nubo-hero__frame {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: calc(100svh - clamp(20px, 2.6vw, 36px)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+section.hero.nubo-hero#top .nubo-hero__stroke {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+  overflow: visible !important;
+}
+
+/* Notched Hero Stage: transparent (stroke-only frame in logo gradient), synced to Light & Dark mode */
+section.hero.nubo-hero#top .nubo-hero__stage {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: calc(100svh - clamp(20px, 2.6vw, 36px)) !important;
+  background-color: transparent !important;
+  padding-bottom: clamp(54px, 5.5vh, 72px) !important;
+}
+
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__stage {
+  color: #0f172a !important;
+  color-scheme: light !important;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(
+      ellipse 34% 20% at 50% 78%,
+      color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 20%, transparent) 0%,
+      color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 6%, transparent) 48%,
+      transparent 76%
+    ) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__stage {
+  color: #f8fafc !important;
+  color-scheme: dark !important;
+  background-color: transparent !important;
+  background-image:
+    radial-gradient(
+      ellipse 34% 20% at 50% 78%,
+      color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 28%, transparent) 0%,
+      color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 9%, transparent) 48%,
+      transparent 76%
+    ) !important;
+}
+
+/* Top-center notch logo */
+section.hero.nubo-hero#top .sgm-logo {
+  top: clamp(3px, 0.5vh, 7px) !important;
+  font-size: clamp(15px, 1.15vw, 17px) !important;
+  font-weight: 700 !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  transition: transform 280ms var(--ease-calm), color 240ms var(--ease-calm) !important;
+}
+
+[data-theme="light"] section.hero.nubo-hero#top .sgm-logo {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] section.hero.nubo-hero#top .sgm-logo:hover {
+  color: #1d4ed8 !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .sgm-logo {
+  color: #ffffff !important;
+}
+
+section.hero.nubo-hero#top .sgm-logo:hover {
+  transform: translateX(-50%) scale(1.03) !important;
+}
+
+section.hero.nubo-hero#top .sgm-logo img {
+  width: 30px !important;
+  height: 30px !important;
+}
+
+/* Symmetrically Balanced Hero Navbar (3 Left, Center Logo, 3 Right) */
+section.hero.nubo-hero#top .sgm-header--frame {
+  padding: clamp(16px, 2vh, 24px) clamp(20px, 2.6vw, 40px) 0 !important;
+}
+
+section.hero.nubo-hero#top .sgm-header-bar {
+  min-height: 48px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 1fr clamp(180px, 18vw, 280px) 1fr !important;
+  align-items: center !important;
+  pointer-events: auto !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-side {
+  display: flex !important;
+  align-items: center !important;
+  gap: clamp(6px, 0.8vw, 12px) !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-side--start {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  justify-content: flex-start !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-side--end {
+  grid-column: 3 !important;
+  justify-self: end !important;
+  justify-content: flex-end !important;
+  margin-left: 0 !important;
+}
+
+section.hero.nubo-hero#top .sgm-header-actions--mobile {
+  display: none !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-trigger {
+  height: 38px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  border: 1px solid transparent !important;
+  transition:
+    color 240ms var(--ease-calm),
+    background-color 240ms var(--ease-calm),
+    border-color 240ms var(--ease-calm),
+    transform 280ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-trigger:hover {
+  color: #1d4ed8 !important;
+  background: rgba(37, 99, 235, 0.08) !important;
+  border-color: rgba(37, 99, 235, 0.18) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+section.hero.nubo-hero#top .sgm-nav-trigger[data-current="true"] {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .sgm-nav-trigger {
+  color: rgba(241, 245, 249, 0.86) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .sgm-nav-trigger:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .sgm-nav-trigger[data-current="true"] {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+section.hero.nubo-hero#top .sgm-cta {
+  height: 38px !important;
+  padding: 3px 3px 3px 16px !important;
+  font-size: 14px !important;
+  background: #0f172a !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16) !important;
+  transition: transform 280ms var(--ease-calm), box-shadow 280ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .sgm-cta:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .sgm-cta {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .sgm-cta:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.40) !important;
+}
+
+section.hero.nubo-hero#top .sgm-cta-icon {
+  width: 32px !important;
+  height: 32px !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  transition: transform 280ms var(--ease-calm), background-color 240ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .sgm-cta:hover .sgm-cta-icon {
+  background: #1d4ed8 !important;
+}
+
+/* Enlarged Hero Body, Typography & Balanced Slideshow Spacing */
+section.hero.nubo-hero#top .aw-nubo-body {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: clamp(18px, 2.6vh, 36px) clamp(32px, 4.5vw, 72px) clamp(16px, 2vh, 28px) !important;
+  gap: clamp(12px, 1.8vh, 22px) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-head {
+  gap: clamp(8px, 1vh, 14px) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 16px !important;
+  border-radius: 999px !important;
+  background: rgba(37, 99, 235, 0.07) !important;
+  border: 1px solid rgba(37, 99, 235, 0.20) !important;
+  font-size: clamp(13.5px, 1.08vw, 16px) !important;
+  color: #1e3a8a !important;
+  font-weight: 500 !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-eyebrow {
+  background: rgba(59, 130, 246, 0.14) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+  color: #dbeafe !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-title {
+  font-size: clamp(62px, 11.4vw, 172px) !important;
+  line-height: 0.88 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.045em !important;
+  color: #0f172a !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-title {
+  color: #ffffff !important;
+}
+
+/* Wider, more balanced breathing room between left, center, and right images */
+section.hero.nubo-hero#top .aw-nubo-carousel {
+  width: min(1340px, 96%) !important;
+  grid-template-columns: 0.62fr 1.56fr 0.62fr !important;
+  gap: clamp(28px, 3.6vw, 56px) !important;
+  margin: clamp(-52px, -3.8vw, -20px) auto 0 !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card {
+  position: relative !important;
+  border-radius: clamp(18px, 1.8vw, 26px) !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 22px 44px -20px rgba(15, 23, 42, 0.22) !important;
+  will-change: transform, opacity;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-card {
+  background: #19191c !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 26px 52px -22px rgba(0, 0, 0, 0.72) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--center {
+  aspect-ratio: 16 / 9.8 !important;
+  min-height: clamp(230px, 39vh, 445px) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow:
+    0 28px 54px -20px rgba(15, 23, 42, 0.26),
+    0 12px 24px -14px rgba(15, 23, 42, 0.18) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-card--center {
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow:
+    0 34px 64px -20px rgba(0, 0, 0, 0.78),
+    0 14px 28px -14px rgba(0, 0, 0, 0.65) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--side {
+  aspect-ratio: 4 / 3 !important;
+  min-height: clamp(145px, 23vh, 255px) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 520ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--center:hover img {
+  transform: scale(1.03) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-card--side:hover {
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  filter: brightness(1.06);
+}
+
+/* Solid dark tag pill (no reflex backdrop-blur) */
+section.hero.nubo-hero#top .aw-nubo-card-tag {
+  font-size: clamp(11.5px, 0.9vw, 13.5px) !important;
+  padding: 6px 14px !important;
+  background: rgba(20, 20, 22, 0.88) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Directional Morph Slideshow Animation:
+   Next: Right grows into Center, Center shrinks into Left, new Right fades in
+   Prev: Left grows into Center, Center shrinks into Right, new Left fades in */
+@keyframes aw-morph-center-from-right {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(44%, 4%, 0) scale(0.68) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes aw-morph-left-from-center {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(68%, -4%, 0) scale(1.28) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * -0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(-3.5deg);
+  }
+}
+
+@keyframes aw-morph-right-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(28%, 8%, 0) scale(0.84) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * 0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(3.5deg);
+  }
+}
+
+@keyframes aw-morph-center-from-left {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(-44%, 4%, 0) scale(0.68) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes aw-morph-right-from-center {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(-68%, -4%, 0) scale(1.28) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * 0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(3.5deg);
+  }
+}
+
+@keyframes aw-morph-left-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28%, 8%, 0) scale(0.84) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(var(--hx, 0px) * -0.55), calc(var(--hy, 0px) * -0.55), 0) scale(1) rotate(-3.5deg);
+  }
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center img,
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center img {
+  animation: none !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center {
+  animation: aw-morph-center-from-right 1080ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--side[data-aw-slot="left"] {
+  animation: aw-morph-left-from-center 1080ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--side[data-aw-slot="right"] {
+  animation: aw-morph-right-enter 1020ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center {
+  animation: aw-morph-center-from-left 1080ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--side[data-aw-slot="right"] {
+  animation: aw-morph-right-from-center 1080ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+[data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--side[data-aw-slot="left"] {
+  animation: aw-morph-left-enter 1020ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+@keyframes aw-morph-mobile-next {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(18px, 0, 0) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes aw-morph-mobile-prev {
+  0% {
+    opacity: 0.55;
+    transform: translate3d(-18px, 0, 0) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Hero Bottom Copy & Caption */
+section.hero.nubo-hero#top .aw-nubo-bottom {
+  gap: clamp(20px, 3vw, 48px) !important;
+  align-items: flex-end !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-copy p {
+  font-size: clamp(14.5px, 1.08vw, 16.5px) !important;
+  line-height: 1.62 !important;
+  color: #475569 !important;
+  max-width: 540px !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-copy p {
+  color: rgba(226, 232, 240, 0.82) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-caption {
+  max-width: 440px !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-counter {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #1d4ed8 !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-counter {
+  color: var(--nubo-hero-glow, #60a5fa) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-progress {
+  width: 104px !important;
+  height: 3px !important;
+  background: rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-progress {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-progress > i {
+  background: var(--nubo-hero-glow, #2563eb) !important;
+}
+
+section.hero.nubo-hero#top [data-aw-nubo-title] {
+  font-size: clamp(18px, 1.45vw, 22px) !important;
+  color: #0f172a !important;
+  line-height: 1.25 !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top [data-aw-nubo-title] {
+  color: #ffffff !important;
+}
+
+section.hero.nubo-hero#top [data-aw-nubo-desc] {
+  font-size: clamp(14px, 1.02vw, 15.5px) !important;
+  line-height: 1.55 !important;
+  color: #475569 !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top [data-aw-nubo-desc] {
+  color: rgba(226, 232, 240, 0.78) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-cta {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(29, 78, 216, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-cta:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-icon-btn {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  transition: transform 280ms var(--ease-calm), background-color 240ms var(--ease-calm), border-color 240ms var(--ease-calm), color 240ms var(--ease-calm) !important;
+}
+
+section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+  transform: translateY(-2px) scale(1.05) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-icon-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .aw-nubo-icon-btn:hover {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+}
+
+/* Notch arrows & down button on outer Hero canvas */
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__turn,
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__down {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12) !important;
+  transition: transform 280ms var(--ease-calm), background-color 240ms var(--ease-calm), color 240ms var(--ease-calm) !important;
+}
+
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__turn:hover,
+[data-theme="light"] section.hero.nubo-hero#top .nubo-hero__down:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__turn,
+[data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__down {
+  background: #1d1d1f !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42) !important;
+}
+
+[data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__turn:hover,
+[data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__down:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. 50% Basic White + 50% AL-WILDAN Brand Colors (Light Mode)
+      Clean uniform 1px borders (no AI stripe tell), crisp contrast,
+      and consistent section container alignment
+   -------------------------------------------------------------------------- */
+[data-theme="light"] header.top.landing-header {
+  background: rgba(255, 255, 255, 0.90) !important;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 36px -12px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] .site-nav-link {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] .site-nav-link:hover,
+[data-theme="light"] .site-nav-link[aria-current="page"] {
+  color: #1d4ed8 !important;
+}
+
+[data-theme="light"] .site-nav-pill {
+  background: rgba(37, 99, 235, 0.10) !important;
+}
+
+[data-theme="light"] .top-tool,
+[data-theme="light"] .lang-btn,
+[data-theme="light"] .theme-btn,
+[data-theme="light"] .aw-menu-btn {
+  background: var(--tactile-btn-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+[data-theme="light"] .top-cta {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(29, 78, 216, 0.40) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* Cek Cepat SPMB (.qc) */
+[data-theme="light"] .qc {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] .qc-go {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #1d4ed8 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] .qc-go:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%) !important;
+}
+
+/* Pengalaman Al-Wildan (#experience) */
+[data-theme="light"] #experience {
+  background: var(--band-blue) !important;
+  border-top: 1px solid #dbeafe !important;
+  border-bottom: 1px solid #dbeafe !important;
+}
+
+[data-theme="light"] #experience .bar {
+  border-bottom-color: rgba(37, 99, 235, 0.16) !important;
+  color: #1e3a8a !important;
+}
+
+/* Kurikulum TIC cards: subtle brand tints, clean uniform 1px borders */
+[data-theme="light"] #experience .tic-card.c0 {
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+[data-theme="light"] #experience .tic-card.c1 {
+  background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%) !important;
+  border: 1px solid #fed7aa !important;
+}
+
+[data-theme="light"] #experience .tic-card.c2 {
+  background: linear-gradient(180deg, #ffffff 0%, #ebf9f3 100%) !important;
+  border: 1px solid #c6efe0 !important;
+}
+
+/* Jurusan TIC (.tic-lux): clean Kaldik-style soft sky-blue wrapper + crisp white cards */
+[data-theme="light"] #experience .tic-lux {
+  background: #e6effe !important;
+  border: 1px solid #cbdcf8 !important;
+  border-radius: 26px !important;
+  padding: clamp(24px, 3.2vw, 40px) clamp(20px, 2.8vw, 34px) !important;
+  color: #0f172a !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] #experience .tic-lux h3,
+[data-theme="light"] #experience .tic-lux h4,
+[data-theme="light"] #experience .tic-lux b,
+[data-theme="light"] #experience .tic-lux strong,
+[data-theme="light"] #experience .tic-lux .tic-eyebrow {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #experience .tic-lux h3 em {
+  color: #1d4ed8 !important;
+}
+
+[data-theme="light"] #experience .tic-lux p,
+[data-theme="light"] #experience .tic-lux .lede,
+[data-theme="light"] #experience .tic-lux li {
+  color: #334155 !important;
+}
+
+[data-theme="light"] #experience .tic-lux .plan {
+  background: #ffffff !important;
+  border: 1px solid #dbeafe !important;
+  border-radius: 18px !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #experience .tic-lux .plan:hover {
+  border-color: #93c5fd !important;
+  box-shadow: var(--tactile-card-hover-shadow) !important;
+}
+
+/* Compact pill badge on .plan-code matching each Jurusan icon color (--plan-accent) */
+#experience .tic-lux .plan-code,
+[data-theme="light"] #experience .tic-lux .plan-code {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  align-self: flex-start !important;
+  padding: 4px 12px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: var(--plan-accent-soft) !important;
+  color: var(--plan-accent) !important;
+  border: 1px solid var(--plan-accent-border) !important;
+}
+
+[data-theme="light"] #experience .tic-lux .plan-lv-k {
+  color: #475569 !important;
+}
+
+[data-theme="light"] #experience .tic-lux .plan-feat svg {
+  color: #047857 !important;
+  background: rgba(5, 150, 105, 0.12) !important;
+}
+
+[data-theme="light"] #experience .tic-lux .lv,
+[data-theme="light"] #experience .tic-lux [role="radio"] {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+[data-theme="light"] #experience .tic-lux [role="radio"][aria-checked="true"],
+[data-theme="light"] #experience .tic-lux .lv.is-on {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+}
+
+[data-theme="light"] #experience .tic-lux .btn {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+}
+
+/* Naik tingkat TK-SMA (.stairs) Apple Emoji sizing & smooth hover */
+.stairs .step-ic {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.aw-emoji--step {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+.stairs .step:hover .aw-emoji--step {
+  transform: scale(1.18) translateY(-2px) !important;
+}
+
+/* Pengakuan Internasional (.trust) */
+[data-theme="light"] #experience .trust {
+  background: var(--band-green) !important;
+  border: 1px solid var(--band-green-border) !important;
+  border-radius: 26px !important;
+  padding: clamp(24px, 3vw, 40px) !important;
+}
+
+[data-theme="light"] .trust .partner img {
+  filter: none !important;
+}
+
+[data-theme="light"] .trust .partner img.bc {
+  filter: brightness(0) saturate(100%) opacity(0.88) !important;
+}
+
+[data-theme="light"] .cert {
+  background: #ffffff !important;
+  border: 1px solid var(--band-green-border) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+[data-theme="light"] .btn-cefr {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%) !important;
+  color: #ffffff !important;
+  border-color: #047857 !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] .btn-cefr:hover {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18) !important;
+}
+
+[data-theme="light"] .btn-cefr b,
+[data-theme="light"] .btn-cefr small {
+  color: #ffffff !important;
+}
+
+.aw-emoji--cefr {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+.btn-cefr:hover .aw-emoji--cefr {
+  transform: scale(1.18) rotate(-8deg) !important;
+}
+
+/* Komitmen Kami (#commitment) */
+[data-theme="light"] #commitment {
+  background: var(--band-white) !important;
+}
+
+[data-theme="light"] #commitment .cm-card:nth-child(1),
+[data-theme="light"] #commitment article:nth-child(1) {
+  background: linear-gradient(180deg, #ffffff 0%, #ebf9f3 100%) !important;
+  border: 1px solid #c6efe0 !important;
+}
+
+[data-theme="light"] #commitment .cm-card:nth-child(2),
+[data-theme="light"] #commitment article:nth-child(2) {
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+[data-theme="light"] #commitment .cm-card:nth-child(3),
+[data-theme="light"] #commitment article:nth-child(3) {
+  background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%) !important;
+  border: 1px solid #fed7aa !important;
+}
+
+/* Perjalanan Al-Wildan (#journey) — Soft mint-emerald matching Cambridge section */
+[data-theme="light"] #journey {
+  background: var(--band-green) !important;
+  color: #0f172a !important;
+  border-top: 1px solid var(--band-green-border) !important;
+  border-bottom: 1px solid var(--band-green-border) !important;
+}
+
+[data-theme="light"] #journey .bar {
+  border-bottom-color: rgba(5, 150, 105, 0.18) !important;
+  color: #065f46 !important;
+}
+
+[data-theme="light"] #journey .bar-aside {
+  color: #475569 !important;
+}
+
+[data-theme="light"] #journey h2,
+[data-theme="light"] #journey h3,
+[data-theme="light"] #journey h4,
+[data-theme="light"] #journey strong,
+[data-theme="light"] #journey b {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #journey h2 em {
+  color: #047857 !important;
+}
+
+[data-theme="light"] #journey p,
+[data-theme="light"] #journey .lede {
+  color: #334155 !important;
+}
+
+[data-theme="light"] #journey .film {
+  background: #ffffff !important;
+  border: 1px solid var(--band-green-border) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+[data-theme="light"] #journey .film-play {
+  background: #ffffff !important;
+  color: #047857 !important;
+  border: 1px solid rgba(5, 150, 105, 0.24) !important;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] #journey .film:hover .film-play {
+  background: #059669 !important;
+  color: #ffffff !important;
+  transform: scale(1.06) !important;
+}
+
+/* SPMB & Simulasi Biaya (#spmb) */
+[data-theme="light"] #spmb {
+  background: var(--band-orange) !important;
+  border-top: 1px solid #fed7aa !important;
+  border-bottom: 1px solid #fed7aa !important;
+}
+
+[data-theme="light"] #spmb .bar {
+  border-bottom-color: rgba(234, 88, 12, 0.18) !important;
+  color: #9a3412 !important;
+}
+
+[data-theme="light"] #spmb .sj-flow,
+[data-theme="light"] #spmb .sj-well {
+  background: #ffffff !important;
+  border: 1px solid #fed7aa !important;
+}
+
+[data-theme="light"] #spmb .sj-radar {
+  background: linear-gradient(160deg, #0f2042 0%, #152d5c 100%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.24) !important;
+}
+
+[data-theme="light"] #spmb .sj-wires path,
+[data-theme="light"] #spmb .sj-wires line {
+  stroke: rgba(30, 80, 162, 0.26) !important;
+}
+
+[data-theme="light"] #spmb .sj-wires path.is-on,
+[data-theme="light"] #spmb .sj-wires path[data-on="1"] {
+  stroke: #ea580c !important;
+}
+
+[data-theme="light"] #spmb .sj-card,
+[data-theme="light"] #spmb .sj-place,
+[data-theme="light"] #spmb .sj-sim {
+  background: #ffffff !important;
+  border: 1px solid rgba(234, 88, 12, 0.18) !important;
+  color: var(--text-primary) !important;
+}
+
+/* FAQ (#faq) */
+[data-theme="light"] #faq {
+  background: var(--band-white) !important;
+}
+
+[data-theme="light"] #faq .fq-side,
+[data-theme="light"] #faq .fq-item {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+[data-theme="light"] #faq .fq-item[open],
+[data-theme="light"] #faq .fq-item.is-open {
+  background: #eff6ff !important;
+  border-color: #93c5fd !important;
+}
+
+[data-theme="light"] #faq .fq-tabs,
+[data-theme="light"] #faq .fq-search input {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] #faq .fq-tab[aria-selected="true"],
+[data-theme="light"] #faq .fq-cat[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12) !important;
+}
+
+[data-theme="light"] #faq .fq-tab[aria-selected="true"] b {
+  color: #dbeafe !important;
+}
+
+/* Kalender Akademik (#kaldik) — Exact Container Alignment + Clean Blue Band */
+#kaldik .kd-runway,
+#kaldik .kd-pin,
+#kaldik .aw-kaldik-bar,
+#kaldik .kd-view {
+  max-width: var(--container) !important;
+  width: 100% !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+
+#kaldik .kd-pin {
+  padding-inline: 0 !important;
+}
+
+#kaldik .kd-view {
+  padding-inline: 0 !important;
+}
+
+[data-theme="light"] #kaldik {
+  background: var(--band-blue) !important;
+  border-top: 1px solid #dbeafe !important;
+  border-bottom: 1px solid #dbeafe !important;
+}
+
+[data-theme="light"] #kaldik .kd-col,
+[data-theme="light"] #kaldik .kd-card,
+[data-theme="light"] #kaldik .kd-sheet {
+  background: #ffffff !important;
+  border: 1px solid #dbeafe !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] #kaldik .aw-kaldik-pill {
+  background: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+[data-theme="light"] #kaldik .aw-kaldik-pill[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+}
+
+[data-theme="light"] #kaldik [data-aw-kaldik-today] {
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  border-color: #ea580c !important;
+}
+
+/* PENDAFTARAN · TAHUN AJARAN 2027/2028 (#admissions) — Back to White + Blue Highlight */
+[data-theme="light"] #admissions {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+[data-theme="light"] #admissions h2,
+[data-theme="light"] #admissions h3,
+[data-theme="light"] #admissions strong,
+[data-theme="light"] #admissions b {
+  color: #0f172a !important;
+}
+
+[data-theme="light"] #admissions h2 em {
+  color: #1d4ed8 !important;
+}
+
+[data-theme="light"] #admissions p,
+[data-theme="light"] #admissions .lede {
+  color: #475569 !important;
+}
+
+[data-theme="light"] #admissions .btn {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14) !important;
+}
+
+[data-theme="light"] #admissions .btn:hover {
+  background: linear-gradient(180deg, #3b82f6 0%, #1e40af 100%) !important;
+}
+
+/* Karier (#career) */
+[data-theme="light"] #career {
+  background: var(--band-green) !important;
+  border-top: 1px solid var(--band-green-border) !important;
+  border-bottom: 1px solid var(--band-green-border) !important;
+}
+
+[data-theme="light"] #career .bar {
+  border-bottom-color: rgba(5, 150, 105, 0.18) !important;
+  color: #065f46 !important;
+}
+
+[data-theme="light"] #career .btn {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%) !important;
+  color: #ffffff !important;
+  border-color: #047857 !important;
+}
+
+/* Ikuti Kami (#social) */
+[data-theme="light"] #social {
+  background: var(--band-white) !important;
+}
+
+[data-theme="light"] #social .sc-ig {
+  background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%) !important;
+  border: 1px solid #fed7aa !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+[data-theme="light"] #social .sc-tt {
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+  border: 1px solid #bfdbfe !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+[data-theme="light"] #social .sc-logo {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid var(--border-strong) !important;
+}
+
+[data-theme="light"] #social .sc-live {
+  background: #ebf9f3 !important;
+  color: #047857 !important;
+  border: 1px solid #c6efe0 !important;
+}
+
+[data-theme="light"] #social .sc-tt .sc-logo svg path[fill="#fff"],
+[data-theme="light"] #social .sc-tt .sc-logo svg path[fill="#ffffff"] {
+  fill: #0f172a !important;
+}
+
+[data-theme="light"] #social .sc-ig .flame {
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] #social .sc-tt .flame {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Footer */
+[data-theme="light"] footer.foot {
+  background: linear-gradient(180deg, #0e1d3b 0%, #091429 100%) !important;
+  color: #e2e8f0 !important;
+  border-top: 1px solid #1e3a8a !important;
+}
+
+[data-theme="light"] footer.foot h4,
+[data-theme="light"] footer.foot strong,
+[data-theme="light"] footer.foot b {
+  color: #ffffff !important;
+}
+
+[data-theme="light"] footer.foot a,
+[data-theme="light"] footer.foot p,
+[data-theme="light"] footer.foot small {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="light"] footer.foot a:hover {
+  color: #93c5fd !important;
+}
+
+/* Floating WA Bubble & Mobile Drawer */
+[data-theme="light"] .aw-wa-bubble {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #c6efe0 !important;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.16) !important;
+}
+
+[data-theme="light"] .aw-wa-bubble span {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] #aw-mobile-drawer {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-left-color: #dbeafe !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Apple Color Emoji + Gentle Micro-Animations
+   -------------------------------------------------------------------------- */
+.aw-emoji {
+  display: inline-block !important;
+  width: 1.22em !important;
+  height: 1.22em !important;
+  min-width: 16px;
+  min-height: 16px;
+  vertical-align: -0.22em !important;
+  margin-inline-end: 7px !important;
+  object-fit: contain !important;
+  user-select: none;
+  pointer-events: none;
+  transform-origin: center 65%;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Strictly center icon-only emojis inside buttons & badges (override margin-inline-end) */
+.aw-emoji:only-child,
+.aw-emoji.aw-emoji--step,
+.aw-emoji.aw-emoji--cefr,
+.step-ic .aw-emoji,
+.cefr-ico .aw-emoji,
+button > .aw-emoji:only-child,
+a > .aw-emoji:only-child {
+  display: block !important;
+  margin: 0 !important;
+  margin-inline: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+  transform-origin: center center !important;
+}
+
+.step-ic,
+.cefr-ico {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  text-indent: 0 !important;
+  line-height: 1 !important;
+}
+
+.aw-emoji.aw-emoji--step {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.aw-emoji.aw-emoji--cefr {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4B. Sehari di AL-WILDAN 3D Stage (.sd-stage) — Clean Floating HUD
+       Removes the dark solid black bars (.sd-hud & .sd-bar) from redesign.css,
+       aligns all controls cleanly, and guarantees readable text & mobile UX.
+   -------------------------------------------------------------------------- */
+#journey .sd-stage {
+  position: relative !important;
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--tactile-card-shadow) !important;
+}
+
+/* Kill black bars on HUD wrapper & timeline track container */
+#journey .sd-stage .sd-hud,
+#journey .sd-stage .sd-bar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#journey .sd-stage .sd-hud {
+  padding: 0 !important;
+  inset: 16px 16px auto 16px !important;
+  gap: 12px !important;
+  align-items: flex-start !important;
+}
+
+/* Floating Clock, Mode/Day Switcher, Activity Card & Scrubber (Light Mode) */
+[data-theme="light"] #journey .sd-stage .sd-clock,
+[data-theme="light"] #journey .sd-stage .sd-pick,
+[data-theme="light"] #journey .sd-stage .sd-card,
+[data-theme="light"] #journey .sd-stage .sd-scrub {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.16) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="dark"] #journey .sd-stage .sd-clock,
+[data-theme="dark"] #journey .sd-stage .sd-pick,
+[data-theme="dark"] #journey .sd-stage .sd-card,
+[data-theme="dark"] #journey .sd-stage .sd-scrub {
+  background: rgba(24, 24, 27, 0.94) !important;
+  color: #ededef !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#journey .sd-stage .sd-clock {
+  padding: 10px 16px !important;
+  border-radius: 16px !important;
+  gap: 12px !important;
+}
+
+#journey .sd-stage .sd-clock b {
+  font-size: clamp(26px, 2.6vw, 36px) !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+}
+
+#journey .sd-stage .sd-clock span i:first-child {
+  color: inherit !important;
+}
+
+#journey .sd-stage .sd-pick {
+  padding: 8px 10px !important;
+  border-radius: 16px !important;
+  gap: 8px !important;
+  align-items: flex-end !important;
+}
+
+#journey .sd-stage .sd-seg {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+#journey .sd-stage .sd-seg button {
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#journey .sd-stage .sd-seg button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16) !important;
+}
+
+#journey .sd-stage .sd-days {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  gap: 5px !important;
+}
+
+#journey .sd-stage .sd-days button {
+  height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  background: var(--bg-well) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#journey .sd-stage .sd-days button[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #1d4ed8 !important;
+  font-weight: 600 !important;
+}
+
+/* Bottom Timeline Scrubber — Clean horizontal alignment & crisp contrast */
+#journey .sd-stage .sd-scrub {
+  height: auto !important;
+  min-height: 54px !important;
+  padding: 8px 16px 8px 10px !important;
+  border-radius: 16px !important;
+  gap: 14px !important;
+  align-items: center !important;
+  inset: auto 16px 14px 16px !important;
+}
+
+#journey .sd-stage .sd-ctl {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: none !important;
+}
+
+#journey .sd-stage .sd-play {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #1d4ed8 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18) !important;
+  flex: none !important;
+}
+
+#journey .sd-stage .sd-speed {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: var(--bg-well) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+#journey .sd-stage .sd-speed button {
+  height: 26px !important;
+  min-width: 30px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#journey .sd-stage .sd-speed button[aria-pressed="true"] {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.28) !important;
+}
+
+#journey .sd-stage .sd-bar {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 4px 0 !important;
+}
+
+#journey .sd-stage .sd-ends {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+}
+
+#journey .sd-stage .sd-hint {
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+}
+
+#journey .sd-stage .sd-card {
+  bottom: 80px !important;
+  border-radius: 18px !important;
+}
+
+/* Classic Dark Mode uses the cool-neutral graphite ramp defined in redesign.css
+   (no colored section bands or colorful card fills). */
+
+/* Unslop Pass 9: No idle looping emoji motion */
+.aw-emoji--float,
+.aw-emoji--tilt,
+.aw-emoji--sparkle,
+.aw-emoji--wave {
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Smooth Interactive Hover Transitions (Interactive Elements Only)
+   -------------------------------------------------------------------------- */
+.step,
+.btn,
+.btn-cefr,
+.qc-go,
+.aw-kaldik-pill,
+.fq-tab,
+.fq-cat,
+.lv,
+.flame {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .step:hover,
+  .btn:hover,
+  .btn-cefr:hover,
+  .qc-go:hover,
+  .flame:hover {
+    transform: translateY(-2px);
+  }
+
+  .step:active,
+  .btn:active,
+  .btn-cefr:active,
+  .qc-go:active,
+  .sgm-cta:active,
+  .flame:active {
+    transform: translateY(0) scale(0.985);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Multi-Device Responsiveness (Laptop, Tablet, Mobile 390px & 360px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  section.hero.nubo-hero#top .sgm-nav {
+    grid-template-columns: 1fr 200px 1fr !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-nav-trigger {
+    padding: 0 11px !important;
+    font-size: 13px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-carousel {
+    grid-template-columns: 0.56fr 1.62fr 0.56fr !important;
+    gap: 24px !important;
+  }
+}
+
+@media (max-width: 960px) {
+  section.hero.nubo-hero#top .sgm-nav {
+    display: none !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-menu-toggle {
+    display: inline-flex !important;
+    width: 38px !important;
+    height: 38px !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  }
+
+  [data-theme="dark"] section.hero.nubo-hero#top .sgm-menu-toggle {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-header-actions--mobile {
+    display: flex !important;
+    align-items: center !important;
+    margin-left: auto !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-body {
+    padding: 20px 24px 20px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-carousel {
+    grid-template-columns: 1fr !important;
+    max-width: 680px !important;
+    margin: -14px auto 0 !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-card--side {
+    display: none !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-card--center {
+    min-height: clamp(220px, 38vh, 360px) !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+  }
+
+  [data-aw-nubo-frame][data-aw-slide-dir="next"] .aw-nubo-card--center {
+    animation: aw-morph-mobile-next 760ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  }
+
+  [data-aw-nubo-frame][data-aw-slide-dir="prev"] .aw-nubo-card--center {
+    animation: aw-morph-mobile-prev 760ms cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-caption {
+    max-width: 100% !important;
+  }
+
+  .qc {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .qc-label {
+    border-inline-end: 0 !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    padding: 4px 4px 10px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  section.hero.nubo-hero#top {
+    padding: 8px 8px !important;
+    margin-bottom: 24px !important;
+    min-height: auto !important;
+  }
+
+  section.hero.nubo-hero#top .nubo-hero__frame,
+  section.hero.nubo-hero#top .nubo-hero__stage {
+    min-height: min(92svh, 760px) !important;
+    padding-bottom: 48px !important;
+  }
+
+  section.hero.nubo-hero#top .nubo-hero__stage,
+  [data-theme="light"] section.hero.nubo-hero#top .nubo-hero__stage,
+  [data-theme="dark"] section.hero.nubo-hero#top .nubo-hero__stage {
+    background-image:
+      radial-gradient(
+        ellipse 64% 14% at 50% 51%,
+        color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 32%, transparent) 0%,
+        color-mix(in srgb, var(--nubo-hero-glow, #3b82f6) 9%, transparent) 52%,
+        transparent 78%
+      ) !important;
+  }
+
+  /* Hide left/right side notch arrows on narrow phones so they never clip card/text */
+  section.hero.nubo-hero#top .nubo-hero__turn {
+    display: none !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-logo {
+    top: 2px !important;
+    font-size: 12.5px !important;
+    padding: 0 8px !important;
+    height: 32px !important;
+    gap: 6px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-logo img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-header--frame {
+    padding: 42px 14px 0 !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-header-bar {
+    min-height: 40px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-cta {
+    height: 34px !important;
+    padding: 3px 3px 3px 12px !important;
+    font-size: 12px !important;
+    gap: 8px !important;
+  }
+
+  section.hero.nubo-hero#top .sgm-cta-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-body {
+    padding: 12px 14px 14px !important;
+    gap: 14px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-eyebrow {
+    font-size: 11.5px !important;
+    padding: 4px 12px !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-title {
+    font-size: clamp(36px, 11.5vw, 58px) !important;
+    line-height: 0.94 !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-carousel {
+    width: 100% !important;
+    margin-top: 2px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-card--center {
+    aspect-ratio: 16 / 10.5 !important;
+    min-height: 190px !important;
+    border-radius: 16px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-copy p {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-actions {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-cta {
+    height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  section.hero.nubo-hero#top .aw-nubo-icon-btn {
+    width: 36px !important;
+    height: 36px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Responsive Sehari 3D HUD on mobile — compact top HUD + clean 2-row bottom scrubber */
+  #journey .sd-stage {
+    min-height: 580px !important;
+    border-radius: 18px !important;
+  }
+
+  #journey .sd-stage .sd-hud {
+    inset: 10px 10px auto 10px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+  }
+
+  #journey .sd-stage .sd-clock {
+    padding: 6px 12px !important;
+    border-radius: 12px !important;
+    align-self: flex-start !important;
+  }
+
+  #journey .sd-stage .sd-clock b {
+    font-size: 22px !important;
+  }
+
+  #journey .sd-stage .sd-pick {
+    align-items: stretch !important;
+    padding: 6px 8px !important;
+    border-radius: 14px !important;
+    gap: 6px !important;
+  }
+
+  #journey .sd-stage .sd-seg {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  #journey .sd-stage .sd-seg button {
+    flex: 1 1 0 !important;
+    height: 28px !important;
+    padding: 0 8px !important;
+    font-size: 11.5px !important;
+  }
+
+  #journey .sd-stage .sd-days {
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    gap: 4px !important;
+  }
+
+  #journey .sd-stage .sd-days button {
+    height: 26px !important;
+    padding: 0 9px !important;
+    font-size: 11px !important;
+  }
+
+  #journey .sd-stage .sd-days::-webkit-scrollbar {
+    display: none;
+  }
+
+  #journey .sd-stage .sd-card {
+    inset-inline: 10px !important;
+    width: auto !important;
+    bottom: 106px !important;
+    padding: 11px 14px !important;
+    border-radius: 14px !important;
+  }
+
+  #journey .sd-stage .sd-card h3 {
+    font-size: 15px !important;
+  }
+
+  #journey .sd-stage .sd-card p {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  #journey .sd-stage .sd-scrub {
+    inset: auto 10px 10px 10px !important;
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+    padding: 8px 12px !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+  }
+
+  #journey .sd-stage .sd-bar {
+    width: 100% !important;
+    padding: 0 !important;
+    gap: 4px !important;
+  }
+
+  #journey .sd-stage .sd-ctl {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    padding-right: 54px !important;
+  }
+
+  #journey .sd-stage .sd-hint {
+    display: none !important;
+  }
+
+  #experience .cells {
+    grid-template-columns: 1fr !important;
+  }
+
+  .social-cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  .aw-wa-float {
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .aw-emoji--float,
+  .aw-emoji--tilt,
+  .aw-emoji--sparkle,
+  .aw-emoji--wave {
+    animation: none !important;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   7. Unslop Full-Site Craft Pass (Type, Focus, Rhythm, Restraint)
+   -------------------------------------------------------------------------- */
+/* Pass 5: No italic accenting on display headings */
+section h2 em,
+section h3 em {
+  font-style: normal !important;
+}
+
+/* Pass 5: Sentence case & calm tracking on section bars, eyebrows & tags */
+section .bar,
+section .bar span,
+section .tic-eyebrow,
+section .ad-kicker,
+section .cell-tag,
+section .cell .mono,
+#experience .cells .cell .mono {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Pass 5: Tabular figures across all counts, dates, fees, and stats */
+.aw-nubo-counter,
+.fq-meter,
+.kd-date,
+.sd-clock b,
+.sc-stat,
+.sj-fee,
+[data-fee] {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Pass 4: Hide decorative 01/02/03 counters on short film cards */
+#journey .film .bar span:last-child {
+  display: none !important;
+}
+
+/* Pass 7: Crisp accessible keyboard focus ring across all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--aw-blue, #2563eb) !important;
+  outline-offset: 2px !important;
+}
+
+[data-theme="dark"] a:focus-visible,
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] input:focus-visible,
+[data-theme="dark"] select:focus-visible,
+[data-theme="dark"] summary:focus-visible,
+[data-theme="dark"] [tabindex]:not([tabindex="-1"]):focus-visible {
+  outline-color: #60a5fa !important;
+}
+
+/* Pass 9: Remove hover-lift on static non-interactive cards */
+#experience .cell:hover,
+#commitment .card:hover,
+#spmb .sj-card:hover {
+  transform: none !important;
+}

@@ -1,0 +1,34 @@
+---
+// 1:1 SSR reproduction of https://web.alwildan.sch.id/
+// shortcut: serves verbatim captured HTML for exact 1:1 parity, split into Astro components during redesign phase
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import rawHtml from '../raw/index.html?raw';
+
+const publicDir = path.resolve(process.cwd(), 'public');
+const hashCache = new Map<string, string>();
+
+function versionAsset(assetPath: string): string {
+  const cleanPath = assetPath.split('?')[0];
+  let hash = hashCache.get(cleanPath);
+  if (!hash) {
+    const abs = path.join(publicDir, cleanPath.replace(/^\/+/, ''));
+    try {
+      const buf = fs.readFileSync(abs);
+      hash = createHash('sha256').update(buf).digest('hex').slice(0, 8);
+    } catch {
+      hash = 'v1';
+    }
+    hashCache.set(cleanPath, hash);
+  }
+  return `${cleanPath}?v=${hash}`;
+}
+
+// Automatically append content hash (?v=<8-char sha256>) to local CSS/JS assets so browsers never serve stale cache
+const versionedHtml = rawHtml.replace(
+  /\b(href|src)="(\/(?:_astro|fonts)\/[^"?]+\.(?:css|js))"/g,
+  (_m, attr, assetPath) => `${attr}="${versionAsset(assetPath)}"`
+);
+---
+<Fragment set:html={versionedHtml} />
